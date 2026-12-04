@@ -1,0 +1,594 @@
+{
+  "routes": {
+    "/": [
+      "DtVAO54lXTht18Sc1frKu0dpEUU.png",
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png",
+      "iS5FqmrUEv2C7Lem19kl3ztEcQ.mp4",
+      "jiOX9NDC1kz2gebP03MFAtH7g.mp4",
+      "skMxBIxsWj2wCN1Z7xxmTy3eFZQ.mp4"
+    ],
+    "/home11-18": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/sandbox": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-2cardtest": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-jan-2025": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-jan-2025b": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-jan-2025c": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-may-21": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-may-20": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-may-22": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-may-23": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-above-fold": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-old": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-compress": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-d": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-onest": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-a": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-b": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/home-c": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/resume": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/explorations": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/visuals-apr-16": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/pacific-marine-environmental-laboratory": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/faire": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/about": [
+      "7McuwtXgN63qu1OmznabyGiFEJ4.jpeg",
+      "7p1hTI9sxAOZaYwVXUPxrQ4dECY.png",
+      "Jc5IMIGumw9moyNpzQovuZYNrI.mp4",
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png",
+      "czAxNQwtEhaOrmOao2MDphPz9c.jpeg",
+      "d3OrTLGt16WlgcGdSaw5uCX0Fy0.png",
+      "gc6iHHPhXczppLESd68SvaM3fI.jpeg",
+      "kCxLO4KinrjegkjLvDgkMgwaggY.jpeg",
+      "kyeH4hB39DDdXwz6SIc4HGZFyOk.png",
+      "ppSkrKdoWGG0Vm1MYwGgs3Umgk.jpeg",
+      "sSJwCMVPFwjIz1tP1dcbu4fHvoI.png",
+      "tNL8wXLHoXRJuTtrVaTagGEPNQo.png"
+    ],
+    "/labs": [
+      "4UNX0r9MYKw0eEs89ycm0vN4b0.mp4",
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/writing": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/archive": [
+      "3jns1Efa8swU9s91o0nYhh7o.mp4",
+      "86s96dHaw2h14vyCiC7sfshn0Q.png",
+      "K1EHDP9xNKUfbWAstRUrj02ZAlE.mp4",
+      "MSPwZXvlzirAQkvF3rRIht3ls2o.mp4",
+      "S64op2zh0pxlBnAktkQmwVADZLA.png",
+      "SiIge40dXXjy9aADjnhLEehfUY.mp4",
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png",
+      "cUVTj9Jap4RBVKYSiZM5vI5NqYQ.png",
+      "mTaREWDbWEtmKfmDhTUmqfNTPTU.png",
+      "xaEDzBR7S0Hci8ERbsPqIV7kgP8.mp4"
+    ],
+    "/writing/sep-2026": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/paper-people": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/mobomo": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/best-practices-framework-old-apr": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/best-practices-framework": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/my-plan": [
+      "3LAizwHLNlXdlCr1noXD6Axnpg.png",
+      "6EOJkxcXpJ5MsqxvZMutgw3Yg.mp4",
+      "6GSho7DM0NQoI8u1gW8mgBBPM.mp4",
+      "6O2OwTio6ByZzPGVkTs0rJSc2HA.mp4",
+      "CTW8EPpgPdIMA9qplPHAT63vSXw.png",
+      "KG1kCZVuri0lIoa1tZTGLtpZow.png",
+      "NGTkLs85qB9WKaRxh5kVmQWXM.png",
+      "QOC3lG3LITMRsoIMCdR6mzeP34.png",
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "V6GK19avDgGUWSCLUn9D5F98uHw.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YIKqQFrrK9MI7cvnOzBev0axtE.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "Yer18dvYvO8996LQ4geH7MHQmPs.png",
+      "Ziu9DdJIlCb9lS1vqIlf5HuusY.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png",
+      "dxCRWG5ZBajrRyMbh52TujwiZ0I.png",
+      "eLviJeREBiuaa2yYJ3pKGRfhBU.png",
+      "keOtKtLEh2mOLzsQBquMNze61w.png",
+      "lmIitLtCy5Iwvloh1cAylQFSSmc.png",
+      "pPNqydXYMWJtCfTzKIoZmGSzE.png",
+      "t6vbqgFKSZNKevMw9JYkWYbDEQ.mp4",
+      "uEtgLQpiqoDEY9hCjV7uSz3x4U.png",
+      "vPbMV83nrf9EJjiQp5ZGQc4P2MY.png",
+      "zFHIBxQIAU4i60QLC8scJVusaA.png"
+    ],
+    "/ARCHIVE/old-educational-ai-product-and-feature-offerings-dep": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ai-reader": [
+      "4p5FocXlZjKG65xSPS0ApDyfVwI.png",
+      "734Lrh7K4miVgm5nTGrwJSGY40.png",
+      "9NpsrVnLKXMnpGyL1GNRvRIu18.mp4",
+      "AYLEvki52uRU67aPgFhD00LSUJ8.png",
+      "HcKQqE1TNfMSSkdLcLhqHk8K5I.png",
+      "HiSw7wq5xDfLuIOG3IVp4PEOQBU.png",
+      "NAgYbL5Pl4DsFV4Jp7S6pzghBy0.png",
+      "PKQHIElnKTFG0iLJdWJjj2y3I6I.png",
+      "RBARG01U6PsKXL4iJhlDZldgGvg.png",
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "azxyLmq05L4MeUrWdMEGqUKkJs.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png",
+      "dXJqiYICZ1CJYkWv5lNseg8d8.png",
+      "fY6xrZ4wdpATkssh0R4tZZ0q2s.png",
+      "oO6McWaBK05j58F6ne9z6jt6E.mp4",
+      "rrbUeiLSr76Ljt2Fi5f8WKnnk.png",
+      "skMxBIxsWj2wCN1Z7xxmTy3eFZQ.mp4",
+      "wGPhQHITUOs2WzZNuhn7fsdbCgA.png"
+    ],
+    "/grabbit": [
+      "2GicpeMfsr5kmLKisgEKTv8AGc.mp4",
+      "Ht5xLcVLKvPGdTt9FyLrqcLGrb8.png",
+      "Jh6Waq5RVuUNzPutSuosHWkE.mp4",
+      "NZHSYQqn63bg8ldOZDyfmQdPFUg.mp4",
+      "O7AxfwCuPOoJvRvnP7yt7NSjO0I.png",
+      "PBLZFndnEW3TmcE8EyghQcauI.mp4",
+      "Trwc8TaNqUceJmi7LIYhFpmwuAM.png",
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "a065q2XglSWZvh4thDSGSsepGY.mp4",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png",
+      "hq2eNAu8qDxAYeNQtVVh7CJUgdU.png",
+      "rH5STNNoxh5FI8eYnCbYqZSgRgk.mp4"
+    ],
+    "/malo": [
+      "2GicpeMfsr5kmLKisgEKTv8AGc.mp4",
+      "Ht5xLcVLKvPGdTt9FyLrqcLGrb8.png",
+      "NZHSYQqn63bg8ldOZDyfmQdPFUg.mp4",
+      "Trwc8TaNqUceJmi7LIYhFpmwuAM.png",
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png",
+      "hq2eNAu8qDxAYeNQtVVh7CJUgdU.png"
+    ],
+    "/archives/ai-reader-trailer": [
+      "Sz63XAMTwJ3QeFQQI7zRaXro9hc.png",
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/safety-spotlight": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/knowt-streaks": [
+      "26Y5qWdMReDqCJmwWacD1HejFI.png",
+      "3PAnngtYzBgi3ns5XV1mQabE.png",
+      "3iqMpTJ9hMcxlTOBDmExpL60hY.png",
+      "7hNDCZS42ohM4AL3AFJJI3Kqk.png",
+      "Dmgu9qw0SSd6Gy14l3XNtPQ0zRA.png",
+      "GcUX5tRAl8niZt2Q7EyrDNFnmg.mp4",
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "V95azFUxpQfeFtp3c9krK01etcM.mp4",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png",
+      "n0DpnyBmvS7LxRKJLMnWSzw7oRs.png",
+      "s9utjhb06e22AXIII48hQI1w4o.mp4",
+      "uG6fe18NgSkh7WuUTL65MEwxk.png",
+      "uyQKCCmejizshs2GA7LXpRcFaXo.png",
+      "vxtNzF05hGOCaoMmnukw5WfHVk4.png"
+    ],
+    "/assignment-manager": [
+      "4h9XsiGLkSe5YaUgrHD7VGTITcs.png",
+      "5Au3F4uherFCqAbKnpczyRIdU.png",
+      "6ofSVEr7t18JlQmwA1vKsuGSX8w.png",
+      "734Lrh7K4miVgm5nTGrwJSGY40.png",
+      "93hccBG9ObZJISeoQN6UNRpoUc.png",
+      "BQ2seRkT75FM8JaFD0qDXfQmhc.mp4",
+      "CfghTZBMAY4KxNVoImRKgesM.png",
+      "FU0lspTBIggaiIIBRror8eXKE.png",
+      "M3xp4XdcJgGy2Tubyye7NNXJ74E.png",
+      "PsHqPXrnXjGaU8z51dpHbjeHM.png",
+      "RDzvgJ2woc1Zk9lHkNrMpr4bk.mp4",
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "VR6pBw00zaXuiPStaoMZr1FtVrM.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "Zdy2PTSGHZXVxLsZVgMVGThB3M.png",
+      "aGL2iOkUYr7ZUbZTt7FRwCQieAE.mp4",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png",
+      "elZk1BHRUvd0igOA1rs1aiQYasE.mp4",
+      "gN211vQzgxb4djenSTew6WkGE9M.mp4",
+      "mFh4BhGsEZeTYjEO3xsI0PkwVVE.mp4",
+      "x3913U73isXXyWWd9LaYKXHGWPs.png",
+      "xZFFonnLG2i7YLrh5tvjgPS7BWE.png",
+      "yaexSGAntoPom2rO3JZHRQSgCnc.mp4"
+    ],
+    "/axis-admin": [
+      "1wQqyqJZ1rHEEav4hvwUCWHSU.mp4",
+      "4h9XsiGLkSe5YaUgrHD7VGTITcs.png",
+      "6ofSVEr7t18JlQmwA1vKsuGSX8w.png",
+      "CfghTZBMAY4KxNVoImRKgesM.png",
+      "FU0lspTBIggaiIIBRror8eXKE.png",
+      "MoDa6ec2y73aRjNpSbZwscPu8g.png",
+      "PPL0NTPw3VgmodNezJQK7mka3M.png",
+      "PsHqPXrnXjGaU8z51dpHbjeHM.png",
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "VR6pBw00zaXuiPStaoMZr1FtVrM.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "ZJDZZkXC2D7oNkp8lDXGmP2T0q4.mp4",
+      "Zdy2PTSGHZXVxLsZVgMVGThB3M.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png",
+      "biFZJdvRL5IcQspwANPn9MMK35E.mp4",
+      "mFh4BhGsEZeTYjEO3xsI0PkwVVE.mp4",
+      "pZz2iszdF51E51H3NSSlHgR34.png",
+      "xZFFonnLG2i7YLrh5tvjgPS7BWE.png"
+    ],
+    "/ARCHIVE/knowt-streaks-old": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/engendering-industries-identity": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/healthcare-video": [
+      "G1SoGx6uamkWECaB8FzDYxGe0.png",
+      "Jgy7H4Uh9ntPuTzosGCHDg4lo.png",
+      "RmE8VisH1sPCff9us8xss6Wk.png",
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bZrGEz8QsEKp9Uc9TNUX8IhDaKE.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/adaptive-ai": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/boston-childrens-hospital": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/Homeold": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/visuals-old": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/about-old": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/pacific-marine-environmental-laboratory-old": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/best-practices-framework-old": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/boston-childrens-hospital-old": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/paper-people-old": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/mobomo-old": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ],
+    "/ARCHIVE/me-and-my-type": [
+      "TxadVkoudO14vo0wdwnDrkhdcc0.png",
+      "WyC28dnxig37xmkmvIZpER0qws.png",
+      "YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+      "bfOy4Myu1wwKcnrpFBv23wQ1qc.png"
+    ]
+  },
+  "assets": {
+    "1wQqyqJZ1rHEEav4hvwUCWHSU.mp4": "/framer/1wQqyqJZ1rHEEav4hvwUCWHSU.mp4",
+    "26Y5qWdMReDqCJmwWacD1HejFI.png": "/framer/26Y5qWdMReDqCJmwWacD1HejFI.png",
+    "2GicpeMfsr5kmLKisgEKTv8AGc.mp4": "/framer/2GicpeMfsr5kmLKisgEKTv8AGc.mp4",
+    "3LAizwHLNlXdlCr1noXD6Axnpg.png": "/framer/3LAizwHLNlXdlCr1noXD6Axnpg.png",
+    "3PAnngtYzBgi3ns5XV1mQabE.png": "/framer/3PAnngtYzBgi3ns5XV1mQabE.png",
+    "3iqMpTJ9hMcxlTOBDmExpL60hY.png": "/framer/3iqMpTJ9hMcxlTOBDmExpL60hY.png",
+    "3jns1Efa8swU9s91o0nYhh7o.mp4": "/framer/3jns1Efa8swU9s91o0nYhh7o.mp4",
+    "4UNX0r9MYKw0eEs89ycm0vN4b0.mp4": "/framer/4UNX0r9MYKw0eEs89ycm0vN4b0.mp4",
+    "4h9XsiGLkSe5YaUgrHD7VGTITcs.png": "/framer/4h9XsiGLkSe5YaUgrHD7VGTITcs.png",
+    "4p5FocXlZjKG65xSPS0ApDyfVwI.png": "/framer/4p5FocXlZjKG65xSPS0ApDyfVwI.png",
+    "5Au3F4uherFCqAbKnpczyRIdU.png": "/framer/5Au3F4uherFCqAbKnpczyRIdU.png",
+    "6EOJkxcXpJ5MsqxvZMutgw3Yg.mp4": "/framer/6EOJkxcXpJ5MsqxvZMutgw3Yg.mp4",
+    "6GSho7DM0NQoI8u1gW8mgBBPM.mp4": "/framer/6GSho7DM0NQoI8u1gW8mgBBPM.mp4",
+    "6O2OwTio6ByZzPGVkTs0rJSc2HA.mp4": "/framer/6O2OwTio6ByZzPGVkTs0rJSc2HA.mp4",
+    "6ofSVEr7t18JlQmwA1vKsuGSX8w.png": "/framer/6ofSVEr7t18JlQmwA1vKsuGSX8w.png",
+    "734Lrh7K4miVgm5nTGrwJSGY40.png": "/framer/734Lrh7K4miVgm5nTGrwJSGY40.png",
+    "7McuwtXgN63qu1OmznabyGiFEJ4.jpeg": "/framer/7McuwtXgN63qu1OmznabyGiFEJ4.jpeg",
+    "7hNDCZS42ohM4AL3AFJJI3Kqk.png": "/framer/7hNDCZS42ohM4AL3AFJJI3Kqk.png",
+    "7p1hTI9sxAOZaYwVXUPxrQ4dECY.png": "/framer/7p1hTI9sxAOZaYwVXUPxrQ4dECY.png",
+    "86s96dHaw2h14vyCiC7sfshn0Q.png": "/framer/86s96dHaw2h14vyCiC7sfshn0Q.png",
+    "93hccBG9ObZJISeoQN6UNRpoUc.png": "/framer/93hccBG9ObZJISeoQN6UNRpoUc.png",
+    "9NpsrVnLKXMnpGyL1GNRvRIu18.mp4": "/framer/9NpsrVnLKXMnpGyL1GNRvRIu18.mp4",
+    "AYLEvki52uRU67aPgFhD00LSUJ8.png": "/framer/AYLEvki52uRU67aPgFhD00LSUJ8.png",
+    "BQ2seRkT75FM8JaFD0qDXfQmhc.mp4": "/framer/BQ2seRkT75FM8JaFD0qDXfQmhc.mp4",
+    "CTW8EPpgPdIMA9qplPHAT63vSXw.png": "/framer/CTW8EPpgPdIMA9qplPHAT63vSXw.png",
+    "CfghTZBMAY4KxNVoImRKgesM.png": "/framer/CfghTZBMAY4KxNVoImRKgesM.png",
+    "Dmgu9qw0SSd6Gy14l3XNtPQ0zRA.png": "/framer/Dmgu9qw0SSd6Gy14l3XNtPQ0zRA.png",
+    "DtVAO54lXTht18Sc1frKu0dpEUU.png": "/framer/DtVAO54lXTht18Sc1frKu0dpEUU.png",
+    "FU0lspTBIggaiIIBRror8eXKE.png": "/framer/FU0lspTBIggaiIIBRror8eXKE.png",
+    "G1SoGx6uamkWECaB8FzDYxGe0.png": "/framer/G1SoGx6uamkWECaB8FzDYxGe0.png",
+    "GcUX5tRAl8niZt2Q7EyrDNFnmg.mp4": "/framer/GcUX5tRAl8niZt2Q7EyrDNFnmg.mp4",
+    "HcKQqE1TNfMSSkdLcLhqHk8K5I.png": "/framer/HcKQqE1TNfMSSkdLcLhqHk8K5I.png",
+    "HiSw7wq5xDfLuIOG3IVp4PEOQBU.png": "/framer/HiSw7wq5xDfLuIOG3IVp4PEOQBU.png",
+    "Ht5xLcVLKvPGdTt9FyLrqcLGrb8.png": "/framer/Ht5xLcVLKvPGdTt9FyLrqcLGrb8.png",
+    "Jc5IMIGumw9moyNpzQovuZYNrI.mp4": "/framer/Jc5IMIGumw9moyNpzQovuZYNrI.mp4",
+    "Jgy7H4Uh9ntPuTzosGCHDg4lo.png": "/framer/Jgy7H4Uh9ntPuTzosGCHDg4lo.png",
+    "Jh6Waq5RVuUNzPutSuosHWkE.mp4": "/framer/Jh6Waq5RVuUNzPutSuosHWkE.mp4",
+    "K1EHDP9xNKUfbWAstRUrj02ZAlE.mp4": "/framer/K1EHDP9xNKUfbWAstRUrj02ZAlE.mp4",
+    "KG1kCZVuri0lIoa1tZTGLtpZow.png": "/framer/KG1kCZVuri0lIoa1tZTGLtpZow.png",
+    "M3xp4XdcJgGy2Tubyye7NNXJ74E.png": "/framer/M3xp4XdcJgGy2Tubyye7NNXJ74E.png",
+    "MSPwZXvlzirAQkvF3rRIht3ls2o.mp4": "/framer/MSPwZXvlzirAQkvF3rRIht3ls2o.mp4",
+    "MoDa6ec2y73aRjNpSbZwscPu8g.png": "/framer/MoDa6ec2y73aRjNpSbZwscPu8g.png",
+    "NAgYbL5Pl4DsFV4Jp7S6pzghBy0.png": "/framer/NAgYbL5Pl4DsFV4Jp7S6pzghBy0.png",
+    "NGTkLs85qB9WKaRxh5kVmQWXM.png": "/framer/NGTkLs85qB9WKaRxh5kVmQWXM.png",
+    "NZHSYQqn63bg8ldOZDyfmQdPFUg.mp4": "/framer/NZHSYQqn63bg8ldOZDyfmQdPFUg.mp4",
+    "O7AxfwCuPOoJvRvnP7yt7NSjO0I.png": "/framer/O7AxfwCuPOoJvRvnP7yt7NSjO0I.png",
+    "PBLZFndnEW3TmcE8EyghQcauI.mp4": "/framer/PBLZFndnEW3TmcE8EyghQcauI.mp4",
+    "PKQHIElnKTFG0iLJdWJjj2y3I6I.png": "/framer/PKQHIElnKTFG0iLJdWJjj2y3I6I.png",
+    "PPL0NTPw3VgmodNezJQK7mka3M.png": "/framer/PPL0NTPw3VgmodNezJQK7mka3M.png",
+    "PsHqPXrnXjGaU8z51dpHbjeHM.png": "/framer/PsHqPXrnXjGaU8z51dpHbjeHM.png",
+    "QOC3lG3LITMRsoIMCdR6mzeP34.png": "/framer/QOC3lG3LITMRsoIMCdR6mzeP34.png",
+    "RBARG01U6PsKXL4iJhlDZldgGvg.png": "/framer/RBARG01U6PsKXL4iJhlDZldgGvg.png",
+    "RDzvgJ2woc1Zk9lHkNrMpr4bk.mp4": "/framer/RDzvgJ2woc1Zk9lHkNrMpr4bk.mp4",
+    "RmE8VisH1sPCff9us8xss6Wk.png": "/framer/RmE8VisH1sPCff9us8xss6Wk.png",
+    "S64op2zh0pxlBnAktkQmwVADZLA.png": "/framer/S64op2zh0pxlBnAktkQmwVADZLA.png",
+    "SiIge40dXXjy9aADjnhLEehfUY.mp4": "/framer/SiIge40dXXjy9aADjnhLEehfUY.mp4",
+    "Sz63XAMTwJ3QeFQQI7zRaXro9hc.png": "/framer/Sz63XAMTwJ3QeFQQI7zRaXro9hc.png",
+    "Trwc8TaNqUceJmi7LIYhFpmwuAM.png": "/framer/Trwc8TaNqUceJmi7LIYhFpmwuAM.png",
+    "TxadVkoudO14vo0wdwnDrkhdcc0.png": "/framer/TxadVkoudO14vo0wdwnDrkhdcc0.png",
+    "V6GK19avDgGUWSCLUn9D5F98uHw.png": "/framer/V6GK19avDgGUWSCLUn9D5F98uHw.png",
+    "V95azFUxpQfeFtp3c9krK01etcM.mp4": "/framer/V95azFUxpQfeFtp3c9krK01etcM.mp4",
+    "VR6pBw00zaXuiPStaoMZr1FtVrM.png": "/framer/VR6pBw00zaXuiPStaoMZr1FtVrM.png",
+    "WyC28dnxig37xmkmvIZpER0qws.png": "/framer/WyC28dnxig37xmkmvIZpER0qws.png",
+    "YIKqQFrrK9MI7cvnOzBev0axtE.png": "/framer/YIKqQFrrK9MI7cvnOzBev0axtE.png",
+    "YVH12csiR9VXZHM2G0M9Zh1xiQ.png": "/framer/YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+    "Yer18dvYvO8996LQ4geH7MHQmPs.png": "/framer/Yer18dvYvO8996LQ4geH7MHQmPs.png",
+    "ZJDZZkXC2D7oNkp8lDXGmP2T0q4.mp4": "/framer/ZJDZZkXC2D7oNkp8lDXGmP2T0q4.mp4",
+    "Zdy2PTSGHZXVxLsZVgMVGThB3M.png": "/framer/Zdy2PTSGHZXVxLsZVgMVGThB3M.png",
+    "Ziu9DdJIlCb9lS1vqIlf5HuusY.png": "/framer/Ziu9DdJIlCb9lS1vqIlf5HuusY.png",
+    "a065q2XglSWZvh4thDSGSsepGY.mp4": "/framer/a065q2XglSWZvh4thDSGSsepGY.mp4",
+    "aGL2iOkUYr7ZUbZTt7FRwCQieAE.mp4": "/framer/aGL2iOkUYr7ZUbZTt7FRwCQieAE.mp4",
+    "azxyLmq05L4MeUrWdMEGqUKkJs.png": "/framer/azxyLmq05L4MeUrWdMEGqUKkJs.png",
+    "bZrGEz8QsEKp9Uc9TNUX8IhDaKE.png": "/framer/bZrGEz8QsEKp9Uc9TNUX8IhDaKE.png",
+    "bfOy4Myu1wwKcnrpFBv23wQ1qc.png": "/framer/bfOy4Myu1wwKcnrpFBv23wQ1qc.png",
+    "biFZJdvRL5IcQspwANPn9MMK35E.mp4": "/framer/biFZJdvRL5IcQspwANPn9MMK35E.mp4",
+    "cUVTj9Jap4RBVKYSiZM5vI5NqYQ.png": "/framer/cUVTj9Jap4RBVKYSiZM5vI5NqYQ.png",
+    "czAxNQwtEhaOrmOao2MDphPz9c.jpeg": "/framer/czAxNQwtEhaOrmOao2MDphPz9c.jpeg",
+    "d3OrTLGt16WlgcGdSaw5uCX0Fy0.png": "/framer/d3OrTLGt16WlgcGdSaw5uCX0Fy0.png",
+    "dXJqiYICZ1CJYkWv5lNseg8d8.png": "/framer/dXJqiYICZ1CJYkWv5lNseg8d8.png",
+    "dxCRWG5ZBajrRyMbh52TujwiZ0I.png": "/framer/dxCRWG5ZBajrRyMbh52TujwiZ0I.png",
+    "eLviJeREBiuaa2yYJ3pKGRfhBU.png": "/framer/eLviJeREBiuaa2yYJ3pKGRfhBU.png",
+    "elZk1BHRUvd0igOA1rs1aiQYasE.mp4": "/framer/elZk1BHRUvd0igOA1rs1aiQYasE.mp4",
+    "fY6xrZ4wdpATkssh0R4tZZ0q2s.png": "/framer/fY6xrZ4wdpATkssh0R4tZZ0q2s.png",
+    "gN211vQzgxb4djenSTew6WkGE9M.mp4": "/framer/gN211vQzgxb4djenSTew6WkGE9M.mp4",
+    "gc6iHHPhXczppLESd68SvaM3fI.jpeg": "/framer/gc6iHHPhXczppLESd68SvaM3fI.jpeg",
+    "hq2eNAu8qDxAYeNQtVVh7CJUgdU.png": "/framer/hq2eNAu8qDxAYeNQtVVh7CJUgdU.png",
+    "iS5FqmrUEv2C7Lem19kl3ztEcQ.mp4": "/framer/iS5FqmrUEv2C7Lem19kl3ztEcQ.mp4",
+    "jiOX9NDC1kz2gebP03MFAtH7g.mp4": "/framer/jiOX9NDC1kz2gebP03MFAtH7g.mp4",
+    "kCxLO4KinrjegkjLvDgkMgwaggY.jpeg": "/framer/kCxLO4KinrjegkjLvDgkMgwaggY.jpeg",
+    "keOtKtLEh2mOLzsQBquMNze61w.png": "/framer/keOtKtLEh2mOLzsQBquMNze61w.png",
+    "kyeH4hB39DDdXwz6SIc4HGZFyOk.png": "/framer/kyeH4hB39DDdXwz6SIc4HGZFyOk.png",
+    "lmIitLtCy5Iwvloh1cAylQFSSmc.png": "/framer/lmIitLtCy5Iwvloh1cAylQFSSmc.png",
+    "mFh4BhGsEZeTYjEO3xsI0PkwVVE.mp4": "/framer/mFh4BhGsEZeTYjEO3xsI0PkwVVE.mp4",
+    "mTaREWDbWEtmKfmDhTUmqfNTPTU.png": "/framer/mTaREWDbWEtmKfmDhTUmqfNTPTU.png",
+    "n0DpnyBmvS7LxRKJLMnWSzw7oRs.png": "/framer/n0DpnyBmvS7LxRKJLMnWSzw7oRs.png",
+    "oO6McWaBK05j58F6ne9z6jt6E.mp4": "/framer/oO6McWaBK05j58F6ne9z6jt6E.mp4",
+    "pPNqydXYMWJtCfTzKIoZmGSzE.png": "/framer/pPNqydXYMWJtCfTzKIoZmGSzE.png",
+    "pZz2iszdF51E51H3NSSlHgR34.png": "/framer/pZz2iszdF51E51H3NSSlHgR34.png",
+    "ppSkrKdoWGG0Vm1MYwGgs3Umgk.jpeg": "/framer/ppSkrKdoWGG0Vm1MYwGgs3Umgk.jpeg",
+    "rH5STNNoxh5FI8eYnCbYqZSgRgk.mp4": "/framer/rH5STNNoxh5FI8eYnCbYqZSgRgk.mp4",
+    "rrbUeiLSr76Ljt2Fi5f8WKnnk.png": "/framer/rrbUeiLSr76Ljt2Fi5f8WKnnk.png",
+    "s9utjhb06e22AXIII48hQI1w4o.mp4": "/framer/s9utjhb06e22AXIII48hQI1w4o.mp4",
+    "sSJwCMVPFwjIz1tP1dcbu4fHvoI.png": "/framer/sSJwCMVPFwjIz1tP1dcbu4fHvoI.png",
+    "skMxBIxsWj2wCN1Z7xxmTy3eFZQ.mp4": "/framer/skMxBIxsWj2wCN1Z7xxmTy3eFZQ.mp4",
+    "t6vbqgFKSZNKevMw9JYkWYbDEQ.mp4": "/framer/t6vbqgFKSZNKevMw9JYkWYbDEQ.mp4",
+    "tNL8wXLHoXRJuTtrVaTagGEPNQo.png": "/framer/tNL8wXLHoXRJuTtrVaTagGEPNQo.png",
+    "uEtgLQpiqoDEY9hCjV7uSz3x4U.png": "/framer/uEtgLQpiqoDEY9hCjV7uSz3x4U.png",
+    "uG6fe18NgSkh7WuUTL65MEwxk.png": "/framer/uG6fe18NgSkh7WuUTL65MEwxk.png",
+    "uyQKCCmejizshs2GA7LXpRcFaXo.png": "/framer/uyQKCCmejizshs2GA7LXpRcFaXo.png",
+    "vPbMV83nrf9EJjiQp5ZGQc4P2MY.png": "/framer/vPbMV83nrf9EJjiQp5ZGQc4P2MY.png",
+    "vxtNzF05hGOCaoMmnukw5WfHVk4.png": "/framer/vxtNzF05hGOCaoMmnukw5WfHVk4.png",
+    "wGPhQHITUOs2WzZNuhn7fsdbCgA.png": "/framer/wGPhQHITUOs2WzZNuhn7fsdbCgA.png",
+    "x3913U73isXXyWWd9LaYKXHGWPs.png": "/framer/x3913U73isXXyWWd9LaYKXHGWPs.png",
+    "xZFFonnLG2i7YLrh5tvjgPS7BWE.png": "/framer/xZFFonnLG2i7YLrh5tvjgPS7BWE.png",
+    "xaEDzBR7S0Hci8ERbsPqIV7kgP8.mp4": "/framer/xaEDzBR7S0Hci8ERbsPqIV7kgP8.mp4",
+    "yaexSGAntoPom2rO3JZHRQSgCnc.mp4": "/framer/yaexSGAntoPom2rO3JZHRQSgCnc.mp4",
+    "zFHIBxQIAU4i60QLC8scJVusaA.png": "/framer/zFHIBxQIAU4i60QLC8scJVusaA.png"
+  }
+}
