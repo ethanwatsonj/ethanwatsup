@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
+        url: "/favicon.ico",
+        sizes: "any",
+      },
+      {
         url: "/framer/YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
         type: "image/png",
         media: "(prefers-color-scheme: light)",
