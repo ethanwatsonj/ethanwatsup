@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_OG_IMAGE,
+  SITE_URL,
+} from "@/lib/framer-meta";
 
 export const metadata: Metadata = {
-  title: "Ethan Watson",
-  description: "Portfolio of Ethan Watson.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Ethan Watson",
+    template: "%s",
+  },
+  description: DEFAULT_DESCRIPTION,
   icons: {
     icon: [
       {
@@ -22,6 +31,19 @@ export const metadata: Metadata = {
       },
     ],
     apple: "/framer/TxadVkoudO14vo0wdwnDrkhdcc0.png",
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    title: "Ethan Watson",
+    description: DEFAULT_DESCRIPTION,
+    images: [{ url: DEFAULT_OG_IMAGE }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ethan Watson",
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

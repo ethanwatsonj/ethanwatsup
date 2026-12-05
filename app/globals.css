@@ -12,3 +12,8 @@ body {
 a {
   color: inherit;
 }
+
+::selection {
+  color: #292624;
+  background: #f4f1f0;
+}

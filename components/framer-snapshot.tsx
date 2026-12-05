@@ -21,9 +21,32 @@ function extractStylesAndMain(html: string) {
 
   const mainStart = html.indexOf('<div id="main"');
   const scriptStart = html.indexOf('<script>!function(){var w="framer_variant"');
-  const main = mainStart >= 0 && scriptStart > mainStart ? html.slice(mainStart, scriptStart) : "";
+  const main =
+    mainStart >= 0 && scriptStart > mainStart
+      ? html.slice(mainStart, scriptStart)
+      : mainStart >= 0
+        ? html.slice(mainStart)
+        : "";
 
-  return `${fontCss}${breakpointCss}${ssrCss}${htmlStyle}${main}`;
+  // Keep SVG symbol defs used by <use href="#..."> so icons work before hydrate.
+  const svgTemplates =
+    html.match(
+      /<div id="svg-templates"[^>]*>[\s\S]*?<\/div>(?=\s*(?:<!-- Start of bodyEnd -->|<script|<\/body>|$))/i,
+    )?.[0] ??
+    html.match(/<div id="svg-templates"[^>]*>[\s\S]*?<\/div>/i)?.[0] ??
+    "";
+
+  // Port Framer custom bodyEnd styles (e.g. ::selection) into the snapshot.
+  const bodyEnd = html.includes("<!-- Start of bodyEnd -->")
+    ? html.split("<!-- Start of bodyEnd -->")[1] ?? ""
+    : "";
+  const bodyEndStyles = Array.from(
+    bodyEnd.matchAll(/<style>([\s\S]*?)<\/style>/gi),
+  )
+    .map((match) => `<style data-framer-body-end>${match[1]}</style>`)
+    .join("");
+
+  return `${fontCss}${breakpointCss}${ssrCss}${htmlStyle}${bodyEndStyles}${main}${svgTemplates}`;
 }
 
 export function FramerSnapshot({ html }: { html: string }) {
