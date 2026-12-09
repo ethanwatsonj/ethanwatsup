@@ -37,8 +37,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/favicon.ico",
-        sizes: "any",
+        url: "/framer/YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+        type: "image/png",
+        sizes: "64x64",
       },
       {
         url: "/framer/YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
@@ -49,6 +50,10 @@ export const metadata: Metadata = {
         url: "/framer/bfOy4Myu1wwKcnrpFBv23wQ1qc.png",
         type: "image/png",
         media: "(prefers-color-scheme: dark)",
+      },
+      {
+        url: "/favicon.ico",
+        sizes: "any",
       },
     ],
     apple: "/framer/TxadVkoudO14vo0wdwnDrkhdcc0.png",

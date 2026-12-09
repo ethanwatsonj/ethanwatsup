@@ -25,7 +25,6 @@ export const headerLinks: NavItem[] = [
 export const navLinks: NavItem[] = [
   { label: "Work", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Archive", href: "/archive" },
   {
     label: "Resume",
     href: "https://drive.google.com/file/d/1RcxjAb6OlPWpYpuqYgsAAcg-ya0A993H/view?usp=sharing",

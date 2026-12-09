@@ -34,7 +34,7 @@ export function GrabbitPage() {
               {grabbitMeta.summary}
             </p>
 
-            <div className="flex w-min flex-col items-center gap-6 tablet:flex-row">
+            <div className="flex w-fit flex-col items-center gap-6 tablet:flex-row">
               <a
                 href={grabbitMeta.downloadHref}
                 target="_blank"
@@ -47,7 +47,7 @@ export function GrabbitPage() {
                 href={grabbitMeta.followHref}
                 target="_blank"
                 rel="noreferrer"
-                className="shrink-0 font-sans text-lg leading-[1.6] text-blue-500 underline"
+                className="inline-flex shrink-0 items-center justify-center self-center font-sans text-lg leading-[1.6] text-blue-500 underline"
               >
                 {grabbitMeta.followLabel}
               </a>

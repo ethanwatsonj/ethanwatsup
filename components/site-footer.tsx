@@ -33,54 +33,56 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <div className="flex w-min flex-none flex-col items-start gap-2">
-          <p className="font-sans text-base font-semibold leading-[1.3] tracking-[0.02em] text-ink-footer">
-            Navigation
-          </p>
-          <div className="flex flex-col gap-2">
-            {navLinks.map((item) =>
-              item.external ? (
+        <div className="flex flex-none gap-8">
+          <div className="flex w-min flex-col items-start gap-2">
+            <p className="font-sans text-base font-semibold leading-[1.3] tracking-[0.02em] text-ink-footer">
+              Navigation
+            </p>
+            <div className="flex flex-col gap-2">
+              {navLinks.map((item) =>
+                item.external ? (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-mono text-sm text-ink transition-colors hover:text-ink-soft"
+                    style={{ fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on' }}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="font-mono text-sm text-ink transition-colors hover:text-ink-soft"
+                    style={{ fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on' }}
+                  >
+                    {item.label}
+                  </Link>
+                ),
+              )}
+            </div>
+          </div>
+
+          <div className="flex w-min flex-col items-start gap-2">
+            <p className="font-sans text-base font-semibold leading-[1.3] tracking-[0.02em] text-ink-footer">
+              Connect
+            </p>
+            <div className="flex flex-col gap-2">
+              {socialLinks.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noreferrer" : undefined}
                   className="font-mono text-sm text-ink transition-colors hover:text-ink-soft"
                   style={{ fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on' }}
                 >
                   {item.label}
                 </a>
-              ) : (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="font-mono text-sm text-ink transition-colors hover:text-ink-soft"
-                  style={{ fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on' }}
-                >
-                  {item.label}
-                </Link>
-              ),
-            )}
-          </div>
-        </div>
-
-        <div className="flex w-min flex-none flex-col items-start gap-2">
-          <p className="font-sans text-base font-semibold leading-[1.3] tracking-[0.02em] text-ink-footer">
-            Connect
-          </p>
-          <div className="flex flex-col gap-2">
-            {socialLinks.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target={item.external ? "_blank" : undefined}
-                rel={item.external ? "noreferrer" : undefined}
-                className="font-mono text-sm text-ink transition-colors hover:text-ink-soft"
-                style={{ fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on' }}
-              >
-                {item.label}
-              </a>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
