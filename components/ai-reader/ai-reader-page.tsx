@@ -53,7 +53,7 @@ function SectionBlock({
 
 function AuthoredCompare() {
   return (
-    <div className="grid w-full grid-cols-1 gap-6 desktop:grid-cols-2 desktop:gap-6">
+    <div className="grid w-full grid-cols-1 items-start gap-6 desktop:grid-cols-2 desktop:gap-6">
       {authoredCompare.map((item) => {
         const emphasis = "bodyEmphasis" in item ? item.bodyEmphasis : null;
         const [before, after] = emphasis
@@ -62,12 +62,16 @@ function AuthoredCompare() {
 
         return (
           <figure key={item.title} className="flex w-full flex-col gap-4">
-            <CaseImage
-              src={item.src}
-              alt=""
-              width={item.width}
-              height={item.height}
-            />
+            {/* Framer equalizes both frames to ~1.40471 with object-fit:cover; object-position:center top */}
+            <div className="relative aspect-[1.40471] w-full overflow-hidden rounded-sm border border-neutral-200">
+              <Image
+                src={item.src}
+                alt=""
+                fill
+                className="object-cover object-top"
+                sizes="(min-width: 1000px) 550px, (min-width: 810px) calc((100vw - 48px) / 2), calc(100vw - 32px)"
+              />
+            </div>
             <figcaption className="flex flex-col gap-2">
               <p
                 className={`${label} ${item.titleMuted ? "text-neutral-700" : "text-ink"}`}

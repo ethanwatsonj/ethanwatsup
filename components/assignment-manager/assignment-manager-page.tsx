@@ -41,7 +41,7 @@ function SectionBlock({
   wideTitle?: boolean;
 }) {
   return (
-    <div className="flex w-full flex-col items-stretch gap-3">
+    <div className="flex w-full flex-col items-stretch gap-6">
       <h2 className={`${heading} ${wideTitle ? "w-full" : measure}`}>{title}</h2>
       {children}
     </div>
@@ -75,7 +75,7 @@ function ComparePair({
               height={item.height}
             />
           )}
-          <figcaption className="flex flex-col gap-2">
+          <figcaption className="flex flex-col gap-3">
             <p
               className={`${label} ${item.titleMuted ? "text-neutral-700" : "text-ink"}`}
             >
@@ -409,7 +409,7 @@ export function AssignmentManagerPage() {
                           width={item.width}
                           height={item.height}
                         />
-                        <figcaption className="flex flex-col gap-2">
+                        <figcaption className="flex flex-col gap-3">
                           <p className={`${label} text-ink`}>{item.title}</p>
                           <p className={prose}>{item.body}</p>
                         </figcaption>
