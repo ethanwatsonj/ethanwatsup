@@ -73,7 +73,6 @@ export function GrabbitPage() {
                   width={card.width}
                   height={card.height}
                   rounded="rounded-[12px]"
-                  className="border border-neutral-200"
                 />
               </article>
             ))}

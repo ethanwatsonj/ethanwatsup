@@ -16,7 +16,9 @@ export function CaseImage({
   height = 2160,
 }: MediaProps) {
   return (
-    <div className={`w-full overflow-hidden rounded-sm ${className}`}>
+    <div
+      className={`w-full overflow-hidden rounded-sm border border-neutral-200 ${className}`}
+    >
       <Image
         src={src}
         alt={alt}
@@ -31,7 +33,9 @@ export function CaseImage({
 
 export function CaseVideo({ src, className = "" }: MediaProps) {
   return (
-    <div className={`w-full overflow-hidden rounded-sm ${className}`}>
+    <div
+      className={`w-full overflow-hidden rounded-sm border border-neutral-200 ${className}`}
+    >
       <video
         src={src}
         className="h-auto w-full"

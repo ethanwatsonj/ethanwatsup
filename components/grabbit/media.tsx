@@ -19,7 +19,9 @@ export function CaseImage({
   height = 2160,
 }: MediaProps) {
   return (
-    <div className={`w-full overflow-hidden ${rounded} ${className}`}>
+    <div
+      className={`w-full overflow-hidden border border-neutral-200 ${rounded} ${className}`}
+    >
       <Image
         src={src}
         alt={alt}
