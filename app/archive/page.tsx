@@ -1,8 +1,12 @@
-import { FramerPage } from "@/components/framer-page";
-import { metadataForFramerFile } from "@/lib/framer-meta";
+import type { Metadata } from "next";
 
-export const metadata = metadataForFramerFile("archive", "/archive");
+import { ArchivePage } from "@/components/archive/archive-page";
 
-export default function ArchivePage() {
-  return <FramerPage fileName="archive" />;
+export const metadata: Metadata = {
+  title: "Archive — Ethan Watson",
+  description: "Archived projects and explorations by Ethan Watson.",
+};
+
+export default function Page() {
+  return <ArchivePage />;
 }

@@ -1,18 +1,39 @@
 import type { Metadata } from "next";
+import { Geist, Geist_Mono, Onest } from "next/font/google";
 import "./globals.css";
-import {
-  DEFAULT_DESCRIPTION,
-  DEFAULT_OG_IMAGE,
-  SITE_URL,
-} from "@/lib/framer-meta";
+
+const onest = Onest({
+  variable: "--font-onest",
+  subsets: ["latin"],
+});
+
+const geist = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const siteDescription =
+  "Ethan leads and supports product lifecycles from strategy to launch. He has experiences crafting user experiences, identities, and seamless digital interactions. This portfolio is a reflection of the current work of Ethan Watson";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Ethan Watson",
-    template: "%s",
+  title: "Ethan Watson",
+  description: siteDescription,
+  openGraph: {
+    title: "Ethan Watson",
+    description: siteDescription,
+    images: [{ url: "/framer/WyC28dnxig37xmkmvIZpER0qws.png" }],
   },
-  description: DEFAULT_DESCRIPTION,
+  twitter: {
+    card: "summary_large_image",
+    title: "Ethan Watson",
+    description: siteDescription,
+    images: ["/framer/WyC28dnxig37xmkmvIZpER0qws.png"],
+  },
   icons: {
     icon: [
       {
@@ -32,25 +53,17 @@ export const metadata: Metadata = {
     ],
     apple: "/framer/TxadVkoudO14vo0wdwnDrkhdcc0.png",
   },
-  openGraph: {
-    type: "website",
-    url: SITE_URL,
-    title: "Ethan Watson",
-    description: DEFAULT_DESCRIPTION,
-    images: [{ url: DEFAULT_OG_IMAGE }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Ethan Watson",
-    description: DEFAULT_DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE],
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={`${onest.variable} ${geist.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
+        {children}
+      </body>
     </html>
   );
 }

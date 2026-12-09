@@ -1,8 +1,5 @@
-import { FramerPage } from "@/components/framer-page";
-import { metadataForFramerFile } from "@/lib/framer-meta";
+import { HomePage } from "@/components/home/home-page";
 
-export const metadata = metadataForFramerFile("home", "/");
-
-export default function HomePage() {
-  return <FramerPage fileName="home" />;
+export default function Home() {
+  return <HomePage />;
 }

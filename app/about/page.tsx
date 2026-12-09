@@ -1,8 +1,13 @@
-import { FramerPage } from "@/components/framer-page";
-import { metadataForFramerFile } from "@/lib/framer-meta";
+import type { Metadata } from "next";
 
-export const metadata = metadataForFramerFile("about", "/about");
+import { AboutPage } from "@/components/about/about-page";
+import { aboutMeta } from "@/lib/about-data";
 
-export default function AboutPage() {
-  return <FramerPage fileName="about" />;
+export const metadata: Metadata = {
+  title: aboutMeta.title,
+  description: aboutMeta.description,
+};
+
+export default function About() {
+  return <AboutPage />;
 }
