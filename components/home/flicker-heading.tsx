@@ -8,19 +8,39 @@ import { useEffect, useRef } from "react";
  */
 const FLICKER_GLYPH = "⁕";
 const FLICKER_VOWELS = new Set(["a", "o", "e"]);
-const FLICKER_SPIN = "home-flicker-spin 3.2s linear infinite";
+const FLICKER_SPIN_ID = "home-flicker-spin";
+const FLICKER_SPIN_MS = 3200;
 const FLICKER_FREQUENCY = 0.35;
 const FLICKER_TRANSITION_MS = 510;
 const FLICKER_HOVER_FLASH_MS = 140;
 const SQUARE_COLOR = "#000000";
+/** Optical size vs Onest headline: fallback ⁕ sits a little under x-height at 1em. */
+const FLICKER_GLYPH_SIZE = "1.08em";
 
-function ensureFlickerKeyframes() {
-  if (document.getElementById("home-flicker-keyframes")) return;
-  const style = document.createElement("style");
-  style.id = "home-flicker-keyframes";
-  style.textContent =
-    "@keyframes home-flicker-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }";
-  document.head.appendChild(style);
+function stopFlickerSpin(span: HTMLElement) {
+  for (const animation of span.getAnimations()) {
+    if (animation.id === FLICKER_SPIN_ID) animation.cancel();
+  }
+  span.style.animation = "";
+  span.style.transform = "";
+}
+
+function startFlickerSpin(span: HTMLElement) {
+  const existing = span.getAnimations().find((animation) => animation.id === FLICKER_SPIN_ID);
+  if (existing) {
+    if (existing.playState === "running") return;
+    if (existing.playState === "paused") {
+      existing.play();
+      return;
+    }
+    existing.cancel();
+  }
+  span.style.animation = "none";
+  const animation = span.animate(
+    [{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }],
+    { duration: FLICKER_SPIN_MS, iterations: Infinity, easing: "linear" },
+  );
+  animation.id = FLICKER_SPIN_ID;
 }
 
 function shuffle<T>(items: T[]): T[] {
@@ -36,10 +56,11 @@ function startFlicker(h1: HTMLElement) {
   const wordSpans = [...h1.querySelectorAll<HTMLElement>("[data-flicker-word]")];
   if (!wordSpans.length) return () => {};
 
-  ensureFlickerKeyframes();
-
   type Letter = { span: HTMLElement; ch: string };
   const letters: Letter[] = [];
+  // Unitless leading (e.g. 1.2) inherits as a multiplier, so a 1.08em glyph would
+  // grow the used line box. Pin each letter to the heading's used line-height.
+  const lineBox = getComputedStyle(h1).lineHeight;
 
   for (const word of wordSpans) {
     const text = word.textContent ?? "";
@@ -50,7 +71,10 @@ function startFlicker(h1: HTMLElement) {
       span.style.display = "inline-block";
       span.style.font = "inherit";
       span.style.letterSpacing = "inherit";
-      span.style.lineHeight = "inherit";
+      span.style.lineHeight = lineBox;
+      // Same-height inline-blocks: top alignment keeps the line box when a
+      // 1.08em fallback glyph shifts the baseline.
+      span.style.verticalAlign = "top";
       word.appendChild(span);
       if (FLICKER_VOWELS.has(ch)) letters.push({ span, ch });
     }
@@ -76,35 +100,38 @@ function startFlicker(h1: HTMLElement) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const clearSpan = (span: HTMLElement) => {
+    stopFlickerSpin(span);
     span.style.fontFamily = "";
+    span.style.fontSize = "";
     span.style.color = "";
     span.style.backgroundColor = "";
     span.style.borderRadius = "";
     span.style.padding = "";
     span.style.transformOrigin = "";
-    span.style.animation = "";
-    span.style.transform = "";
   };
 
   const paintAsterisk = (span: HTMLElement, flashing: boolean) => {
-    span.textContent = FLICKER_GLYPH;
-    span.style.fontFamily =
-      '"Onest", "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", serif';
+    if (span.textContent !== FLICKER_GLYPH) span.textContent = FLICKER_GLYPH;
+    // Inherit the headline stack so ⁕ uses the same fallback face as missing Onest glyphs.
+    span.style.fontFamily = "inherit";
+    span.style.fontSize = FLICKER_GLYPH_SIZE;
+    span.style.lineHeight = lineBox;
+    span.style.verticalAlign = "top";
     span.style.display = "inline-block";
     span.style.transformOrigin = "50% 56%";
     if (flashing) {
+      stopFlickerSpin(span);
       span.style.color = "#FFFFFF";
       span.style.backgroundColor = "#000000";
       span.style.borderRadius = "2px";
       span.style.padding = "0 0.08em";
-      span.style.animation = "none";
-      span.style.transform = "";
     } else {
       span.style.color = SQUARE_COLOR;
       span.style.backgroundColor = "transparent";
       span.style.borderRadius = "0";
       span.style.padding = "0";
-      span.style.animation = reduced ? "none" : FLICKER_SPIN;
+      if (reduced) stopFlickerSpin(span);
+      else startFlickerSpin(span);
     }
   };
 
@@ -129,8 +156,7 @@ function startFlicker(h1: HTMLElement) {
         letter.span.style.color = "#FFFFFF";
         letter.span.style.borderRadius = "2px";
         letter.span.style.padding = "0 0.08em";
-        letter.span.style.animation = "none";
-        letter.span.style.transform = "";
+        stopFlickerSpin(letter.span);
         return;
       }
       // Idle transition ← glyph: asterisk sits in the inverted box first.
