@@ -70,6 +70,14 @@ function MediaImage({
   );
 }
 
+/** Source MP4 is 598×598 with a black top row and gray left column. */
+const FEATURED_VIDEO_CROP_PX = 2;
+const FEATURED_VIDEO_SRC_PX = 598;
+const featuredVideoVisiblePx = FEATURED_VIDEO_SRC_PX - FEATURED_VIDEO_CROP_PX;
+const featuredVideoScale = FEATURED_VIDEO_SRC_PX / featuredVideoVisiblePx;
+const featuredVideoOffset =
+  (FEATURED_VIDEO_CROP_PX / featuredVideoVisiblePx) * 100;
+
 function MediaVideo({
   src,
   className = "",
@@ -81,7 +89,13 @@ function MediaVideo({
     <div className={`relative ${mediaBorder} ${className}`}>
       <video
         src={src}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute object-cover"
+        style={{
+          width: `${featuredVideoScale * 100}%`,
+          height: `${featuredVideoScale * 100}%`,
+          left: `-${featuredVideoOffset}%`,
+          top: `-${featuredVideoOffset}%`,
+        }}
         autoPlay
         muted
         loop

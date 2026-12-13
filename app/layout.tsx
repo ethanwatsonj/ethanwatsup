@@ -37,26 +37,22 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/framer/YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+        url: "/icon.png?v=framer",
         type: "image/png",
-        sizes: "64x64",
+        sizes: "32x32",
       },
       {
-        url: "/framer/YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
+        url: "/framer/YVH12csiR9VXZHM2G0M9Zh1xiQ.png?v=framer",
         type: "image/png",
         media: "(prefers-color-scheme: light)",
       },
       {
-        url: "/framer/bfOy4Myu1wwKcnrpFBv23wQ1qc.png",
+        url: "/framer/bfOy4Myu1wwKcnrpFBv23wQ1qc.png?v=framer",
         type: "image/png",
         media: "(prefers-color-scheme: dark)",
       },
-      {
-        url: "/favicon.ico",
-        sizes: "any",
-      },
     ],
-    apple: "/framer/TxadVkoudO14vo0wdwnDrkhdcc0.png",
+    apple: "/apple-touch-icon.png?v=framer",
   },
 };
 
