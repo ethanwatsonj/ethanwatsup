@@ -4,9 +4,11 @@ import { useEffect, useRef } from "react";
 
 /**
  * Exact port of Framer home flicker (module -Id8rlK1…):
- * vowels a/o/e → ⁕, 510ms inverted flash, max 3 glyphs, hover plain mode.
+ * vowels a/o/e → Onest asterisk SVG, 510ms inverted flash, max 3 glyphs, hover plain mode.
+ *
+ * Onest has no U+2055 ⁕. The closest face-matching mark is U+002A, drawn here from
+ * the variable Onest outlines instanced at weight 500 (the headline weight).
  */
-const FLICKER_GLYPH = "⁕";
 const FLICKER_VOWELS = new Set(["a", "o", "e"]);
 const FLICKER_SPIN_ID = "home-flicker-spin";
 const FLICKER_SPIN_MS = 3200;
@@ -14,11 +16,45 @@ const FLICKER_FREQUENCY = 0.35;
 const FLICKER_TRANSITION_MS = 510;
 const FLICKER_HOVER_FLASH_MS = 140;
 const SQUARE_COLOR = "#000000";
-/** Optical size vs Onest headline: fallback ⁕ sits a little under x-height at 1em. */
-const FLICKER_GLYPH_SIZE = "1.08em";
-/** Onest has no ⁕; Helvetica/system fallback draws it near cap height. */
-const FLICKER_GLYPH_FONT =
-  '"Onest", "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", serif';
+const SVG_NS = "http://www.w3.org/2000/svg";
+/** Onest 500 asterisk advance, in em. Sidebearings stay the font’s 0.065em. */
+const ONEST_ASTERISK_ADVANCE_EM = 0.43;
+/** Ink center of the flipped path inside the 1em SVG (viewBox 0 0 430 1000). */
+const ONEST_ASTERISK_CENTER_Y = 0.4136;
+/**
+ * Onest U+002A outlines at wght 500, Y-flipped into an em square so the
+ * baseline sits on the SVG bottom and the mark keeps its native placement.
+ */
+const ONEST_ASTERISK_PATH =
+  "M160.8 556.6 L98.4 510.6 L159 434.4 L65 407.8 L88.4 334.4 L180 368.4 L176 270.6 L254.2 270.6 L250.2 368.4 L341 334.4 L365.2 407.8 L271.2 434.4 L331.8 510.6 L269.4 556.6 L215.2 475.6 Z";
+
+function createAsteriskSvg() {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("data-flicker-asterisk", "");
+  svg.setAttribute("viewBox", "0 0 430 1000");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.style.display = "block";
+  svg.style.width = `${ONEST_ASTERISK_ADVANCE_EM}em`;
+  svg.style.height = "1em";
+  svg.style.overflow = "visible";
+  const path = document.createElementNS(SVG_NS, "path");
+  path.setAttribute("d", ONEST_ASTERISK_PATH);
+  path.setAttribute("fill", "currentColor");
+  svg.appendChild(path);
+  return svg;
+}
+
+function measureBaselineFromTop(span: HTMLElement) {
+  const probe = document.createElement("span");
+  probe.setAttribute("aria-hidden", "true");
+  probe.style.cssText =
+    "display:inline-block;width:0;height:0;overflow:hidden;vertical-align:baseline;padding:0;margin:0;border:0;";
+  span.appendChild(probe);
+  const offset = probe.getBoundingClientRect().top - span.getBoundingClientRect().top;
+  probe.remove();
+  return offset;
+}
 
 function stopFlickerSpin(span: HTMLElement) {
   for (const animation of span.getAnimations()) {
@@ -61,9 +97,10 @@ function startFlicker(h1: HTMLElement) {
 
   type Letter = { span: HTMLElement; ch: string };
   const letters: Letter[] = [];
-  // Unitless leading (e.g. 1.2) inherits as a multiplier, so a 1.08em glyph would
-  // grow the used line box. Pin each letter to the heading's used line-height.
+  // Unitless leading (e.g. 1.2) inherits as a multiplier. Pin each letter to the
+  // heading's used line-height so an asterisk SVG cannot grow the line box.
   const lineBox = getComputedStyle(h1).lineHeight;
+  const fontSize = parseFloat(getComputedStyle(h1).fontSize);
 
   for (const word of wordSpans) {
     const text = word.textContent ?? "";
@@ -75,8 +112,8 @@ function startFlicker(h1: HTMLElement) {
       span.style.font = "inherit";
       span.style.letterSpacing = "inherit";
       span.style.lineHeight = lineBox;
-      // Same-height inline-blocks: top alignment keeps the line box when a
-      // 1.08em fallback glyph shifts the baseline.
+      span.style.height = lineBox;
+      // Same-height inline-blocks: top alignment keeps the line box stable.
       span.style.verticalAlign = "top";
       word.appendChild(span);
       if (FLICKER_VOWELS.has(ch)) letters.push({ span, ch });
@@ -84,6 +121,8 @@ function startFlicker(h1: HTMLElement) {
   }
 
   if (!letters.length) return () => {};
+
+  const baselineFromTop = measureBaselineFromTop(letters[0]!.span);
 
   const glyphs = new Set<number>();
   const toGlyph = new Set<number>();
@@ -102,6 +141,17 @@ function startFlicker(h1: HTMLElement) {
   let inView = false;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const alignAsterisk = (span: HTMLElement, svg: SVGSVGElement) => {
+    // SVG em-square baseline is the bottom edge; park that on the letter baseline.
+    svg.style.marginTop = `${baselineFromTop - fontSize}px`;
+    const spanRect = span.getBoundingClientRect();
+    const svgRect = svg.getBoundingClientRect();
+    const originX = svgRect.left - spanRect.left + svgRect.width / 2;
+    const originY =
+      svgRect.top - spanRect.top + ONEST_ASTERISK_CENTER_Y * fontSize;
+    span.style.transformOrigin = `${originX}px ${originY}px`;
+  };
+
   const clearSpan = (span: HTMLElement) => {
     stopFlickerSpin(span);
     span.style.fontFamily = "";
@@ -110,17 +160,22 @@ function startFlicker(h1: HTMLElement) {
     span.style.backgroundColor = "";
     span.style.borderRadius = "";
     span.style.padding = "";
+    span.style.height = lineBox;
     span.style.transformOrigin = "";
   };
 
   const paintAsterisk = (span: HTMLElement, flashing: boolean) => {
-    if (span.textContent !== FLICKER_GLYPH) span.textContent = FLICKER_GLYPH;
-    span.style.fontFamily = FLICKER_GLYPH_FONT;
-    span.style.fontSize = FLICKER_GLYPH_SIZE;
+    let svg = span.querySelector<SVGSVGElement>("[data-flicker-asterisk]");
+    if (!svg) {
+      span.replaceChildren(createAsteriskSvg());
+      svg = span.querySelector<SVGSVGElement>("[data-flicker-asterisk]");
+    }
+    if (!svg) return;
     span.style.lineHeight = lineBox;
+    span.style.height = lineBox;
     span.style.verticalAlign = "top";
     span.style.display = "inline-block";
-    span.style.transformOrigin = "50% 56%";
+    span.style.overflow = "visible";
     if (flashing) {
       stopFlickerSpin(span);
       span.style.color = "#FFFFFF";
@@ -135,6 +190,7 @@ function startFlicker(h1: HTMLElement) {
       if (reduced) stopFlickerSpin(span);
       else startFlickerSpin(span);
     }
+    alignAsterisk(span, svg);
   };
 
   const paint = () => {
@@ -374,7 +430,21 @@ export function FlickerHeading({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    return startFlicker(el);
+    let cancelled = false;
+    let stop = () => {};
+    const start = () => {
+      if (cancelled || !ref.current) return;
+      stop = startFlicker(ref.current);
+    };
+    if (document.fonts?.ready) {
+      void document.fonts.ready.then(start);
+    } else {
+      start();
+    }
+    return () => {
+      cancelled = true;
+      stop();
+    };
   }, [words]);
 
   return (
