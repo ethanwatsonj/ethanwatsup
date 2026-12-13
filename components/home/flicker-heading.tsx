@@ -16,6 +16,9 @@ const FLICKER_HOVER_FLASH_MS = 140;
 const SQUARE_COLOR = "#000000";
 /** Optical size vs Onest headline: fallback ⁕ sits a little under x-height at 1em. */
 const FLICKER_GLYPH_SIZE = "1.08em";
+/** Onest has no ⁕; Helvetica/system fallback draws it near cap height. */
+const FLICKER_GLYPH_FONT =
+  '"Onest", "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", serif';
 
 function stopFlickerSpin(span: HTMLElement) {
   for (const animation of span.getAnimations()) {
@@ -112,8 +115,7 @@ function startFlicker(h1: HTMLElement) {
 
   const paintAsterisk = (span: HTMLElement, flashing: boolean) => {
     if (span.textContent !== FLICKER_GLYPH) span.textContent = FLICKER_GLYPH;
-    // Inherit the headline stack so ⁕ uses the same fallback face as missing Onest glyphs.
-    span.style.fontFamily = "inherit";
+    span.style.fontFamily = FLICKER_GLYPH_FONT;
     span.style.fontSize = FLICKER_GLYPH_SIZE;
     span.style.lineHeight = lineBox;
     span.style.verticalAlign = "top";
