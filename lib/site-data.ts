@@ -15,11 +15,6 @@ export type WorkItem = {
 
 export const headerLinks: NavItem[] = [
   { label: "About", href: "/about" },
-  {
-    label: "Resume",
-    href: "https://drive.google.com/file/d/1RcxjAb6OlPWpYpuqYgsAAcg-ya0A993H/view?usp=sharing",
-    external: true,
-  },
 ];
 
 export const navLinks: NavItem[] = [
