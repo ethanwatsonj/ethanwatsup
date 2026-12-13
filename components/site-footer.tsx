@@ -33,12 +33,12 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <div className="flex flex-none gap-8">
-          <div className="flex w-min flex-col items-start gap-2">
+        <div className="flex w-full flex-none flex-col gap-6 tablet:w-auto tablet:flex-row tablet:gap-8">
+          <div className="flex w-full flex-col items-start gap-2 tablet:w-min">
             <p className="font-sans text-base font-semibold leading-[1.3] tracking-[0.02em] text-ink-footer">
               Navigation
             </p>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-row flex-wrap items-center gap-x-4 gap-y-2 tablet:flex-col tablet:items-start tablet:gap-2">
               {navLinks.map((item) =>
                 item.external ? (
                   <a
@@ -65,11 +65,11 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="flex w-min flex-col items-start gap-2">
+          <div className="flex w-full flex-col items-start gap-2 tablet:w-min">
             <p className="font-sans text-base font-semibold leading-[1.3] tracking-[0.02em] text-ink-footer">
               Connect
             </p>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-row flex-wrap items-center gap-x-4 gap-y-2 tablet:flex-col tablet:items-start tablet:gap-2">
               {socialLinks.map((item) => (
                 <a
                   key={item.label}
