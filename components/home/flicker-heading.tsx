@@ -4,10 +4,8 @@ import { useEffect, useRef } from "react";
 
 /**
  * Exact port of Framer home flicker (module -Id8rlK1…):
- * vowels a/o/e → Onest asterisk SVG, 510ms inverted flash, max 3 glyphs, hover plain mode.
- *
- * Onest has no U+2055 ⁕. The closest face-matching mark is U+002A, drawn here from
- * the variable Onest outlines instanced at weight 500 (the headline weight).
+ * vowels a/o/e → asterisk, 510ms inverted flash, max 3 glyphs, hover plain mode.
+ * The mark is a rounded six-point asterisk, drawn as SVG so it keeps the headline’s size.
  */
 const FLICKER_VOWELS = new Set(["a", "o", "e"]);
 const FLICKER_SPIN_ID = "home-flicker-spin";
@@ -15,29 +13,35 @@ const FLICKER_SPIN_MS = 3200;
 const FLICKER_FREQUENCY = 0.35;
 const FLICKER_TRANSITION_MS = 510;
 const FLICKER_HOVER_FLASH_MS = 140;
-const SQUARE_COLOR = "#000000";
 const SVG_NS = "http://www.w3.org/2000/svg";
-/** Onest 500 asterisk advance, in em. Sidebearings stay the font’s 0.065em. */
-const ONEST_ASTERISK_ADVANCE_EM = 0.43;
-/** Ink center of the flipped path inside the 1em SVG (viewBox 0 0 430 1000). */
-const ONEST_ASTERISK_CENTER_Y = 0.4136;
+/** Onest lowercase x-height. The rounded six-point mark is drawn to this height. */
+const ASTERISK_HEIGHT_EM = 0.527;
+/** Extra advance on each side so the mark sits with the letters’ sidebearings. */
+const ASTERISK_SIDE_EM = 0.05;
 /**
- * Onest U+002A outlines at wght 500, Y-flipped into an em square so the
- * baseline sits on the SVG bottom and the mark keeps its native placement.
+ * Rounded six-point asterisk in a 100×100 box, one arm pointing up.
+ * Arms flare toward rounded tips, and the joins between arms are curved.
  */
-const ONEST_ASTERISK_PATH =
-  "M160.8 556.6 L98.4 510.6 L159 434.4 L65 407.8 L88.4 334.4 L180 368.4 L176 270.6 L254.2 270.6 L250.2 368.4 L341 334.4 L365.2 407.8 L271.2 434.4 L331.8 510.6 L269.4 556.6 L215.2 475.6 Z";
+const ASTERISK_PATH =
+  "M49.99 0.00 L51.77 0.03 L53.52 0.07 L55.22 0.18 L56.83 0.46 L58.34 0.96 L59.70 1.76 L60.84 3.03 L61.68 5.31 L61.47 10.97 L60.21 18.56 L58.72 25.34 L57.72 29.83 L57.09 32.87 L56.69 35.16 L57.06 37.84 L59.55 36.74 L61.34 35.22 L63.63 33.19 L66.95 30.19 L72.07 25.51 L78.05 20.58 L82.82 17.57 L85.22 17.17 L86.89 17.52 L88.28 18.28 L89.47 19.32 L90.51 20.59 L91.48 22.00 L92.41 23.48 L93.30 24.99 L94.16 26.55 L95.00 28.09 L95.75 29.62 L96.33 31.15 L96.64 32.71 L96.62 34.28 L96.10 35.90 L94.55 37.78 L89.55 40.42 L82.33 43.11 L75.72 45.21 L71.33 46.60 L68.38 47.58 L66.20 48.37 L64.06 50.02 L66.26 51.63 L68.48 52.43 L71.37 53.40 L75.64 54.78 L82.25 56.87 L89.51 59.57 L94.49 62.21 L96.04 64.08 L96.57 65.72 L96.61 67.29 L96.30 68.85 L95.73 70.38 L94.99 71.92 L94.17 73.47 L93.30 75.00 L92.39 76.51 L91.47 78.01 L90.53 79.43 L89.49 80.70 L88.30 81.75 L86.93 82.52 L85.26 82.88 L82.87 82.46 L78.07 79.45 L72.12 74.56 L67.01 69.88 L63.60 66.77 L61.29 64.71 L59.51 63.22 L57.02 62.18 L56.71 64.90 L57.13 67.21 L57.74 70.21 L58.69 74.59 L60.17 81.36 L61.46 89.00 L61.67 94.64 L60.83 96.92 L59.68 98.18 L58.33 99.01 L56.83 99.52 L55.21 99.79 L53.50 99.93 L51.77 99.99 L50.01 100.00 L48.23 99.97 L46.48 99.93 L44.78 99.82 L43.17 99.54 L41.66 99.04 L40.30 98.24 L39.16 96.97 L38.32 94.69 L38.53 89.03 L39.79 81.44 L41.28 74.66 L42.28 70.17 L42.91 67.13 L43.31 64.84 L42.94 62.16 L40.45 63.26 L38.66 64.78 L36.37 66.81 L33.05 69.81 L27.93 74.49 L21.95 79.42 L17.18 82.43 L14.78 82.83 L13.11 82.48 L11.72 81.72 L10.53 80.68 L9.49 79.41 L8.52 78.00 L7.59 76.52 L6.70 75.01 L5.84 73.45 L5.00 71.91 L4.25 70.38 L3.67 68.85 L3.36 67.29 L3.38 65.72 L3.90 64.10 L5.45 62.22 L10.45 59.58 L17.67 56.89 L24.28 54.79 L28.67 53.40 L31.62 52.42 L33.80 51.63 L35.94 49.98 L33.74 48.37 L31.52 47.57 L28.63 46.60 L24.36 45.22 L17.75 43.13 L10.49 40.43 L5.51 37.79 L3.96 35.92 L3.43 34.28 L3.39 32.71 L3.70 31.15 L4.27 29.62 L5.01 28.08 L5.83 26.53 L6.70 25.00 L7.61 23.49 L8.53 21.99 L9.47 20.57 L10.51 19.30 L11.70 18.25 L13.07 17.48 L14.74 17.12 L17.13 17.54 L21.93 20.55 L27.88 25.44 L32.99 30.12 L36.40 33.23 L38.71 35.29 L40.49 36.78 L42.98 37.82 L43.29 35.10 L42.87 32.79 L42.26 29.79 L41.31 25.41 L39.83 18.64 L38.54 11.00 L38.33 5.36 L39.17 3.08 L40.32 1.82 L41.67 0.99 L43.17 0.48 L44.79 0.21 L46.50 0.07 L48.23 0.01 Z";
 
-function asteriskSizePx(fontSize: number) {
-  return {
-    width: fontSize * ONEST_ASTERISK_ADVANCE_EM,
-    height: fontSize,
-  };
+function snapPx(value: number) {
+  const dpr = window.devicePixelRatio || 1;
+  return Math.round(value * dpr) / dpr;
 }
 
-/** Pin the SVG in px so a missing em size cannot fall back to the 300×150 default. */
-function sizeAsteriskSvg(svg: SVGSVGElement, fontSize: number) {
-  const { width, height } = asteriskSizePx(fontSize);
+function asteriskSize(fontSize: number) {
+  // Fractional CSS sizes get resampled and look soft. Snap to the device pixel grid.
+  const size = snapPx(fontSize * ASTERISK_HEIGHT_EM);
+  return { width: size, height: size };
+}
+
+function asteriskGap(fontSize: number) {
+  return snapPx(fontSize * ASTERISK_SIDE_EM);
+}
+
+function sizeAsterisk(svg: SVGSVGElement, fontSize: number) {
+  const { width, height } = asteriskSize(fontSize);
   const widthPx = `${width}px`;
   const heightPx = `${height}px`;
   svg.setAttribute("width", String(width));
@@ -48,30 +52,57 @@ function sizeAsteriskSvg(svg: SVGSVGElement, fontSize: number) {
   svg.style.maxHeight = heightPx;
 }
 
-function createAsteriskSvg(fontSize: number) {
+function snapAsterisk(svg: SVGSVGElement) {
+  const rect = svg.getBoundingClientRect();
+  const dx = snapPx(rect.left) - rect.left;
+  const dy = snapPx(rect.top) - rect.top;
+  if (Math.abs(dx) > 0.01) {
+    svg.style.marginLeft = `${(parseFloat(svg.style.marginLeft) || 0) + dx}px`;
+  }
+  if (Math.abs(dy) > 0.01) {
+    svg.style.marginTop = `${(parseFloat(svg.style.marginTop) || 0) + dy}px`;
+  }
+}
+
+/** Keep the flash box even on both sides of the mark. */
+function equalizeFlashInsets(span: HTMLElement, svg: SVGSVGElement, inset: number) {
+  const svgWidth = svg.getBoundingClientRect().width;
+  span.style.width = `${svgWidth + inset * 2}px`;
+  const spanRect = span.getBoundingClientRect();
+  const svgRect = svg.getBoundingClientRect();
+  const dx = spanRect.left + inset - svgRect.left;
+  if (Math.abs(dx) > 0.01) {
+    svg.style.marginLeft = `${(parseFloat(svg.style.marginLeft) || 0) + dx}px`;
+  }
+}
+
+function createAsterisk(fontSize: number) {
   const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("data-flicker-asterisk", "");
-  svg.setAttribute("viewBox", "0 0 430 1000");
+  svg.setAttribute("viewBox", "0 0 100 100");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
   svg.style.display = "block";
   svg.style.overflow = "visible";
-  sizeAsteriskSvg(svg, fontSize);
-  const path = document.createElementNS(SVG_NS, "path");
-  path.setAttribute("d", ONEST_ASTERISK_PATH);
-  path.setAttribute("fill", "currentColor");
-  svg.appendChild(path);
+  svg.style.shapeRendering = "geometricPrecision";
+  sizeAsterisk(svg, fontSize);
+  const mark = document.createElementNS(SVG_NS, "path");
+  mark.setAttribute("d", ASTERISK_PATH);
+  mark.setAttribute("fill", "currentColor");
+  mark.setAttribute("shape-rendering", "geometricPrecision");
+  svg.appendChild(mark);
   return svg;
 }
 
-function measureBaselineFromTop(span: HTMLElement) {
-  const probe = document.createElement("span");
-  probe.setAttribute("aria-hidden", "true");
-  probe.style.cssText =
+/** Distance from the letter box top to the text baseline. */
+function measureBaseline(span: HTMLElement) {
+  const marker = document.createElement("span");
+  marker.setAttribute("aria-hidden", "true");
+  marker.style.cssText =
     "display:inline-block;width:0;height:0;overflow:hidden;vertical-align:baseline;padding:0;margin:0;border:0;";
-  span.appendChild(probe);
-  const offset = probe.getBoundingClientRect().top - span.getBoundingClientRect().top;
-  probe.remove();
+  span.appendChild(marker);
+  const offset = marker.getBoundingClientRect().top - span.getBoundingClientRect().top;
+  marker.remove();
   return offset;
 }
 
@@ -114,16 +145,14 @@ function startFlicker(h1: HTMLElement) {
   const wordSpans = [...h1.querySelectorAll<HTMLElement>("[data-flicker-word]")];
   if (!wordSpans.length) return () => {};
 
-  type Letter = { span: HTMLElement; ch: string };
+  type Letter = { span: HTMLElement; ch: string; slot: number };
   const letters: Letter[] = [];
-  // Unitless leading (e.g. 1.2) inherits as a multiplier. Pin each letter to the
-  // heading's used line-height so an asterisk SVG cannot grow the line box.
+  // Unitless leading (e.g. 1.2) inherits as a multiplier, so a 1em glyph would
+  // grow the used line box. Pin each letter to the heading's used line-height.
   const lineBox = getComputedStyle(h1).lineHeight;
   const fontSize = parseFloat(getComputedStyle(h1).fontSize);
 
   for (const word of wordSpans) {
-    // A previous run may have left SVG asterisks in the word. Rebuild from the
-    // original letters so a restart cannot drop vowels or keep a stale glyph.
     const text = word.dataset.flickerText ?? word.textContent ?? "";
     word.dataset.flickerText = text;
     word.textContent = "";
@@ -136,16 +165,18 @@ function startFlicker(h1: HTMLElement) {
       span.style.letterSpacing = "inherit";
       span.style.lineHeight = lineBox;
       span.style.height = lineBox;
-      // Same-height inline-blocks: top alignment keeps the line box stable.
+      // Same-height inline-blocks: top alignment keeps the line box.
       span.style.verticalAlign = "top";
       word.appendChild(span);
-      if (FLICKER_VOWELS.has(ch)) letters.push({ span, ch });
+      if (FLICKER_VOWELS.has(ch)) {
+        letters.push({ span, ch, slot: span.getBoundingClientRect().width });
+      }
     }
   }
 
   if (!letters.length) return () => {};
 
-  const baselineFromTop = measureBaselineFromTop(letters[0]!.span);
+  const baseline = measureBaseline(letters[0]!.span);
 
   const glyphs = new Set<number>();
   const toGlyph = new Set<number>();
@@ -161,23 +192,9 @@ function startFlicker(h1: HTMLElement) {
   let restoring = false;
   let tickTimer: number | null = null;
   let hoverTimer: number | null = null;
-  let restoreTimer: number | null = null;
-  let guardTimer: number | null = null;
+  let sizeTimer: number | null = null;
   let inView = false;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const alignAsterisk = (span: HTMLElement, svg: SVGSVGElement) => {
-    sizeAsteriskSvg(svg, fontSize);
-    // SVG em-square baseline is the bottom edge; park that on the letter baseline.
-    svg.style.marginTop = `${baselineFromTop - fontSize}px`;
-    // SVG elements do not expose offsetLeft, and transformed bounding boxes
-    // move while the span spins. Place the pivot from the pinned SVG box.
-    const padLeft = parseFloat(getComputedStyle(span).paddingLeft) || 0;
-    const marginTop = baselineFromTop - fontSize;
-    const originX = padLeft + (fontSize * ONEST_ASTERISK_ADVANCE_EM) / 2;
-    const originY = marginTop + ONEST_ASTERISK_CENTER_Y * fontSize;
-    span.style.transformOrigin = `${originX}px ${originY}px`;
-  };
 
   const clearSpan = (span: HTMLElement) => {
     stopFlickerSpin(span);
@@ -188,17 +205,20 @@ function startFlicker(h1: HTMLElement) {
     span.style.borderRadius = "";
     span.style.padding = "";
     span.style.height = lineBox;
+    span.style.width = "";
+    span.style.overflow = "";
     span.style.transformOrigin = "";
   };
 
-  const paintAsterisk = (span: HTMLElement, flashing: boolean) => {
+  const paintAsterisk = (span: HTMLElement, flashing: boolean, slot: number) => {
     let svg = span.querySelector<SVGSVGElement>("[data-flicker-asterisk]");
     if (!svg) {
-      span.replaceChildren(createAsteriskSvg(fontSize));
+      span.replaceChildren(createAsterisk(fontSize));
       svg = span.querySelector<SVGSVGElement>("[data-flicker-asterisk]");
     }
     if (!svg) return;
-    sizeAsteriskSvg(svg, fontSize);
+
+    sizeAsterisk(svg, fontSize);
     span.style.lineHeight = lineBox;
     span.style.height = lineBox;
     span.style.verticalAlign = "top";
@@ -209,15 +229,28 @@ function startFlicker(h1: HTMLElement) {
       span.style.color = "#FFFFFF";
       span.style.backgroundColor = "#000000";
       span.style.borderRadius = "2px";
-      span.style.padding = "0 0.08em";
+      // Horizontal padding plus border-box width was pushing the mark into the right edge.
+      span.style.padding = "0";
     } else {
-      span.style.color = SQUARE_COLOR;
+      span.style.color = "";
       span.style.backgroundColor = "transparent";
       span.style.borderRadius = "0";
       span.style.padding = "0";
       if (reduced) stopFlickerSpin(span);
     }
-    alignAsterisk(span, svg);
+    sizeAsterisk(svg, fontSize);
+    const { width, height } = asteriskSize(fontSize);
+    const gap = asteriskGap(fontSize);
+    const inset = flashing ? snapPx(fontSize * 0.08) : 0;
+    // Keep a little side room so the mark doesn't crowd the neighboring letters.
+    const box = flashing ? width + inset * 2 : Math.max(slot, width) + gap * 2;
+    span.style.width = `${box}px`;
+    svg.style.marginLeft = `${flashing ? inset : (box - width) / 2}px`;
+    // The downward arm ends on the SVG bottom. Sit that point on the baseline.
+    svg.style.marginTop = `${baseline - height}px`;
+    snapAsterisk(svg);
+    if (flashing) equalizeFlashInsets(span, svg, inset);
+    span.style.transformOrigin = `${box / 2}px ${baseline - height / 2}px`;
     if (!flashing && !reduced) startFlickerSpin(span);
   };
 
@@ -230,7 +263,7 @@ function startFlicker(h1: HTMLElement) {
       }
       // Hover blink: inverted black box on current glyphs, then plain letters.
       if (mode === "flashing" && hoverFlash.has(index)) {
-        paintAsterisk(letter.span, true);
+        paintAsterisk(letter.span, true, letter.slot);
         return;
       }
       // Idle transition → glyph: letter sits in the inverted box first.
@@ -242,16 +275,17 @@ function startFlicker(h1: HTMLElement) {
         letter.span.style.color = "#FFFFFF";
         letter.span.style.borderRadius = "2px";
         letter.span.style.padding = "0 0.08em";
+        letter.span.style.width = "";
         stopFlickerSpin(letter.span);
         return;
       }
       // Idle transition ← glyph: asterisk sits in the inverted box first.
       if (fromGlyph.has(index)) {
-        paintAsterisk(letter.span, true);
+        paintAsterisk(letter.span, true, letter.slot);
         return;
       }
       if (glyphs.has(index)) {
-        paintAsterisk(letter.span, false);
+        paintAsterisk(letter.span, false, letter.slot);
         return;
       }
       letter.span.textContent = letter.ch;
@@ -269,18 +303,6 @@ function startFlicker(h1: HTMLElement) {
     if (hoverTimer != null) {
       window.clearTimeout(hoverTimer);
       hoverTimer = null;
-    }
-  };
-  const clearRestoreTimer = () => {
-    if (restoreTimer != null) {
-      window.clearTimeout(restoreTimer);
-      restoreTimer = null;
-    }
-  };
-  const clearGuardTimer = () => {
-    if (guardTimer != null) {
-      window.clearInterval(guardTimer);
-      guardTimer = null;
     }
   };
   const clearAllTransitionTimers = () => {
@@ -302,7 +324,6 @@ function startFlicker(h1: HTMLElement) {
   };
 
   const beginToGlyph = (index: number) => {
-    if (mode !== "none") return;
     if (glyphs.has(index) || toGlyph.has(index) || fromGlyph.has(index)) return;
     if (toGlyph.size + fromGlyph.size >= 2) {
       pendingToGlyph.add(index);
@@ -326,7 +347,6 @@ function startFlicker(h1: HTMLElement) {
   };
 
   const beginFromGlyph = (index: number) => {
-    if (mode !== "none") return;
     if (!glyphs.has(index) || fromGlyph.has(index)) return;
     if (toGlyph.size + fromGlyph.size >= 2) {
       pending.add(index);
@@ -381,16 +401,11 @@ function startFlicker(h1: HTMLElement) {
     }
     const index = restoreQueue.shift()!;
     beginToGlyph(index);
-    clearRestoreTimer();
-    restoreTimer = window.setTimeout(() => {
-      restoreTimer = null;
-      drainRestoreQueue();
-    }, 80);
+    window.setTimeout(drainRestoreQueue, 80);
   };
 
   const onEnter = () => {
     clearTickTimer();
-    clearRestoreTimer();
     clearAllTransitionTimers();
     // Framer saves settled glyphs + in-flight fromGlyph indices, then flashes those.
     savedOnHover = new Set([...glyphs, ...fromGlyph]);
@@ -425,7 +440,6 @@ function startFlicker(h1: HTMLElement) {
 
   const onLeave = () => {
     clearHoverTimer();
-    clearRestoreTimer();
     mode = "none";
     hoverFlash = new Set();
     paint();
@@ -456,20 +470,20 @@ function startFlicker(h1: HTMLElement) {
   h1.addEventListener("pointerleave", onLeave);
   paint();
 
-  // Recover if a paint is skipped or an SVG loses its pinned size.
-  guardTimer = window.setInterval(() => {
-    const { width, height } = asteriskSizePx(fontSize);
+  // SVGs can fall back to the replaced-element default size; pin them to the em box.
+  sizeTimer = window.setInterval(() => {
+    const { width, height } = asteriskSize(fontSize);
     for (const svg of h1.querySelectorAll<SVGSVGElement>("[data-flicker-asterisk]")) {
       const box = svg.getBoundingClientRect();
-      const laidOutW = svg.width.baseVal.value;
-      const laidOutH = svg.height.baseVal.value;
+      const drawnW = svg.width.baseVal.value;
+      const drawnH = svg.height.baseVal.value;
       if (
-        Math.abs(laidOutW - width) > 0.5 ||
-        Math.abs(laidOutH - height) > 0.5 ||
-        box.width > height * 1.6 ||
-        box.height > height * 1.6
+        Math.abs(drawnW - width) > 0.5 ||
+        Math.abs(drawnH - height) > 0.5 ||
+        box.width > 1.6 * height ||
+        box.height > 1.6 * height
       ) {
-        sizeAsteriskSvg(svg, fontSize);
+        sizeAsterisk(svg, fontSize);
       }
     }
     paint();
@@ -479,9 +493,11 @@ function startFlicker(h1: HTMLElement) {
     io.disconnect();
     clearTickTimer();
     clearHoverTimer();
-    clearRestoreTimer();
-    clearGuardTimer();
     clearAllTransitionTimers();
+    if (sizeTimer != null) {
+      window.clearInterval(sizeTimer);
+      sizeTimer = null;
+    }
     h1.removeEventListener("pointerenter", onEnter);
     h1.removeEventListener("pointerleave", onLeave);
     for (const word of wordSpans) {
@@ -504,18 +520,13 @@ export function FlickerHeading({
     const el = ref.current;
     if (!el) return;
     let cancelled = false;
-    let started = false;
     let stop = () => {};
     const start = () => {
-      if (cancelled || started || !ref.current) return;
-      started = true;
+      if (cancelled || !ref.current) return;
       stop = startFlicker(ref.current);
     };
-    if (document.fonts?.ready) {
-      void document.fonts.ready.then(start);
-    } else {
-      start();
-    }
+    if (document.fonts?.ready) void document.fonts.ready.then(start);
+    else start();
     return () => {
       cancelled = true;
       stop();
