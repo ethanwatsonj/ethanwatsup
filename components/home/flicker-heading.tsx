@@ -193,7 +193,10 @@ function startFlicker(h1: HTMLElement) {
   let tickTimer: number | null = null;
   let hoverTimer: number | null = null;
   let sizeTimer: number | null = null;
+  let kickTimer: number | null = null;
   let inView = false;
+  /** First idle flicker is forced so load never waits on RNG. */
+  let kicked = false;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const clearSpan = (span: HTMLElement) => {
@@ -315,7 +318,8 @@ function startFlicker(h1: HTMLElement) {
   const scheduleTick = () => {
     clearTickTimer();
     if (!inView || mode === "plain" || reduced) return;
-    const delay = 400 + Math.random() * 900;
+    // First delay stays well under 2s; later ticks keep the Framer cadence.
+    const delay = kicked ? 400 + Math.random() * 900 : 200 + Math.random() * 800;
     tickTimer = window.setTimeout(() => {
       tickTimer = null;
       tick();
@@ -375,9 +379,11 @@ function startFlicker(h1: HTMLElement) {
 
   const tick = () => {
     if (mode === "plain" || !inView) return;
-    if (Math.random() > FLICKER_FREQUENCY) return;
+    const force = !kicked;
+    if (!force && Math.random() > FLICKER_FREQUENCY) return;
+    kicked = true;
 
-    if (glyphs.size >= 3) {
+    if (!force && glyphs.size >= 3) {
       const list = shuffle([...glyphs]);
       if (list[0] != null) beginFromGlyph(list[0]);
       return;
@@ -466,6 +472,37 @@ function startFlicker(h1: HTMLElement) {
   );
   io.observe(h1);
 
+  // Don't wait on the first IO callback — hero heading is usually already visible.
+  {
+    const rect = h1.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const visible = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+    if (visible >= rect.height * 0.2) {
+      inView = true;
+      scheduleTick();
+    }
+  }
+
+  // Hard cap: if RNG/IO never kicked, force the first flicker within 2s.
+  kickTimer = window.setTimeout(() => {
+    kickTimer = null;
+    if (kicked || reduced || mode === "plain") return;
+    if (!inView) {
+      const rect = h1.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const visible = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+      inView = visible >= rect.height * 0.2;
+    }
+    if (!inView) return;
+    kicked = true;
+    const candidates = letters
+      .map((_, i) => i)
+      .filter((i) => !glyphs.has(i) && !toGlyph.has(i) && !fromGlyph.has(i));
+    const pick = shuffle(candidates)[0];
+    if (pick != null) beginToGlyph(pick);
+    if (!restoring && mode !== "plain") scheduleTick();
+  }, 2000);
+
   h1.addEventListener("pointerenter", onEnter);
   h1.addEventListener("pointerleave", onLeave);
   paint();
@@ -494,6 +531,10 @@ function startFlicker(h1: HTMLElement) {
     clearTickTimer();
     clearHoverTimer();
     clearAllTransitionTimers();
+    if (kickTimer != null) {
+      window.clearTimeout(kickTimer);
+      kickTimer = null;
+    }
     if (sizeTimer != null) {
       window.clearInterval(sizeTimer);
       sizeTimer = null;
