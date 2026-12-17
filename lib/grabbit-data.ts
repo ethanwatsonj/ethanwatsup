@@ -10,6 +10,11 @@ export const grabbitMeta = {
   heroVideo: "/framer/NZHSYQqn63bg8ldOZDyfmQdPFUg.mp4",
 } as const;
 
+export const stickyNav = [
+  { label: "October 2026", href: "#october-2026" },
+  { label: "Summer 2026", href: "#summer-2026" },
+] as const;
+
 export const featureCards = [
   {
     title: "Screen Capture",

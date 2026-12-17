@@ -1,4 +1,5 @@
 import { CaseImage, CaseVideo } from "@/components/grabbit/media";
+import { StickyNav } from "@/components/grabbit/sticky-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -14,6 +15,11 @@ const sectionHeading =
   "font-sans text-2xl font-medium leading-[1.25] tracking-[-0.01em] text-ink";
 const cardHeading =
   "font-sans text-[1.375rem] font-medium leading-[1.25] tracking-[-0.01em] text-ink";
+const monthLabel =
+  "font-mono text-sm leading-[1.4] tracking-[0.02em] text-ink-muted";
+const monoFeatures = {
+  fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on',
+} as const;
 
 export function GrabbitPage() {
   return (
@@ -21,20 +27,20 @@ export function GrabbitPage() {
       <div className="flex w-full max-w-page flex-col items-center">
         <SiteHeader />
 
-        <main className="flex w-full max-w-[1200px] flex-col items-center gap-9 px-4 pb-10 pt-10 tablet:gap-14 tablet:p-6 desktop:gap-14 desktop:px-pad desktop:pb-10 desktop:pt-6">
+        <main className="flex w-full flex-col gap-9 px-4 pb-16 pt-10 tablet:gap-14 tablet:p-6 desktop:gap-14 desktop:px-pad desktop:pb-16 desktop:pt-6">
           {/* Hero */}
-          <section className="flex w-full flex-col items-center gap-6 p-0 desktop:p-10">
-            <h1 className="w-full text-center font-sans text-[2rem] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
+          <section className="flex w-full flex-col items-start gap-6 p-0 desktop:py-10">
+            <h1 className="w-full text-start font-sans text-[2rem] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
               {grabbitMeta.title}
             </h1>
 
             <p
-              className={`${prose} w-full max-w-[480px] text-center text-ink-muted`}
+              className={`${prose} w-full max-w-[480px] text-start text-ink-muted`}
             >
               {grabbitMeta.summary}
             </p>
 
-            <div className="flex w-fit flex-col items-center gap-6 tablet:flex-row">
+            <div className="flex w-fit flex-col items-start gap-6 tablet:flex-row tablet:items-center">
               <a
                 href={grabbitMeta.downloadHref}
                 target="_blank"
@@ -47,7 +53,7 @@ export function GrabbitPage() {
                 href={grabbitMeta.followHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center justify-center self-center font-sans text-lg leading-[1.6] text-blue-500 underline"
+                className="inline-flex shrink-0 items-center justify-center font-sans text-lg leading-[1.6] text-blue-500 underline"
               >
                 {grabbitMeta.followLabel}
               </a>
@@ -78,64 +84,99 @@ export function GrabbitPage() {
             ))}
           </section>
 
-          {/* Feature demos */}
-          {featureSections.map((section) => (
-            <section
-              key={section.title}
-              className="flex w-full flex-col items-center gap-4"
-            >
-              <div className="flex w-full flex-col items-center gap-2">
-                <h2 className={`${sectionHeading} w-full text-center`}>
-                  {section.title}
-                </h2>
-                {section.body ? (
-                  <p className={`${prose} w-full text-center text-ink-muted`}>
-                    {section.body}
-                  </p>
-                ) : null}
-              </div>
-              <CaseVideo src={section.media.src} rounded="rounded-md" />
-            </section>
-          ))}
+          <div className="flex w-full items-start gap-20">
+            <div className="flex min-w-0 flex-1 flex-col gap-16 desktop:gap-20">
+              {/* October 2026 */}
+              <section
+                id="october-2026"
+                className="flex w-full scroll-mt-24 flex-col items-start gap-4"
+              >
+                <p className={monthLabel} style={monoFeatures}>
+                  October 2026
+                </p>
 
-          {/* Etc */}
-          <section className="flex w-full flex-col items-center gap-4">
-            <h2 className={`${sectionHeading} w-full text-center`}>
-              {etcSection.title}
-            </h2>
-            <div className="grid w-full grid-cols-3 gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
-              <div className="col-span-2">
-                <CaseImage
-                  src={etcSection.image.src}
-                  alt=""
-                  width={etcSection.image.width}
-                  height={etcSection.image.height}
-                  rounded="rounded-md"
-                />
-              </div>
-              <div className="col-span-1">
-                <CaseVideo src={etcSection.video} rounded="rounded-md" />
-              </div>
-            </div>
-          </section>
+                {/* iOS */}
+                <div className="flex w-full flex-row items-center gap-4 rounded-sm border border-neutral-200 bg-paper-soft p-6">
+                  <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
+                    <h2 className={`${sectionHeading} w-full text-start`}>
+                      {iosSection.title}
+                    </h2>
+                    <p className={`${prose} w-full text-start`}>
+                      {iosSection.body}
+                    </p>
+                  </div>
+                  <div className="w-px max-w-[280px] flex-1">
+                    <CaseVideo
+                      src={iosSection.video}
+                      rounded="rounded-[32px]"
+                      className="aspect-[230/500]"
+                      objectCover
+                    />
+                  </div>
+                </div>
+              </section>
 
-          {/* iOS */}
-          <section className="flex w-full flex-row items-center gap-4 rounded-sm border border-neutral-200 bg-paper-soft p-6">
-            <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
-              <h2 className={`${sectionHeading} w-full text-start`}>
-                {iosSection.title}
-              </h2>
-              <p className={`${prose} w-full text-start`}>{iosSection.body}</p>
+              {/* Summer 2026 */}
+              <section
+                id="summer-2026"
+                className="flex w-full scroll-mt-24 flex-col items-start gap-4"
+              >
+                <p className={monthLabel} style={monoFeatures}>
+                  Summer 2026
+                </p>
+
+                <div className="flex w-full flex-col gap-9 tablet:gap-14">
+                  {/* Feature demos */}
+                  {featureSections.map((section) => (
+                    <div
+                      key={section.title}
+                      className="flex w-full flex-col items-start gap-4"
+                    >
+                      <div className="flex w-full flex-col items-start gap-2">
+                        <h2 className={`${sectionHeading} w-full text-start`}>
+                          {section.title}
+                        </h2>
+                        {section.body ? (
+                          <p
+                            className={`${prose} w-full text-start text-ink-muted`}
+                          >
+                            {section.body}
+                          </p>
+                        ) : null}
+                      </div>
+                      <CaseVideo src={section.media.src} rounded="rounded-md" />
+                    </div>
+                  ))}
+
+                  {/* Etc */}
+                  <div className="flex w-full flex-col items-start gap-4">
+                    <h2 className={`${sectionHeading} w-full text-start`}>
+                      {etcSection.title}
+                    </h2>
+                    <div className="grid w-full grid-cols-3 gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
+                      <div className="col-span-2">
+                        <CaseImage
+                          src={etcSection.image.src}
+                          alt=""
+                          width={etcSection.image.width}
+                          height={etcSection.image.height}
+                          rounded="rounded-md"
+                        />
+                      </div>
+                      <div className="col-span-1">
+                        <CaseVideo
+                          src={etcSection.video}
+                          rounded="rounded-md"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
             </div>
-            <div className="w-px max-w-[280px] flex-1">
-              <CaseVideo
-                src={iosSection.video}
-                rounded="rounded-[32px]"
-                className="aspect-[230/500]"
-                objectCover
-              />
-            </div>
-          </section>
+
+            <StickyNav />
+          </div>
         </main>
       </div>
       <SiteFooter />
