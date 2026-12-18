@@ -500,7 +500,7 @@ function startFlicker(h1: HTMLElement) {
       .filter((i) => !glyphs.has(i) && !toGlyph.has(i) && !fromGlyph.has(i));
     const pick = shuffle(candidates)[0];
     if (pick != null) beginToGlyph(pick);
-    if (!restoring && mode !== "plain") scheduleTick();
+    if (!restoring) scheduleTick();
   }, 2000);
 
   h1.addEventListener("pointerenter", onEnter);
