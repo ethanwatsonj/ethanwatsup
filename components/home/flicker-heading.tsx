@@ -21,8 +21,8 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const ASTERISK_HEIGHT_EM = 0.583;
 /** Drop the lower end past the baseline so the mark sits with the letters. */
 const ASTERISK_DROP_EM = 0.028;
-/** Arm thickness, held even from the center out to each end. */
-const ASTERISK_STROKE_EM = 0.108;
+/** Arm thickness, a hair under the Onest 500 stem so the joined center matches the letters. */
+const ASTERISK_STROKE_EM = 0.101;
 /** Extra advance on each side so the mark sits with the letters’ sidebearings. */
 const ASTERISK_SIDE_EM = 0.05;
 
