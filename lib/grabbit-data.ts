@@ -11,6 +11,7 @@ export const grabbitMeta = {
 } as const;
 
 export const stickyNav = [
+  { label: "December 2026", href: "#december-2026" },
   { label: "October 2026", href: "#october-2026" },
   { label: "Summer 2026", href: "#summer-2026" },
 ] as const;
@@ -74,6 +75,22 @@ export const etcSection = {
     height: 378,
   },
   video: "/framer/rH5STNNoxh5FI8eYnCbYqZSgRgk.mp4",
+} as const;
+
+export const fileSuggestionSection = {
+  title: "Made file suggestion name seamless",
+  body: "When I worked on the mobile app, users resonated more with a file suggestion that was there to start. Previously, I had it as a manual action, To Tidy.",
+  after: {
+    label: "After",
+    src: "/grabbit/file-suggestion-after.mp4",
+  },
+  before: {
+    label: "Before",
+    src: "/grabbit/file-suggestion-before.png",
+    alt: "Previous manual Tidy button and Accept Suggestion bar for renaming files",
+    width: 1908,
+    height: 126,
+  },
 } as const;
 
 export const iosSection = {

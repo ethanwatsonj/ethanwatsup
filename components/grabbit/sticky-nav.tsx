@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 
 import { stickyNav } from "@/lib/grabbit-data";
 
-const sectionIds = ["october-2026", "summer-2026"] as const;
+const sectionIds = ["december-2026", "october-2026", "summer-2026"] as const;
 
 export function StickyNav() {
-  const [active, setActive] = useState<string>("october-2026");
+  const [active, setActive] = useState<string>("december-2026");
 
   useEffect(() => {
     const nodes = sectionIds

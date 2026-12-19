@@ -1,0 +1,6 @@
+---
+description: Verify the production build before committing or pushing
+alwaysApply: true
+---
+
+Before committing or pushing code changes, run `npm run build` and fix any TypeScript or build errors. `next dev` does not catch TypeScript errors, and Vercel rejects deployments when `next build` fails.

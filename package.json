@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "prepare": "[ -z \"$CI\" ] && [ -d .git ] && git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "motion": "^15.0.1",

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { CaseImage, CaseVideo } from "@/components/grabbit/media";
 import { StickyNav } from "@/components/grabbit/sticky-nav";
 import { SiteFooter } from "@/components/site-footer";
@@ -6,6 +8,7 @@ import {
   etcSection,
   featureCards,
   featureSections,
+  fileSuggestionSection,
   grabbitMeta,
   iosSection,
 } from "@/lib/grabbit-data";
@@ -86,6 +89,58 @@ export function GrabbitPage() {
 
           <div className="flex w-full items-start gap-20">
             <div className="flex min-w-0 flex-1 flex-col gap-16 desktop:gap-20">
+              {/* December 2026 */}
+              <section
+                id="december-2026"
+                className="flex w-full scroll-mt-24 flex-col items-start gap-4"
+              >
+                <p className={monthLabel} style={monoFeatures}>
+                  December 2026
+                </p>
+
+                <div className="flex w-full flex-col items-start gap-4">
+                  <div className="flex w-full flex-col items-start gap-2">
+                    <h2 className={`${sectionHeading} w-full text-start`}>
+                      {fileSuggestionSection.title}
+                    </h2>
+                    <p
+                      className={`${prose} w-full text-start text-ink-muted`}
+                    >
+                      {fileSuggestionSection.body}
+                    </p>
+                  </div>
+
+                  <div className="grid w-full grid-cols-1 gap-4 tablet:grid-cols-2">
+                    <figure className="flex min-w-0 flex-col gap-2">
+                      <CaseVideo
+                        src={fileSuggestionSection.after.src}
+                        rounded="rounded-md"
+                        className="border border-neutral-200 bg-black"
+                      />
+                      <figcaption className={monthLabel} style={monoFeatures}>
+                        {fileSuggestionSection.after.label}
+                      </figcaption>
+                    </figure>
+
+                    <figure className="flex min-w-0 flex-col gap-2">
+                      <div className="flex min-h-[140px] flex-1 items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-[#f5f5f5] p-3">
+                        <Image
+                          src={fileSuggestionSection.before.src}
+                          alt={fileSuggestionSection.before.alt}
+                          width={fileSuggestionSection.before.width}
+                          height={fileSuggestionSection.before.height}
+                          className="h-auto w-full"
+                          sizes="(min-width: 810px) 50vw, calc(100vw - 32px)"
+                        />
+                      </div>
+                      <figcaption className={monthLabel} style={monoFeatures}>
+                        {fileSuggestionSection.before.label}
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </section>
+
               {/* October 2026 */}
               <section
                 id="october-2026"
