@@ -7,7 +7,7 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
   return (
     <section
       id="work"
-      className="grid w-full max-w-content grid-cols-1 gap-y-6 gap-x-10 p-4 tablet:p-10 desktop:gap-10 desktop:px-pad desktop:py-20"
+      className="grid w-full grid-cols-1 gap-y-6 gap-x-10 desktop:gap-10"
     >
       {items.map((item) => {
         const media = (

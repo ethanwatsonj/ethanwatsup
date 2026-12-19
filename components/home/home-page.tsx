@@ -32,68 +32,70 @@ export function HomePage() {
         <div className="relative z-[1] flex w-full flex-col items-center">
           <SiteHeader />
 
-          <section
-            className="flex w-full max-w-content flex-col items-start justify-center gap-8 px-4 py-10 tablet:gap-4 tablet:px-4 tablet:py-20 desktop:px-pad"
-            aria-label="Introduction"
-          >
-            <FlickerHeading
-              words={homeIntro.words}
-              className="w-full max-w-measure font-sans text-[2.25rem] font-medium leading-[1.2] tracking-[-0.02em] text-ink"
-            />
+          <div className="flex w-full max-w-content flex-col px-5 py-10 tablet:px-10 tablet:py-20">
+            <section
+              className="flex w-full flex-col items-start justify-center gap-8 tablet:gap-4"
+              aria-label="Introduction"
+            >
+                <FlickerHeading
+                  words={homeIntro.words}
+                  className="w-full max-w-measure font-sans text-[2.25rem] font-medium leading-[1.2] tracking-[-0.02em] text-ink"
+                />
 
-            <div className="flex w-full flex-col items-start gap-4 tablet:flex-row tablet:flex-wrap tablet:items-center tablet:gap-x-10 tablet:gap-y-3">
-              {homeIntro.callouts.map((item) => {
-                const features = {
-                  fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on',
-                };
+                <div className="flex w-full flex-col items-start gap-4 tablet:flex-row tablet:flex-wrap tablet:items-center tablet:gap-x-10 tablet:gap-y-3">
+                  {homeIntro.callouts.map((item) => {
+                    const features = {
+                      fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on',
+                    };
 
-                const link = item.external ? (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={monoLink}
-                    style={features}
-                  >
-                    {item.label}
-                  </a>
-                ) : (
-                  <Link href={item.href} className={monoLink} style={features}>
-                    {item.label}
-                  </Link>
-                );
+                    const link = item.external ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={monoLink}
+                        style={features}
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link href={item.href} className={monoLink} style={features}>
+                        {item.label}
+                      </Link>
+                    );
 
-                if (item.meme) {
-                  return (
-                    <MemeTooltip key={item.label}>
+                    if (item.meme) {
+                      return (
+                        <MemeTooltip key={item.label}>
+                          <motion.span
+                            className="inline-block origin-center leading-none will-change-transform"
+                            whileHover={{ rotate: -2 }}
+                            transition={tilt}
+                          >
+                            {link}
+                          </motion.span>
+                        </MemeTooltip>
+                      );
+                    }
+
+                    return (
                       <motion.span
+                        key={item.label}
                         className="inline-block origin-center leading-none will-change-transform"
                         whileHover={{ rotate: -2 }}
                         transition={tilt}
                       >
                         {link}
                       </motion.span>
-                    </MemeTooltip>
-                  );
-                }
-
-                return (
-                  <motion.span
-                    key={item.label}
-                    className="inline-block origin-center leading-none will-change-transform"
-                    whileHover={{ rotate: -2 }}
-                    transition={tilt}
-                  >
-                    {link}
-                  </motion.span>
-                );
-              })}
-            </div>
-          </section>
+                    );
+                  })}
+                </div>
+              </section>
+          </div>
         </div>
       </div>
 
-      <div className="relative z-[1] flex w-full max-w-page flex-col items-center">
+      <div className="relative z-[1] flex w-full max-w-content flex-col px-5 py-4 tablet:px-10 tablet:py-10 desktop:py-20">
         <WorkGrid items={featuredProjects} />
       </div>
       <SiteFooter />

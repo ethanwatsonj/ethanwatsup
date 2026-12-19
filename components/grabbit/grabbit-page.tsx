@@ -29,7 +29,7 @@ export function GrabbitPage() {
     <div className="flex min-h-full w-full flex-col items-center bg-white">
       <SiteHeader />
       <div className="flex w-full max-w-page flex-col items-center">
-        <main className="flex w-full flex-col gap-9 px-4 pb-16 pt-10 tablet:gap-14 tablet:p-6 desktop:gap-14 desktop:px-pad desktop:pb-16 desktop:pt-6">
+        <main className="flex w-full flex-col gap-9 px-5 pb-16 pt-10 tablet:gap-14 tablet:px-10 tablet:py-6 desktop:gap-14 desktop:pb-16 desktop:pt-6">
           {/* Hero */}
           <section className="flex w-full flex-col items-start gap-6 p-0 desktop:py-10">
             <h1 className="w-full text-start font-sans text-[2rem] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
