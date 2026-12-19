@@ -101,6 +101,8 @@
   --font-sans: var(--font-onest), "Onest", system-ui, sans-serif;
   --font-geist: var(--font-geist-sans), "Geist", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+  --text-md: 1rem;
+  --text-md--line-height: calc(1.5 / 1);
 
   /* ——— Radii (Framer) ——— */
   --radius-sm: 6px;

@@ -63,9 +63,9 @@ export const featuredProjects: WorkItem[] = [
     video: "/framer/jiOX9NDC1kz2gebP03MFAtH7g.mp4",
   },
   {
-    title: "Grabbit, Annotation and Organization",
+    title: "Grabbit",
     blurb:
-      "Raising the bar on how designers and developer organize themselves and communicate with others",
+      "Raising the bar on how designers and developers organize their projects' creative files",
     href: "/grabbit",
     image: "/framer/WyC28dnxig37xmkmvIZpER0qws.png",
     video: "/framer/iS5FqmrUEv2C7Lem19kl3ztEcQ.mp4",

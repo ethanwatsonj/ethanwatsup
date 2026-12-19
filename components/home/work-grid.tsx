@@ -39,21 +39,14 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-black/[0.04] opacity-0 transition-opacity group-hover:opacity-100"
             />
-          </div>
-        );
-
-        const copy = (
-          <div className="flex w-full flex-col gap-2">
-            <h3 className="font-sans text-2xl font-normal leading-[1.25] text-ink">
-              {item.title}
+            <h3 className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,rgb(38_38_38/0.84)_0%,rgb(38_38_38/0.74)_30%,rgb(38_38_38/0.42)_56%,rgb(38_38_38/0.16)_78%,rgb(38_38_38/0.04)_92%,rgb(38_38_38/0)_100%)] px-4 pb-4 pt-14 font-sans text-md leading-[1.4] tablet:px-5 tablet:pb-5 tablet:pt-16">
+              <span className="font-medium text-paper">{item.title}</span>{" "}
+              <span className="font-normal text-paper/80">{item.blurb}</span>
             </h3>
-            <p className="font-sans text-lg leading-[1.6] text-ink-soft">
-              {item.blurb}
-            </p>
           </div>
         );
 
-        const className = "group flex w-full flex-col gap-4";
+        const className = "group flex w-full flex-col";
 
         if (item.external) {
           return (
@@ -65,7 +58,6 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
               className={className}
             >
               {media}
-              {copy}
             </a>
           );
         }
@@ -73,7 +65,6 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
         return (
           <Link key={item.href} href={item.href} className={className}>
             {media}
-            {copy}
           </Link>
         );
       })}
