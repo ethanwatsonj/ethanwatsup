@@ -39,9 +39,9 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-black/[0.04] opacity-0 transition-opacity group-hover:opacity-100"
             />
-            <h3 className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,rgb(38_38_38/0.84)_0%,rgb(38_38_38/0.74)_30%,rgb(38_38_38/0.42)_56%,rgb(38_38_38/0.16)_78%,rgb(38_38_38/0.04)_92%,rgb(38_38_38/0)_100%)] px-4 pb-4 pt-14 font-sans text-md leading-[1.4] tablet:px-5 tablet:pb-5 tablet:pt-16">
-              <span className="font-medium text-paper">{item.title}</span>{" "}
-              <span className="font-normal text-paper/80">{item.blurb}</span>
+            <h3 className="absolute inset-x-0 bottom-0 flex flex-wrap items-baseline gap-4 bg-[linear-gradient(to_top,rgb(38_38_38/0.84)_0%,rgb(38_38_38/0.74)_30%,rgb(38_38_38/0.42)_56%,rgb(38_38_38/0.16)_78%,rgb(38_38_38/0.04)_92%,rgb(38_38_38/0)_100%)] px-4 pb-4 pt-14 font-sans text-md leading-[1.4] tablet:px-5 tablet:pb-5 tablet:pt-16">
+              <span className="font-medium text-paper">{item.title}</span>
+              <span className="min-w-0 font-normal text-paper/80">{item.blurb}</span>
             </h3>
           </div>
         );
