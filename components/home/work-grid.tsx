@@ -35,6 +35,10 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
                 sizes="(min-width: 1000px) 920px, (min-width: 810px) 820px, 100vw"
               />
             )}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-black/[0.04] opacity-0 transition-opacity group-hover:opacity-100"
+            />
           </div>
         );
 
