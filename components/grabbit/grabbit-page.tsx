@@ -27,9 +27,8 @@ const monoFeatures = {
 export function GrabbitPage() {
   return (
     <div className="flex min-h-full w-full flex-col items-center bg-white">
+      <SiteHeader />
       <div className="flex w-full max-w-page flex-col items-center">
-        <SiteHeader />
-
         <main className="flex w-full flex-col gap-9 px-4 pb-16 pt-10 tablet:gap-14 tablet:p-6 desktop:gap-14 desktop:px-pad desktop:pb-16 desktop:pt-6">
           {/* Hero */}
           <section className="flex w-full flex-col items-start gap-6 p-0 desktop:py-10">

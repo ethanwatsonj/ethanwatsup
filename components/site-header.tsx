@@ -10,7 +10,7 @@ const navStyle = { fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on' } as c
 
 export function SiteHeader() {
   return (
-    <header className="flex w-full max-w-page items-center justify-start p-5">
+    <header className="flex w-full items-center justify-start p-5">
       <div className="flex items-center justify-start gap-6">
         <Link href="/" className={`shrink-0 ${navClass}`} style={navStyle}>
           Ethan Watson

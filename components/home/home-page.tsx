@@ -29,7 +29,7 @@ export function HomePage() {
           <HeroCanvas />
         </div>
 
-        <div className="relative z-[1] mx-auto flex w-full max-w-page flex-col items-center">
+        <div className="relative z-[1] flex w-full flex-col items-center">
           <SiteHeader />
 
           <section
