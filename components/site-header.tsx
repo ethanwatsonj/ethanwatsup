@@ -10,12 +10,12 @@ const navStyle = { fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on' } as c
 
 export function SiteHeader() {
   return (
-    <header className="mx-auto flex w-full max-w-page items-center justify-center px-4 pb-4 pt-6 desktop:px-pad desktop:pt-pad">
-      <div className="flex items-center justify-center gap-6 rounded-full border border-neutral-200 bg-paper px-4 py-1.5">
+    <header className="flex w-full max-w-page items-center justify-start p-5">
+      <div className="flex items-center justify-start gap-6">
         <Link href="/" className={`shrink-0 ${navClass}`} style={navStyle}>
           Ethan Watson
         </Link>
-        <nav className="flex flex-wrap items-center justify-center gap-6">
+        <nav className="flex flex-wrap items-center justify-start gap-6">
           {headerLinks.map((item) =>
             item.external ? (
               <a
