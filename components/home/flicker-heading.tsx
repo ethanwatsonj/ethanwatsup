@@ -54,6 +54,7 @@ function sizeAsterisk(svg: SVGSVGElement, fontSize: number) {
 }
 
 function snapAsterisk(svg: SVGSVGElement) {
+  // Call only while the mark is unrotated. A spinning rect is the rotated box.
   const rect = svg.getBoundingClientRect();
   const dx = snapPx(rect.left) - rect.left;
   const dy = snapPx(rect.top) - rect.top;
@@ -62,18 +63,6 @@ function snapAsterisk(svg: SVGSVGElement) {
   }
   if (Math.abs(dy) > 0.01) {
     svg.style.marginTop = `${(parseFloat(svg.style.marginTop) || 0) + dy}px`;
-  }
-}
-
-/** Keep the flash box even on both sides of the mark. */
-function equalizeFlashInsets(span: HTMLElement, svg: SVGSVGElement, inset: number) {
-  const svgWidth = svg.getBoundingClientRect().width;
-  span.style.width = `${svgWidth + inset * 2}px`;
-  const spanRect = span.getBoundingClientRect();
-  const svgRect = svg.getBoundingClientRect();
-  const dx = spanRect.left + inset - svgRect.left;
-  if (Math.abs(dx) > 0.01) {
-    svg.style.marginLeft = `${(parseFloat(svg.style.marginLeft) || 0) + dx}px`;
   }
 }
 
@@ -230,6 +219,20 @@ function startFlicker(h1: HTMLElement) {
     }
     if (!svg) return;
 
+    const spinning = span
+      .getAnimations()
+      .some((animation) => animation.id === FLICKER_SPIN_ID && animation.playState === "running");
+    const { width: drawnWidth, height: drawnHeight } = asteriskSize(fontSize);
+    // Leave a running spin alone. Rewriting its layout was restarting the turn.
+    if (
+      spinning &&
+      !flashing &&
+      svg.width.baseVal.value === drawnWidth &&
+      svg.height.baseVal.value === drawnHeight
+    ) {
+      return;
+    }
+
     sizeAsterisk(svg, fontSize);
     span.style.lineHeight = lineBox;
     span.style.height = lineBox;
@@ -253,17 +256,17 @@ function startFlicker(h1: HTMLElement) {
     sizeAsterisk(svg, fontSize);
     const { width, height } = asteriskSize(fontSize);
     const gap = asteriskGap(fontSize);
-    const inset = flashing ? snapPx(fontSize * 0.08) : 0;
-    // Keep a little side room so the mark doesn't crowd the neighboring letters.
-    const box = flashing ? width + inset * 2 : Math.max(slot, width) + gap * 2;
+    // Keep the same slot in the flash and the spin so the mark's center stays put.
+    const box = Math.max(slot, width) + gap * 2;
     span.style.width = `${box}px`;
-    svg.style.marginLeft = `${flashing ? inset : (box - width) / 2}px`;
+    svg.style.marginLeft = `${(box - width) / 2}px`;
     // The lowest square end sits on the SVG bottom. Drop that end just past the baseline.
     const drop = snapPx(fontSize * ASTERISK_DROP_EM);
     svg.style.marginTop = `${baseline - height + drop}px`;
     snapAsterisk(svg);
-    if (flashing) equalizeFlashInsets(span, svg, inset);
-    span.style.transformOrigin = `${box / 2}px ${baseline - height / 2 + drop}px`;
+    const markLeft = parseFloat(svg.style.marginLeft) || 0;
+    const markTop = parseFloat(svg.style.marginTop) || 0;
+    span.style.transformOrigin = `${markLeft + width / 2}px ${markTop + height / 2}px`;
     if (!flashing && !reduced) startFlickerSpin(span);
   };
 
