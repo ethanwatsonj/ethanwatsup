@@ -17,21 +17,16 @@ export const headerLinks: NavItem[] = [
   { label: "About", href: "/about" },
 ];
 
-export const navLinks: NavItem[] = [
-  { label: "Work", href: "/" },
-  { label: "About", href: "/about" },
+export const footerLinks: NavItem[] = [
+  { label: "Email", href: "mailto:ethanwatsonj88@gmail.com", external: true },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ethanjwatson/", external: true },
+  { label: "X", href: "https://x.com/ethanwatsup", external: true },
+  { label: "Github", href: "https://github.com/ethanwatsonj", external: true },
   {
     label: "Resume",
     href: "https://drive.google.com/file/d/1RcxjAb6OlPWpYpuqYgsAAcg-ya0A993H/view?usp=sharing",
     external: true,
   },
-];
-
-export const socialLinks: NavItem[] = [
-  { label: "Email", href: "mailto:ethanwatsonj88@gmail.com", external: true },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/ethanjwatson/", external: true },
-  { label: "X", href: "https://x.com/ethanwatsup", external: true },
-  { label: "Github", href: "https://github.com/ethanwatsonj", external: true },
 ];
 
 export const homeIntro = {
