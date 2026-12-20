@@ -21,10 +21,12 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const ASTERISK_HEIGHT_EM = 0.583;
 /** Drop the lower end past the baseline so the mark sits with the letters. */
 const ASTERISK_DROP_EM = 0.014;
-/** Arm thickness, a hair under the Onest 500 stem so the joined center matches the letters. */
-const ASTERISK_STROKE_EM = 0.101;
+/** Arm thickness, under the Onest 500 stem so the joined center stays close to the letters. */
+const ASTERISK_STROKE_EM = 0.094;
 /** Extra advance on each side so the mark sits with the letters’ sidebearings. */
 const ASTERISK_SIDE_EM = 0.035;
+/** Shift the mark right so the left gap matches the right gap between neighboring letters. */
+const ASTERISK_NUDGE_EM = 0.014;
 
 function snapPx(value: number) {
   const dpr = window.devicePixelRatio || 1;
@@ -259,7 +261,8 @@ function startFlicker(h1: HTMLElement) {
     // Keep the same slot in the flash and the spin so the mark's center stays put.
     const box = Math.max(slot, width) + gap * 2;
     span.style.width = `${box}px`;
-    svg.style.marginLeft = `${(box - width) / 2}px`;
+    const nudge = snapPx(fontSize * ASTERISK_NUDGE_EM);
+    svg.style.marginLeft = `${(box - width) / 2 + nudge}px`;
     // The lowest square end sits on the SVG bottom. Drop that end just past the baseline.
     const drop = snapPx(fontSize * ASTERISK_DROP_EM);
     svg.style.marginTop = `${baseline - height + drop}px`;
