@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { CaseImage, CaseVideo } from "@/components/grabbit/media";
+import { SplicedCaseVideo } from "@/components/grabbit/spliced-video";
 import { StickyNav } from "@/components/grabbit/sticky-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -116,6 +117,17 @@ export function GrabbitPage() {
                         rounded="rounded-md"
                         className="border border-neutral-200 bg-black"
                       />
+                      <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-[#f5f5f5] p-3">
+                        <SplicedCaseVideo
+                          src={fileSuggestionSection.after.src}
+                          sourceWidth={fileSuggestionSection.after.topCrop.sourceWidth}
+                          y={fileSuggestionSection.after.topCrop.y}
+                          height={fileSuggestionSection.after.topCrop.height}
+                          gap={fileSuggestionSection.after.topCrop.gap}
+                          panes={fileSuggestionSection.after.topCrop.panes}
+                          rounded="rounded-md"
+                        />
+                      </div>
                       <figcaption className={monthLabel} style={monoFeatures}>
                         {fileSuggestionSection.after.label}
                       </figcaption>

@@ -83,12 +83,22 @@ export const fileSuggestionSection = {
   after: {
     label: "After",
     src: "/grabbit/file-suggestion-after.mp4",
+    topCrop: {
+      sourceWidth: 3164,
+      y: 76,
+      height: 138,
+      gap: 48,
+      panes: [
+        { x: 652, width: 1184 },
+        { x: 2988, width: 64 },
+      ],
+    },
   },
   before: {
     label: "Before",
     src: "/grabbit/file-suggestion-before.png",
     alt: "Previous manual Tidy button and Accept Suggestion bar for renaming files",
-    width: 1908,
+    width: 1244,
     height: 126,
   },
 } as const;

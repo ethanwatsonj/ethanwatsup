@@ -44,9 +44,7 @@ export function CaseVideo({
     <div className={`w-full overflow-hidden ${rounded} ${className}`}>
       <video
         src={src}
-        className={
-          objectCover ? "size-full object-cover" : "h-auto w-full"
-        }
+        className={objectCover ? "size-full object-cover" : "h-auto w-full"}
         autoPlay
         muted
         loop
