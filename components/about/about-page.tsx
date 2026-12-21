@@ -175,7 +175,7 @@ export function AboutPage() {
             </h2>
 
             <div className="flex w-full flex-col gap-4 desktop:flex-row desktop:items-start">
-              <div className="grid w-full min-w-0 flex-[3] grid-cols-1 gap-4 tablet:grid-cols-2">
+              <div className="grid w-full min-w-0 flex-[3] grid-cols-2 gap-4 max-[480px]:grid-cols-1">
                 <MediaVideo
                   src={memeSection.featuredVideo}
                   className="aspect-square w-full"
@@ -186,7 +186,7 @@ export function AboutPage() {
                   width={memeSection.featuredImage.width}
                   height={memeSection.featuredImage.height}
                   className="aspect-square w-full"
-                  sizes="(min-width: 1000px) 360px, (min-width: 810px) 45vw, calc(100vw - 32px)"
+                  sizes="(min-width: 1000px) 360px, (min-width: 481px) 45vw, calc(100vw - 32px)"
                 />
               </div>
 
