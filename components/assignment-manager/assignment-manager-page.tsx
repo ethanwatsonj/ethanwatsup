@@ -78,13 +78,13 @@ function JourneyStep({
   const alert = tone === "alert";
   return (
     <div
-      className={`flex w-full items-center justify-center px-4 py-4 text-center font-mono text-caption ${
+      className={`flex w-full items-center justify-center px-4 py-4 text-center font-sans text-prose ${
         alert
           ? "rounded-md bg-accent text-neutral-50"
           : "rounded-xs border border-neutral-200 bg-paper-soft text-ink-soft"
       }`}
     >
-      <p>
+      <p className="text-balance">
         {text}
         {accent ? <span className="text-accent">{accent}</span> : null}
       </p>
