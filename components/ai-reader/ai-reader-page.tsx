@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
 import Image from "next/image";
 
 import { StickyNav } from "@/components/ai-reader/sticky-nav";
 import { CaseImage, CaseVideo } from "@/components/assignment-manager/media";
+import { SectionBlock } from "@/components/section-block";
 import { SiteFooter } from "@/components/site-footer";
 import {
   aiReaderMeta,
@@ -17,39 +17,12 @@ import {
 /** Framer case-study measure is 810px; token measure is 820 — match Framer. */
 const measure = "w-full max-w-measure";
 const prose = "font-sans text-prose font-normal text-ink-soft";
-const heading =
-  "font-sans text-heading font-normal text-ink";
 const label =
   "font-sans text-label";
 
-function SectionBlock({
-  title,
-  children,
-  wideTitle = false,
-  titleNode,
-}: {
-  title?: string;
-  children?: ReactNode;
-  wideTitle?: boolean;
-  titleNode?: ReactNode;
-}) {
-  return (
-    <div className="flex w-full flex-col items-stretch gap-3">
-      {titleNode ? (
-        titleNode
-      ) : title ? (
-        <h2 className={`${heading} ${wideTitle ? "w-full" : measure}`}>
-          {title}
-        </h2>
-      ) : null}
-      {children}
-    </div>
-  );
-}
-
 function AuthoredCompare() {
   return (
-    <div className="grid w-full grid-cols-1 items-start gap-6 desktop:grid-cols-2 desktop:gap-6">
+    <div className="grid w-full grid-cols-1 items-start gap-x-6 gap-y-visual desktop:grid-cols-2">
       {authoredCompare.map((item) => {
         const emphasis = "bodyEmphasis" in item ? item.bodyEmphasis : null;
         const [before, after] = emphasis
@@ -57,7 +30,7 @@ function AuthoredCompare() {
           : [item.body, ""];
 
         return (
-          <figure key={item.title} className="flex w-full flex-col gap-4">
+          <figure key={item.title} className="flex w-full flex-col gap-caption">
             {/* Framer equalizes both frames to ~1.40471 with object-fit:cover; object-position:center top */}
             <div className="relative aspect-[1.40471] w-full overflow-hidden rounded-sm border border-neutral-200">
               <Image
@@ -68,7 +41,7 @@ function AuthoredCompare() {
                 sizes="(min-width: 1000px) 550px, (min-width: 810px) calc((100vw - 48px) / 2), calc(100vw - 32px)"
               />
             </div>
-            <figcaption className="flex flex-col gap-2">
+            <figcaption className="flex flex-col gap-tight">
               <p
                 className={`${label} ${item.titleMuted ? "text-neutral-700" : "text-ink"}`}
               >
@@ -99,14 +72,14 @@ export function AiReaderPage() {
   return (
     <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper-soft pt-header">
       <div className="flex w-full max-w-case flex-col items-center">
-        <main className="flex w-full flex-col gap-10 px-5 pb-16 pt-10 tablet:px-10 tablet:pt-12 desktop:gap-10 desktop:pb-16 desktop:pt-16">
+        <main className="flex w-full flex-col px-5 pb-16 pt-10 tablet:px-10 tablet:pt-12 desktop:pb-16 desktop:pt-16">
           {/* Overview — Framer: row with copy/stats + quote card on desktop */}
           <section
             id="overview"
             className="flex w-full scroll-mt-24 flex-col items-stretch gap-6 desktop:flex-row desktop:items-start desktop:justify-between desktop:gap-12"
           >
             <div className="flex min-w-0 w-full flex-1 flex-col items-start gap-6 desktop:max-w-measure desktop:pr-6">
-              <div className="flex w-full flex-col items-start gap-3">
+              <div className="flex w-full flex-col items-start gap-tight">
                 <div className="flex items-start gap-3">
                   <Image
                     src={aiReaderMeta.logo}
@@ -182,16 +155,16 @@ export function AiReaderPage() {
             </figure>
           </section>
 
-          <CaseVideo src={aiReaderMeta.heroVideo} className="w-full" />
+          <CaseVideo src={aiReaderMeta.heroVideo} className="mt-visual w-full" />
 
-          <div className="flex w-full items-start gap-20">
+          <div className="mt-section flex w-full items-start gap-20">
             <div className="flex min-w-0 flex-1 flex-col gap-section">
               {/* Context / Overview (sticky target) */}
               <section
                 id="overview-1"
                 className="flex scroll-mt-24 flex-col gap-section"
               >
-                <div className="flex w-full flex-col items-stretch gap-3">
+                <div className="flex w-full flex-col items-stretch gap-tight">
                   <p className={`${label} text-ink`}>Context</p>
                   <p className={`${prose} ${measure}`}>{aiReaderMeta.context}</p>
                 </div>
@@ -240,15 +213,15 @@ export function AiReaderPage() {
                 </SectionBlock>
 
                 <SectionBlock
-                  titleNode={
-                    <h2 className={`${heading} ${measure}`}>
+                  title={
+                    <>
                       How might we put a successful feature like AI Reader into
                       a feature-robust assignment like{" "}
                       <strong className="font-semibold">Smartbook</strong>?
-                    </h2>
+                    </>
                   }
                 >
-                  <div className="grid w-full grid-cols-1 gap-6 desktop:grid-cols-2">
+                  <div className="grid w-full grid-cols-1 gap-x-6 gap-y-visual desktop:grid-cols-2">
                     {placementConcepts.map((item) => (
                       <CaseImage
                         key={item.src}

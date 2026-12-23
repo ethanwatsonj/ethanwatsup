@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
 import Image from "next/image";
 
 import { CaseImage } from "@/components/assignment-manager/media";
 import { StickyNav } from "@/components/knowt-streaks/sticky-nav";
+import { SectionBlock } from "@/components/section-block";
 import { SiteFooter } from "@/components/site-footer";
 import {
   commonGoals,
@@ -16,25 +16,8 @@ import {
 /** Framer case-study measure is 810px; token measure is 820 — match Framer. */
 const measure = "w-full max-w-measure";
 const prose = "font-sans text-prose font-normal text-ink-soft";
-const heading =
-  "font-sans text-heading font-normal text-ink";
 const label =
   "font-sans text-label";
-
-function SectionBlock({
-  title,
-  children,
-}: {
-  title: string;
-  children?: ReactNode;
-}) {
-  return (
-    <div className="flex w-full flex-col items-stretch gap-6">
-      <h2 className={`${heading} ${measure}`}>{title}</h2>
-      {children}
-    </div>
-  );
-}
 
 function PhoneVideo({
   src,
@@ -78,12 +61,12 @@ export function KnowtStreaksPage() {
   return (
     <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper-soft pt-header">
       <div className="flex w-full max-w-case flex-col items-center">
-        <main className="flex w-full flex-col gap-10 px-5 pb-16 pt-10 tablet:px-10 tablet:pt-12 desktop:gap-10 desktop:pb-16 desktop:pt-16">
+        <main className="flex w-full flex-col px-5 pb-16 pt-10 tablet:px-10 tablet:pt-12 desktop:pb-16 desktop:pt-16">
           <section
             id="overview"
             className="flex w-full scroll-mt-24 flex-col items-start gap-6"
           >
-            <div className={`flex flex-col items-start gap-3 ${measure}`}>
+            <div className={`flex flex-col items-start gap-tight ${measure}`}>
               <h1 className="font-sans text-title font-normal text-ink">
                 {knowtStreaksMeta.title}
               </h1>
@@ -111,7 +94,7 @@ export function KnowtStreaksPage() {
             </div>
           </section>
 
-          <div className="w-full overflow-hidden rounded-sm border border-neutral-200">
+          <div className="mt-visual w-full overflow-hidden rounded-sm border border-neutral-200">
             <Image
               src={knowtStreaksMeta.heroImage}
               alt={knowtStreaksMeta.heroAlt}
@@ -123,13 +106,13 @@ export function KnowtStreaksPage() {
             />
           </div>
 
-          <div className="flex w-full items-start gap-20">
+          <div className="mt-section flex w-full items-start gap-20">
             <div className="flex min-w-0 flex-1 flex-col gap-section">
               <section
                 id="overview-1"
                 className="flex scroll-mt-24 flex-col gap-section"
               >
-                <div className="flex w-full flex-col items-stretch gap-3">
+                <div className="flex w-full flex-col items-stretch gap-tight">
                   <p className={`${label} text-ink`}>Context</p>
                   <p className={`${prose} ${measure}`}>
                     {knowtStreaksMeta.context}
@@ -178,7 +161,7 @@ export function KnowtStreaksPage() {
                     {whyStreaks.map((item) => (
                       <div
                         key={item.label}
-                        className="flex w-full flex-col gap-1 rounded-sm border border-neutral-200 bg-white p-4"
+                        className="flex w-full flex-col gap-tight rounded-sm border border-neutral-200 bg-white p-4"
                       >
                         <p className={`${label} text-ink`}>{item.label}</p>
                         <p className={prose}>{item.body}</p>
@@ -243,14 +226,14 @@ export function KnowtStreaksPage() {
                 <SectionBlock title="Students seek an optional feature for setting goals, staying motivated, and sharing progress." />
 
                 <SectionBlock title="Passive vs. Active Streaks">
-                  <div className="grid w-full grid-cols-1 gap-6 desktop:grid-cols-2 desktop:gap-6">
+                  <div className="grid w-full grid-cols-1 gap-x-6 gap-y-visual desktop:grid-cols-2">
                     {streakCompare.map((item) => (
                       <figure
                         key={item.title}
-                        className="flex w-full flex-col gap-4"
+                        className="flex w-full flex-col gap-caption"
                       >
                         <PhoneVideo src={item.video} />
-                        <figcaption className="flex flex-col gap-3">
+                        <figcaption className="flex flex-col gap-tight">
                           <p className={`${label} text-ink`}>{item.title}</p>
                           <p className={prose}>{item.body}</p>
                         </figcaption>

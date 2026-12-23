@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
 import Image from "next/image";
 
 import { CaseImage, CaseVideo } from "@/components/assignment-manager/media";
 import { StickyNav } from "@/components/admin-tools/sticky-nav";
+import { SectionBlock } from "@/components/section-block";
 import { SiteFooter } from "@/components/site-footer";
 import { adminToolsMeta, heroStats, pairingMetrics } from "@/lib/admin-tools-data";
 
@@ -10,23 +10,6 @@ import { adminToolsMeta, heroStats, pairingMetrics } from "@/lib/admin-tools-dat
 const measure = "w-full max-w-measure";
 const prose =
   "font-sans text-prose font-normal text-ink-soft";
-const heading =
-  "font-sans text-heading font-normal text-ink";
-
-function SectionBlock({
-  title,
-  children,
-}: {
-  title: string;
-  children?: ReactNode;
-}) {
-  return (
-    <div className="flex w-full flex-col items-stretch gap-6">
-      <h2 className={`${heading} ${measure}`}>{title}</h2>
-      {children}
-    </div>
-  );
-}
 
 type Shot = {
   src: string;
@@ -39,9 +22,9 @@ type Shot = {
 /** Two iterations next to each other; stacks on phones. */
 function IterationPair({ shots }: { shots: [Shot, Shot] }) {
   return (
-    <div className="grid w-full items-start gap-6 tablet:grid-cols-2">
+    <div className="grid w-full items-start gap-x-6 gap-y-visual tablet:grid-cols-2">
       {shots.map(({ caption, ...image }) => (
-        <figure key={image.src} className="flex flex-col gap-2">
+        <figure key={image.src} className="flex flex-col gap-caption">
           <CaseImage {...image} />
           <figcaption className="font-sans text-caption text-ink-muted">
             {caption}
@@ -58,13 +41,13 @@ export function AdminToolsPage() {
       className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper-soft pt-header"
     >
       <div className="flex w-full max-w-case flex-col items-center">
-        <main className="flex w-full flex-col gap-10 px-5 pb-16 pt-10 tablet:px-10 tablet:pt-12 desktop:gap-10 desktop:pb-16 desktop:pt-16">
+        <main className="flex w-full flex-col px-5 pb-16 pt-10 tablet:px-10 tablet:pt-12 desktop:pb-16 desktop:pt-16">
           {/* Overview */}
           <section
             id="overview"
             className="flex w-full scroll-mt-24 flex-col items-start gap-6"
           >
-            <div className={`flex flex-col items-start gap-3 ${measure}`}>
+            <div className={`flex flex-col items-start gap-tight ${measure}`}>
               <div className="flex items-start gap-2">
                 <Image
                   src={adminToolsMeta.logo}
@@ -114,7 +97,7 @@ export function AdminToolsPage() {
             </a>
           </section>
 
-          <div className="flex w-full items-start gap-20">
+          <div className="mt-section flex w-full items-start gap-20">
             <div className="flex min-w-0 flex-1 flex-col gap-section">
               {/* Context */}
               <SectionBlock title="Context">
