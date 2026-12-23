@@ -15,11 +15,19 @@ import { labItemHasModal, labItems, type LabItem } from "@/lib/lab-data";
 const caption =
   "mt-2 text-center font-sans text-[0.8125rem] leading-[1.35] text-ink-muted";
 
-function PreviewVideo({ src }: { src: string }) {
+function PreviewVideo({
+  src,
+  fit = "cover",
+}: {
+  src: string;
+  fit?: "cover" | "contain";
+}) {
   return (
     <video
       src={src}
-      className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      className={`pointer-events-none absolute inset-0 h-full w-full ${
+        fit === "contain" ? "object-contain p-3 tablet:p-4" : "object-cover"
+      }`}
       autoPlay
       muted
       loop
@@ -44,7 +52,7 @@ function BlockPreview({ item }: { item: LabItem }) {
   }
 
   if (item.video) {
-    return <PreviewVideo src={item.video} />;
+    return <PreviewVideo src={item.video} fit={item.previewFit} />;
   }
 
   if (item.image) {
@@ -53,7 +61,11 @@ function BlockPreview({ item }: { item: LabItem }) {
         src={item.image}
         alt=""
         fill
-        className="object-cover"
+        className={
+          item.previewFit === "contain"
+            ? "object-contain p-3 tablet:p-4"
+            : "object-cover"
+        }
         sizes="(min-width: 1000px) 360px, (min-width: 810px) 45vw, 50vw"
         unoptimized
       />
