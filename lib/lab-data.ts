@@ -17,8 +17,6 @@ export type LabItem = {
   imageHeight?: number;
   previewFit?: "cover" | "contain";
   href?: string;
-  /** When false, the block stays on the grid and does not open a modal. */
-  modal?: boolean;
 };
 
 export const labItems: LabItem[] = [
@@ -28,7 +26,6 @@ export const labItems: LabItem[] = [
     body: "Introducing my design team to a new tool in Figma – Take an html page in a dev environment, bring that code into Figma, and we can now edit it from inside Figma.",
     video: "/lab/figma-code-layers-demo.mp4",
     poster: "/lab/figma-code-layers-preview.png",
-    modal: true,
   },
   {
     id: "excitement-generator",
@@ -38,14 +35,12 @@ export const labItems: LabItem[] = [
       "/lab/cred-anim-2.mp4",
       "/lab/cred-anim-3.mp4",
     ],
-    modal: true,
   },
   {
     id: "axis-admin",
     title: "AXIS, the Admin Platform",
     body: "Coming soon",
     video: "/framer/4UNX0r9MYKw0eEs89ycm0vN4b0.mp4",
-    modal: true,
   },
   {
     id: "weight-up",
@@ -56,7 +51,6 @@ export const labItems: LabItem[] = [
     imageWidth: 1024,
     imageHeight: 997,
     previewFit: "contain",
-    modal: true,
   },
   {
     id: "shorts-blocker",
@@ -72,7 +66,6 @@ export const labItems: LabItem[] = [
     ],
     imageWidth: 281,
     imageHeight: 612,
-    modal: true,
   },
   {
     id: "knowt-streaks",
@@ -83,7 +76,6 @@ export const labItems: LabItem[] = [
     imageWidth: 2400,
     imageHeight: 1350,
     href: "/knowt-streaks",
-    modal: false,
   },
   {
     id: "usaid-myplan",
@@ -93,7 +85,6 @@ export const labItems: LabItem[] = [
     imageAlt: "USAID MyPlan Best Practices Framework on desktop and mobile",
     imageWidth: 1920,
     imageHeight: 1080,
-    modal: true,
   },
   {
     id: "pmel",
@@ -103,7 +94,6 @@ export const labItems: LabItem[] = [
     imageAlt: "Pacific Marine Environmental Laboratory homepage redesign",
     imageWidth: 2880,
     imageHeight: 2048,
-    modal: true,
   },
   {
     id: "garmin-connect",
@@ -111,7 +101,6 @@ export const labItems: LabItem[] = [
     body: "Re-thinking how an app I use daily (Garmin Connect) could be more useful to me",
     video: "/framer/3jns1Efa8swU9s91o0nYhh7o.mp4",
     previewFit: "contain",
-    modal: true,
   },
   {
     id: "safety-spotlight",
@@ -122,7 +111,6 @@ export const labItems: LabItem[] = [
     imageWidth: 1336,
     imageHeight: 1748,
     previewFit: "contain",
-    modal: true,
   },
   {
     id: "trackback",
@@ -130,14 +118,12 @@ export const labItems: LabItem[] = [
     body: "Experiencing concerts, Protothon 2024",
     video: "/framer/K1EHDP9xNKUfbWAstRUrj02ZAlE.mp4",
     previewFit: "contain",
-    modal: true,
   },
   {
     id: "telehealth",
     title: "Telehealth Appointments",
     body: "Connecting patients and providers through virtual appointments",
     video: "/framer/SiIge40dXXjy9aADjnhLEehfUY.mp4",
-    modal: true,
   },
   {
     id: "artle",
@@ -145,19 +131,39 @@ export const labItems: LabItem[] = [
     body: "Bite-size art history lessons",
     video: "/framer/MSPwZXvlzirAQkvF3rRIht3ls2o.mp4",
     previewFit: "contain",
-    modal: true,
   },
   {
     id: "map-animation",
     title: "Map Animation",
     body: "Associated with a Drug Data Research Center",
     video: "/framer/xaEDzBR7S0Hci8ERbsPqIV7kgP8.mp4",
-    modal: true,
   },
 ];
 
-export function labItemHasModal(item: LabItem) {
-  return item.modal !== false && !item.href;
+export function labItemHref(item: LabItem) {
+  return item.href ?? `/lab/${item.id}`;
+}
+
+export function labItemHasPage(item: LabItem) {
+  return !item.href;
+}
+
+export function getLabItem(id: string) {
+  return labItems.find((item) => item.id === id);
+}
+
+export function labPageItems() {
+  return labItems.filter(labItemHasPage);
+}
+
+export function labNeighbors(id: string) {
+  const items = labPageItems();
+  const index = items.findIndex((item) => item.id === id);
+  if (index < 0) return { prev: null, next: null };
+  return {
+    prev: index > 0 ? items[index - 1] : null,
+    next: index < items.length - 1 ? items[index + 1] : null,
+  };
 }
 
 export function labItemImages(item: LabItem) {
