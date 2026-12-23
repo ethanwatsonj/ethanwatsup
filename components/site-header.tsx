@@ -157,7 +157,7 @@ export function SiteHeader() {
               }
               alt={
                 caseStudy ? (
-                  <span className="flex min-w-0 items-center gap-2">
+                  <span className="flex min-w-0 items-center gap-6">
                     <span
                       aria-hidden
                       className="font-mono text-sm leading-[1.4] text-neutral-400"
