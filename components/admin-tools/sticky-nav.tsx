@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import { stickyNav } from "@/lib/admin-tools-data";
 
-const sectionIds = ["overview", "define", "design", "impact", "reflection"] as const;
+const sectionIds = ["overview", "define", "design"] as const;
 
 export function StickyNav() {
   const [active, setActive] = useState<string>("define");
