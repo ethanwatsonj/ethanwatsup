@@ -48,13 +48,13 @@ export function AdminToolsPage() {
             className="flex w-full scroll-mt-24 flex-col items-start gap-6"
           >
             <div className={`flex flex-col items-start gap-tight ${measure}`}>
-              <div className="flex items-start gap-2">
+              <div className="mb-tight flex items-center gap-2">
                 <Image
                   src={adminToolsMeta.logo}
                   alt=""
                   width={24}
                   height={24}
-                  className="mt-0.5 size-6 shrink-0"
+                  className="size-6 shrink-0"
                 />
                 <p
                   className="font-sans text-body text-ink-soft"

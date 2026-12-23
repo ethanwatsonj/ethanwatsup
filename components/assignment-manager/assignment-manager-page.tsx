@@ -105,7 +105,7 @@ export function AssignmentManagerPage() {
             className="flex w-full scroll-mt-24 flex-col items-start gap-6"
           >
             <div className={`flex flex-col items-start gap-tight ${measure}`}>
-              <div className="flex items-center gap-2">
+              <div className="mb-tight flex items-center gap-2">
                 <Image
                   src={assignmentManagerMeta.logo}
                   alt=""
