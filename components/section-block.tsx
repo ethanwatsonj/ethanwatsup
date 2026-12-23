@@ -17,7 +17,7 @@ export function SectionBlock({
   return (
     <div className="flex w-full flex-col items-stretch *:not-first:mt-visual [&>h2+.max-w-measure]:mt-tight">
       <h2
-        className={`w-full font-sans text-heading font-normal text-ink ${wideTitle ? "" : "max-w-measure"}`}
+        className={`w-full font-sans text-heading text-balance text-ink ${wideTitle ? "" : "max-w-headline"}`}
       >
         {title}
       </h2>

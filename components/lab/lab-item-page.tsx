@@ -119,7 +119,7 @@ export function LabItemPage({ item }: { item: LabItem }) {
       <main className="flex w-full flex-col gap-8 px-5 pb-16 pt-6 tablet:gap-10 tablet:px-10 tablet:pt-8 desktop:pb-20 desktop:pt-10">
         <LabBackLink href="/lab" />
         <div className="flex w-full flex-col items-start gap-2">
-          <h1 className="w-full text-start font-sans text-title font-medium text-ink">
+          <h1 className="w-full text-start font-sans text-title text-ink">
             {item.title}
           </h1>
           {item.body ? (

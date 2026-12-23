@@ -14,9 +14,8 @@ import {
   reflection,
 } from "@/lib/ai-reader-data";
 
-/** Framer case-study measure is 810px; token measure is 820 — match Framer. */
 const measure = "w-full max-w-measure";
-const prose = "font-sans text-prose font-normal text-ink-soft";
+const prose = "font-sans text-prose font-normal text-pretty text-ink-soft";
 const label =
   "font-sans text-label";
 
@@ -78,7 +77,7 @@ export function AiReaderPage() {
             id="overview"
             className="flex w-full scroll-mt-24 flex-col items-stretch gap-6 desktop:flex-row desktop:items-start desktop:justify-between desktop:gap-12"
           >
-            <div className="flex min-w-0 w-full flex-1 flex-col items-start gap-6 desktop:max-w-measure desktop:pr-6">
+            <div className="flex min-w-0 w-full flex-1 flex-col items-start gap-6 desktop:max-w-headline desktop:pr-6">
               <div className="flex w-full flex-col items-start gap-tight">
                 <div className="flex items-start gap-3">
                   <Image
@@ -95,7 +94,7 @@ export function AiReaderPage() {
                   </p>
                 </div>
 
-                <h1 className="font-sans text-title font-normal text-ink">
+                <h1 className="font-sans text-title text-ink">
                   {aiReaderMeta.title}
                 </h1>
 

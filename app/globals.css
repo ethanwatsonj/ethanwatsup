@@ -134,10 +134,12 @@
   --text-title: 2rem; /* page titles */
   --text-title--line-height: 1.15;
   --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 500;
 
   --text-heading: 1.5rem; /* section headings */
   --text-heading--line-height: 1.25;
   --text-heading--letter-spacing: -0.01em;
+  --text-heading--font-weight: 500;
 
   --text-stat: 1.5rem; /* case study facts and numbers */
   --text-stat--line-height: 1.15;
@@ -180,7 +182,8 @@
   --container-case: 1200px;
   --container-content: 1000px;
   /* Avoid --container-prose: Tailwind's built-in max-w-prose is 65ch and wins. */
-  --container-measure: 810px; /* reading width */
+  --container-headline: 810px; /* headings and hero stats */
+  --container-measure: 680px; /* paragraphs: about 60 to 80 characters a line */
   --container-narrow: 480px; /* portraits, phone video, short intros */
   --spacing-pad: 40px;
   --spacing-pad-sm: 16px;

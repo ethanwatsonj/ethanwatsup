@@ -13,9 +13,9 @@ import {
   iosSection,
 } from "@/lib/grabbit-data";
 
-const prose = "font-sans text-prose font-normal text-ink-soft";
+const prose = "font-sans text-prose font-normal text-pretty text-ink-soft";
 const sectionHeading =
-  "font-sans text-heading font-medium text-ink";
+  "font-sans text-heading text-ink";
 const cardHeading =
   "font-sans text-subheading text-ink";
 const monthLabel =
@@ -28,7 +28,7 @@ export function GrabbitPage() {
         <main className="flex w-full flex-col gap-9 px-5 pb-16 pt-10 tablet:gap-14 tablet:px-10 tablet:py-6 desktop:gap-14 desktop:pb-16 desktop:pt-6">
           {/* Hero */}
           <section className="flex w-full flex-col items-start gap-6 p-0 desktop:py-10">
-            <h1 className="w-full text-start font-sans text-title font-medium text-ink">
+            <h1 className="w-full text-start font-sans text-title text-ink">
               {grabbitMeta.title}
             </h1>
 
@@ -99,7 +99,7 @@ export function GrabbitPage() {
                       {fileSuggestionSection.title}
                     </h2>
                     <p
-                      className={`${prose} w-full text-start text-ink-muted`}
+                      className={`${prose} w-full max-w-measure text-start text-ink-muted`}
                     >
                       {fileSuggestionSection.body}
                     </p>
@@ -199,7 +199,7 @@ export function GrabbitPage() {
                         </h2>
                         {section.body ? (
                           <p
-                            className={`${prose} w-full text-start text-ink-muted`}
+                            className={`${prose} w-full max-w-measure text-start text-ink-muted`}
                           >
                             {section.body}
                           </p>
