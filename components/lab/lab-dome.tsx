@@ -25,11 +25,11 @@ export function LabDome() {
   return (
     <div
       aria-hidden
-      className="w-full px-5 text-ink [content-visibility:auto] tablet:px-10"
+      className="relative flex w-full justify-end overflow-hidden px-5 text-ink [content-visibility:auto] tablet:px-10"
     >
       <svg
         viewBox={`${-RADIUS - EDGE} ${-HEIGHT - EDGE} ${(RADIUS + EDGE) * 2} ${HEIGHT + EDGE}`}
-        className="dome block h-auto w-full"
+        className="dome -mb-[10%] block h-auto w-full tablet:-mb-[6%] tablet:w-3/5"
         fill="none"
         stroke="currentColor"
       >
@@ -52,6 +52,8 @@ export function LabDome() {
         </g>
         <path d={shell} />
       </svg>
+      {/* The base is cut off at the footer, and the lines fade out on the way there */}
+      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-background to-transparent" />
     </div>
   );
 }
