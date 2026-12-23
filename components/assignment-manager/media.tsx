@@ -14,10 +14,11 @@ export function CaseImage({
   className = "",
   width = 3840,
   height = 2160,
-}: MediaProps) {
+  bordered = true,
+}: MediaProps & { bordered?: boolean }) {
   return (
     <div
-      className={`w-full overflow-hidden rounded-sm border border-neutral-200 ${className}`}
+      className={`w-full ${bordered ? "overflow-hidden rounded-sm border border-neutral-200" : ""} ${className}`}
     >
       <Image
         src={src}
