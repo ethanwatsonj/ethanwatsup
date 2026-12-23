@@ -11,6 +11,7 @@ export type WorkItem = {
   image: string;
   video?: string;
   external?: boolean;
+  hidden?: boolean;
 };
 
 export const headerLinks: NavItem[] = [
@@ -68,6 +69,7 @@ export const featuredProjects: WorkItem[] = [
     href: "/admin-tools",
     image: "/framer/DtVAO54lXTht18Sc1frKu0dpEUU.png",
     video: "/framer/jiOX9NDC1kz2gebP03MFAtH7g.mp4",
+    hidden: true,
   },
   {
     title: "Grabbit",

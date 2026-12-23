@@ -96,7 +96,7 @@ export function HomePage() {
       </div>
 
       <div className="relative z-[1] flex w-full max-w-content flex-col px-5 py-4 tablet:px-10 tablet:py-10 desktop:py-20">
-        <WorkGrid items={featuredProjects} />
+        <WorkGrid items={featuredProjects.filter((item) => !item.hidden)} />
       </div>
       <SiteFooter />
       <div id="overlay" />
