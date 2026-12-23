@@ -28,15 +28,17 @@ export function GrabbitPage() {
         <main className="flex w-full flex-col gap-9 px-5 pb-16 pt-10 tablet:gap-14 tablet:px-10 tablet:py-6 desktop:gap-14 desktop:pb-16 desktop:pt-6">
           {/* Hero */}
           <section className="flex w-full flex-col items-start gap-6 p-0 desktop:py-10">
-            <h1 className="w-full text-start font-sans text-title text-ink">
-              {grabbitMeta.title}
-            </h1>
+            <div className="flex w-full flex-col gap-tight">
+              <h1 className="w-full text-start font-sans text-title text-ink">
+                {grabbitMeta.title}
+              </h1>
 
-            <p
-              className={`${prose} w-full max-w-narrow text-start text-ink-muted`}
-            >
-              {grabbitMeta.summary}
-            </p>
+              <p
+                className={`${prose} w-full max-w-narrow text-start text-ink-muted`}
+              >
+                {grabbitMeta.summary}
+              </p>
+            </div>
 
             <div className="flex w-fit flex-col items-start gap-6 tablet:flex-row tablet:items-center">
               <a

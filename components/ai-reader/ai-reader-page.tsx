@@ -79,13 +79,13 @@ export function AiReaderPage() {
           >
             <div className="flex min-w-0 w-full flex-1 flex-col items-start gap-6 desktop:max-w-headline desktop:pr-6">
               <div className="flex w-full flex-col items-start gap-tight">
-                <div className="flex items-start gap-3">
+                <div className="mb-tight flex items-center gap-2">
                   <Image
                     src={aiReaderMeta.logo}
                     alt=""
                     width={24}
                     height={24}
-                    className="mt-0.5 size-6 shrink-0"
+                    className="size-6 shrink-0"
                   />
                   <p
                     className="font-sans text-body text-ink-soft"
