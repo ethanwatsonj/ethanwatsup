@@ -149,3 +149,10 @@ body {
     text-decoration: none;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  header * {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
