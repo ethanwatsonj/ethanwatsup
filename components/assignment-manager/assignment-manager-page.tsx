@@ -309,7 +309,7 @@ export function AssignmentManagerPage() {
                     interactions with single-click solutions.
                   </p>
                   <CaseImage
-                    src="/assignment-manager/single-click-menus.png"
+                    src="/assignment-manager/one-click-menus.png"
                     alt="Accessible drag-and-drop reference gaps"
                   />
                 </SectionBlock>
