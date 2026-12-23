@@ -398,7 +398,7 @@ export function AssignmentManagerPage() {
                     developers.
                   </p>
                   <CaseImage
-                    src="/assignment-manager/drag-rules.png"
+                    src="/assignment-manager/drag-behavior.png"
                     alt="Final nesting rules with developers"
                   />
                 </SectionBlock>
