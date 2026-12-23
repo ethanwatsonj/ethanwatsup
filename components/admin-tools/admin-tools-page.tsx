@@ -436,7 +436,7 @@ export function AdminToolsPage() {
                     something new. This removed confusion from them being
                     together.
                   </p>
-                  <CaseVideo src={adminToolsMeta.heroVideo} />
+                  <CaseVideo src={adminToolsMeta.finalSolutionVideo} />
                 </SectionBlock>
               </section>
 
