@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
-import { LabBackLink } from "@/components/lab/lab-back-link";
 import { labItemImages, type LabItem } from "@/lib/lab-data";
 
 function DetailVideo({
@@ -117,15 +116,26 @@ export function LabItemPage({ item }: { item: LabItem }) {
   return (
     <div className="flex w-full max-w-case flex-col items-center">
       <main className="flex w-full flex-col gap-8 px-5 pb-16 pt-6 tablet:gap-10 tablet:px-10 tablet:pt-8 desktop:pb-20 desktop:pt-10">
-        <LabBackLink href="/lab" />
-        <div className="flex w-full flex-col items-start gap-2">
-          <h1 className="w-full text-start font-sans text-title text-ink">
-            {item.title}
-          </h1>
-          {item.body ? (
-            <p className="font-sans text-base leading-[1.45] text-ink-soft">
-              {item.body}
-            </p>
+        <div className="flex w-full flex-col items-start gap-6">
+          <div className="flex w-full flex-col items-start gap-2">
+            <h1 className="w-full text-start font-sans text-title text-ink">
+              {item.title}
+            </h1>
+            {item.body ? (
+              <p className="font-sans text-base leading-[1.45] text-ink-soft">
+                {item.body}
+              </p>
+            ) : null}
+          </div>
+          {item.repoHref ? (
+            <a
+              href={item.repoHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center rounded-sm bg-ink px-4 py-3 font-sans text-label text-paper-soft transition-colors hover:bg-ink-strong"
+            >
+              View on GitHub
+            </a>
           ) : null}
         </div>
         <DetailMedia item={item} />
