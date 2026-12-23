@@ -21,6 +21,14 @@
   --link-hover: #006bde; /* token-28561b59 */
   --selection-fg: #292624;
   --selection-bg: #f4f1f0;
+
+  --section-gap: 80px; /* phones; larger from the tablet breakpoint, below */
+}
+
+@media (min-width: 810px) {
+  :root {
+    --section-gap: 120px;
+  }
 }
 
 @theme inline {
@@ -192,7 +200,7 @@
   --spacing-caption: 16px; /* image to its caption */
   --spacing-visual: 32px; /* text to image, or heading straight to image */
   --spacing-group: 64px; /* short items in one group */
-  --spacing-section: 120px; /* one idea to the next, and hero to the first section */
+  --spacing-section: var(--section-gap); /* one idea to the next, and hero to the first section: 80px on phones, 120px from tablet up */
 
   /* Framer breakpoints: mobile <810, tablet 810–999, desktop ≥1000 */
   --breakpoint-tablet: 810px;
