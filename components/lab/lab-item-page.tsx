@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 
+import { LabBackLink } from "@/components/lab/lab-back-link";
 import { labItemImages, type LabItem } from "@/lib/lab-data";
 
 function DetailVideo({ src }: { src: string }) {
@@ -102,13 +102,10 @@ export function LabItemPage({ item }: { item: LabItem }) {
   return (
     <div className="flex w-full max-w-case flex-col items-center">
       <main className="flex w-full flex-col gap-8 px-5 pb-16 pt-6 tablet:gap-10 tablet:px-10 tablet:pt-8 desktop:pb-20 desktop:pt-10">
-        <Link
+        <LabBackLink
           href={`/lab#${item.id}`}
-          className="self-start font-mono text-sm leading-[1.4] text-ink-soft transition-colors hover:text-ink"
           style={{ fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on' }}
-        >
-          ← back to lab
-        </Link>
+        />
         <DetailMedia item={item} />
         <div className="flex w-full max-w-[315px] flex-col items-start gap-2">
           <h1 className="font-sans text-base font-semibold leading-[1.45] tracking-[0.01em] text-ink">
