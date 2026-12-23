@@ -183,6 +183,7 @@
   --container-narrow: 480px; /* portraits, phone video, short intros */
   --spacing-pad: 40px;
   --spacing-pad-sm: 16px;
+  --spacing-header: 4rem; /* site header height: -mt-header pt-header runs a page background under it */
   --spacing-nav: 24px; /* between header links: name, Lab, About */
   --spacing-breadcrumb: 8px; /* either side of the header breadcrumb slash */
 

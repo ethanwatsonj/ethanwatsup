@@ -117,7 +117,7 @@ function lifeSpanClass(span: (typeof lifeSection.photos)[number]["span"]) {
 
 export function AboutPage() {
   return (
-    <div className="flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper-soft">
+    <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper-soft pt-header">
       <div className="flex w-full max-w-page flex-col items-center">
         <main className="flex w-full max-w-content flex-col items-center gap-20 px-5 py-10 tablet:px-10 desktop:py-20">
           {/* Intro — portrait + story */}
