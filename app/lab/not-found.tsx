@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LabBackLink } from "@/components/lab/lab-back-link";
 
 export default function LabNotFound() {
   return (
@@ -6,12 +6,7 @@ export default function LabNotFound() {
       <h1 className="font-sans text-[2rem] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
         Lab item not found
       </h1>
-      <Link
-        href="/lab"
-        className="font-mono text-sm leading-[1.4] text-ink-soft transition-colors hover:text-ink"
-      >
-        ← back to lab
-      </Link>
+      <LabBackLink href="/lab" />
     </div>
   );
 }
