@@ -15,6 +15,7 @@ export type WorkItem = {
 };
 
 export const headerLinks: NavItem[] = [
+  { label: "Lab", href: "/lab" },
   { label: "About", href: "/about" },
 ];
 

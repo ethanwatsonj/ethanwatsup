@@ -175,8 +175,6 @@ export function LabHeader() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  const about = headerLinks[0];
-
   return (
     <header className="flex w-full items-center justify-between gap-4 p-5">
       <div className="flex min-w-0 items-center justify-start gap-6">
@@ -184,15 +182,23 @@ export function LabHeader() {
           Ethan Watson
         </Link>
         <nav className="flex min-w-0 items-center justify-start gap-3">
-          {about ? (
+          {headerLinks.length > 0 ? (
             <RollSlot
               animate={animate}
               delayMs={0}
               showAlt={detail}
               primary={
-                <HeaderLink href={about.href} external={about.external}>
-                  {about.label}
-                </HeaderLink>
+                <span className="flex items-center gap-3">
+                  {headerLinks.map((link) => (
+                    <HeaderLink
+                      key={link.href}
+                      href={link.href}
+                      external={link.external}
+                    >
+                      {link.label}
+                    </HeaderLink>
+                  ))}
+                </span>
               }
               alt={
                 item ? (
