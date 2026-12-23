@@ -46,7 +46,7 @@ function RollSlot({
 
   useLayoutEffect(() => {
     const node = showAlt ? altMeasure.current : primaryMeasure.current;
-    setWidth(node?.offsetWidth ?? 0);
+    setWidth(node ? Math.ceil(node.getBoundingClientRect().width) : 0);
   }, [showAlt, primary, alt]);
 
   const motion = animate
@@ -196,7 +196,7 @@ export function LabHeader() {
               }
               alt={
                 item ? (
-                  <span className="flex min-w-0 items-center gap-2">
+                  <span className="flex min-w-0 items-center gap-6">
                     <span
                       aria-hidden
                       className="font-mono text-sm leading-[1.4] text-neutral-400"
