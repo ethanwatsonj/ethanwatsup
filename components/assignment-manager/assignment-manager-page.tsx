@@ -338,7 +338,7 @@ export function AssignmentManagerPage() {
                         className={`flex flex-col gap-tight rounded-sm p-4 ${
                           card.tone === "alert"
                             ? "bg-orange-600 text-paper-soft"
-                            : "bg-white text-ink"
+                            : "bg-backdrop-blue text-ink"
                         }`}
                       >
                         <p
