@@ -19,6 +19,8 @@ export type LabItem = {
   imageHeight?: number;
   previewFit?: "cover" | "contain";
   href?: string;
+  /** Public GitHub repository, linked from a button under the text. */
+  repoHref?: string;
 };
 
 export const labItems: LabItem[] = [
@@ -32,7 +34,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "excitement-generator",
-    title: "Excitement generator for new student courses",
+    title: "Introducing new badges for a self-service platform",
     videos: [
       "/lab/cred-anim-1.mp4",
       "/lab/cred-anim-2.mp4",
@@ -69,6 +71,7 @@ export const labItems: LabItem[] = [
     ],
     imageWidth: 281,
     imageHeight: 612,
+    repoHref: "https://github.com/ethanwatsonj/shorts-blocker",
   },
   {
     id: "knowt-streaks",
