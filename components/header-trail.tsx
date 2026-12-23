@@ -11,14 +11,16 @@ const navClass =
   "px-1 py-0.5 font-mono text-nav text-ink-soft transition-colors hover:text-ink active:text-ink";
 
 /*
-  A small version of the home headline flicker. A black box runs left to right
-  over the old text, and each new letter shows inside the box first.
+  A small version of the home headline flicker. A black block types the new
+  text over the old text, one letter at a time, with the uneven rhythm of a
+  person typing: quick runs of letters, then a short pause.
 */
-const SWEEP_MS = 450;
-const MIN_STEP_MS = 14;
-const MAX_STEP_MS = 40;
-/** How many letters the box covers at once. */
-const BOX_STEPS = 2;
+/** Aim for this in total. Long titles are typed faster per letter. */
+const TYPING_MS = 750;
+const MIN_KEY_MS = 24;
+const MAX_KEY_MS = 60;
+/** How long the block rests on the last letter. */
+const REST_MS = 180;
 
 /**
  * The trail last shown by any header. The main site and the Lab each mount
@@ -26,18 +28,53 @@ const BOX_STEPS = 2;
  */
 let lastTrail: Trail | null | undefined;
 
-type Cell = { span: HTMLElement; at: number };
+type Cell = { span: HTMLElement; at: number; until: number };
 
-function paintCell({ span, at }: Cell, elapsed: number, boxMs: number) {
-  const age = elapsed - at;
-  const boxed = age >= 0 && age < boxMs;
+const between = (min: number, max: number) =>
+  min + Math.random() * (max - min);
 
-  span.style.visibility = age < 0 ? "hidden" : "";
+/**
+ * When the block reaches each letter position. `typed` holds the new text by
+ * position, with gaps where there is nothing to type and old text is cleared.
+ */
+function typingTimes(typed: Map<number, string>, lastColumn: number) {
+  let run = Math.round(between(2, 5));
+  const waits: number[] = [];
+  for (let column = 1; column <= lastColumn; column++) {
+    const char = typed.get(column);
+    if (char === undefined) {
+      waits.push(0.4);
+    } else if (typed.get(column - 1) === " ") {
+      // Think for a moment before the next word.
+      waits.push(between(2.5, 4));
+    } else if (--run <= 0) {
+      run = Math.round(between(2, 5));
+      waits.push(between(1.8, 3));
+    } else {
+      waits.push(between(0.3, 0.9));
+    }
+  }
+
+  const keyMs = Math.min(
+    MAX_KEY_MS,
+    Math.max(MIN_KEY_MS, TYPING_MS / Math.max(1, lastColumn)),
+  );
+  const total = waits.reduce((sum, wait) => sum + wait, 0) || 1;
+  const scale = (keyMs * waits.length) / total;
+  const times = [0];
+  for (const wait of waits) times.push(times[times.length - 1]! + wait * scale);
+  return times;
+}
+
+function paintCell({ span, at, until }: Cell, elapsed: number) {
+  const boxed = elapsed >= at && elapsed < until;
+
+  span.style.visibility = elapsed < at ? "hidden" : "";
   span.style.backgroundColor = boxed ? "var(--color-black)" : "";
   span.style.color = boxed ? "var(--color-white)" : "";
 }
 
-function playSweep(
+function playTyping(
   incoming: HTMLElement,
   outgoing: HTMLElement,
   onDone: () => void,
@@ -54,9 +91,9 @@ function playSweep(
   const origin = incoming.getBoundingClientRect().left;
   const charWidth =
     incoming.querySelector("[data-cell]")?.getBoundingClientRect().width || 1;
-  // Position in letters from the start, so both texts share one moving edge.
+  // Position in letters from the start, so both texts share one block.
   const column = (span: HTMLElement) =>
-    (span.getBoundingClientRect().left - origin) / charWidth;
+    Math.max(0, (span.getBoundingClientRect().left - origin) / charWidth);
   // On narrow screens a long title is cut short, so skip its hidden letters.
   const visibleCells = (layer: HTMLElement) => {
     const right = layer.getBoundingClientRect().right;
@@ -67,39 +104,39 @@ function playSweep(
 
   const newSpans = visibleCells(incoming);
   const oldSpans = visibleCells(outgoing);
-  const newColumns = newSpans.map(column);
-  const lastColumn = Math.max(1, ...newColumns, ...oldSpans.map(column));
-  const step = Math.min(
-    MAX_STEP_MS,
-    Math.max(MIN_STEP_MS, SWEEP_MS / lastColumn),
-  );
-  const boxMs = step * BOX_STEPS;
-  const cells: Cell[] = newSpans.map((span, index) => ({
-    span,
-    at: newColumns[index]! * step,
-  }));
+  const newColumns = newSpans.map((span) => Math.floor(column(span)));
   // The texts are not on the same grid, so old letters go one letter early
-  // instead of showing through the box.
-  const oldCells = oldSpans.map((span) => ({
-    span,
-    until: (column(span) - 1) * step,
-  }));
-  const sweepEnd = lastColumn * step;
-  const end = Math.max(
-    sweepEnd,
-    ...cells.map((cell) => cell.at + boxMs),
+  // instead of showing through the block.
+  const oldColumns = oldSpans.map((span) =>
+    Math.max(0, Math.floor(column(span) - 1)),
   );
+  const times = typingTimes(
+    new Map(newSpans.map((span, i) => [newColumns[i]!, span.textContent ?? ""])),
+    Math.max(0, ...newColumns, ...oldColumns),
+  );
+  const typedEnd = times[times.length - 1]!;
+  const end = typedEnd + REST_MS;
+  // The block waits on each letter until the next one is typed.
+  const cells: Cell[] = newSpans.map((span, i) => ({
+    span,
+    at: times[newColumns[i]!]!,
+    until: i + 1 < newSpans.length ? times[newColumns[i + 1]!]! : end,
+  }));
+  const oldCells = oldSpans.map((span, i) => ({
+    span,
+    until: times[oldColumns[i]!]!,
+  }));
   const title = incoming.querySelector<HTMLElement>("[data-trail-title]");
 
   const paint = (elapsed: number) => {
-    for (const cell of cells) paintCell(cell, elapsed, boxMs);
+    for (const cell of cells) paintCell(cell, elapsed);
     for (const { span, until } of oldCells) {
       span.style.visibility = elapsed >= until ? "hidden" : "";
     }
     // The ellipsis of a cut title belongs to no letter: hold it to the end of
-    // the sweep, and drop the old one with the last of the old text.
-    if (title) title.style.textOverflow = elapsed < sweepEnd ? "clip" : "";
-    if (elapsed >= sweepEnd) outgoing.style.visibility = "hidden";
+    // the typing, and drop the old one with the last of the old text.
+    if (title) title.style.textOverflow = elapsed < typedEnd ? "clip" : "";
+    if (elapsed >= typedEnd) outgoing.style.visibility = "hidden";
   };
 
   let start: number | undefined;
@@ -116,7 +153,7 @@ function playSweep(
   return stop;
 }
 
-/** Plain text at rest, one span per letter while the sweep runs. */
+/** Plain text at rest, one span per letter while the typing runs. */
 function Cells({ text, split }: { text: string; split: boolean }) {
   if (!split) return text;
   return [...text].map((char, index) => (
@@ -184,7 +221,7 @@ export function HeaderTrail({ trail }: { trail: Trail | null }) {
 
   useLayoutEffect(() => {
     if (from === undefined || !incoming.current || !outgoing.current) return;
-    return playSweep(incoming.current, outgoing.current, () =>
+    return playTyping(incoming.current, outgoing.current, () =>
       setFrom(undefined),
     );
   }, [from, href]);
