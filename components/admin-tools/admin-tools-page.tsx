@@ -172,45 +172,82 @@ export function AdminToolsPage() {
               >
                 <SectionBlock title="Should pairing be linear or non-linear?">
                   <p className={`${prose} ${measure}`}>
-                    I worked through six rounds of pairing between May 26 and June 3. The first ones were linear: select copies, review the pairings, then watch them run. By June 3 the steps were gone, and admins could select courses and pair them from one page.
-                  </p>
-                  <figure className="flex flex-col gap-2">
-                    <CaseImage
-                      src="/admin-tools/iteration-may-28.png"
-                      alt="Early pairing design with three numbered steps across the top and a Review Pairings button"
-                      width={1020}
-                      height={944}
-                    />
-                    <figcaption className="font-sans text-caption text-ink-muted">
-                      May 28: three steps, with a review before pairing
-                    </figcaption>
-                  </figure>
-                </SectionBlock>
-
-                <SectionBlock title="Cards or a table?">
-                  <p className={`${prose} ${measure}`}>
-                    The early rounds stacked courses as cards, with each group of copies sitting under the course they came from. The next version was a table that kept that grouping: admins picked one parent course to pair all of its copies.
+                    My first rounds in May were linear: select copies, review the pairings, then watch them run. In June I put that stepped workflow next to an in-line version, where admins could pair straight from their course list.
                   </p>
                   <IterationPair
                     shots={[
                       {
-                        src: "/admin-tools/iteration-june-3.jpg",
-                        alt: "Course copies stacked as cards under two parent courses",
-                        caption: "First: cards, grouped by parent course",
-                        width: 1024,
-                        height: 844,
+                        src: "/admin-tools/iteration-stepped.png",
+                        alt: "Select Unpaired Courses to Pair screen with six copies selected and Cancel and Pair buttons",
+                        caption: "June: a separate workflow for pairing",
+                        width: 1440,
+                        height: 1024,
                       },
                       {
-                        src: "/admin-tools/iteration-parent-table.jpg",
-                        alt: "Table of parent courses with one row expanded to show four copies that are not paired",
-                        caption: "Next: a table that expands to show copies",
+                        src: "/admin-tools/iteration-in-line.png",
+                        alt: "Course Pairings table with checkboxes and a Pair Course Copies button above it",
+                        caption: "June: pairing in line with the course list",
+                        width: 1440,
+                        height: 1024,
+                      },
+                    ]}
+                  />
+                  <p className={`${prose} ${measure}`}>
+                    The question came back in December, when we looked at dropping admins straight into a pairing workflow. It kept them focused, but they had to back out of it to manage the rest of their courses. The course list matched how admins think about their work, and how other McGraw Hill platforms handle courses and assignments. The current design starts from the list.
+                  </p>
+                </SectionBlock>
+
+                <SectionBlock title="How do you design around one parent course at a time?">
+                  <p className={`${prose} ${measure}`}>
+                    In August we had to limit each batch to copies of a single parent course. We started with checkboxes that locked every other group once an admin picked a course. In September I tried a single choice per parent course, so the limit was clear before anyone ran into it.
+                  </p>
+                  <IterationPair
+                    shots={[
+                      {
+                        src: "/admin-tools/iteration-one-parent-checkbox.png",
+                        alt: "Course table with locked checkboxes and a tooltip saying you can only select courses from one parent course at a time",
+                        caption: "Before: other groups lock after the first selection",
+                        width: 1440,
+                        height: 1036,
+                      },
+                      {
+                        src: "/admin-tools/iteration-one-parent-radio.png",
+                        alt: "Course table with one radio button per parent course and all four copies of the selected parent highlighted",
+                        caption: "September: pick one parent, get all of its copies",
                         width: 1440,
                         height: 1036,
                       },
                     ]}
                   />
                   <p className={`${prose} ${measure}`}>
-                    The current design lists every course in one flat table. Status, platform, instructor and student count line up, and admins can filter and select across courses instead of opening one parent at a time.
+                    That was clearer, but it was all or nothing. Admins couldn&apos;t pair only a few copies, or select everything at once. The current design removes the limit, so one batch can include courses from anywhere in the list.
+                  </p>
+                </SectionBlock>
+
+                <SectionBlock title="Cards or a table?">
+                  <p className={`${prose} ${measure}`}>
+                    In November I explored other ways to show parent courses and their copies. Cards gave each parent its own Pair button. A split view let admins move between parents without losing their place, but left less room for the table on a laptop.
+                  </p>
+                  <IterationPair
+                    shots={[
+                      {
+                        src: "/admin-tools/iteration-cards.png",
+                        alt: "Parent courses as expandable cards, each with a count of unpaired copies and a Pair Copies button",
+                        caption: "November: expandable cards",
+                        width: 1440,
+                        height: 900,
+                      },
+                      {
+                        src: "/admin-tools/iteration-split-view.png",
+                        alt: "Parent courses listed on the left with the selected course and its four copies on the right",
+                        caption: "November: split view",
+                        width: 1440,
+                        height: 900,
+                      },
+                    ]}
+                  />
+                  <p className={`${prose} ${measure}`}>
+                    Cards worked well for viewing courses, but not for filtering and acting on many of them. Nesting copies under a parent would also struggle once a course could pair with more than one platform. The current design is one flat table, where admins can filter, compare and select across every course.
                   </p>
                   <CaseImage
                     src="/admin-tools/pairing-table.jpg"
@@ -222,20 +259,26 @@ export function AdminToolsPage() {
 
                 <SectionBlock title="One by one on a single screen, or one bulk batch?">
                   <p className={`${prose} ${measure}`}>
-                    On May 28, each copy opened its own setup, where the admin confirmed the platform and picked an instructor. We chose the batch instead. Admins select as many courses as they need and pair them with one action.
+                    In May, each copy opened its own setup, where the admin confirmed the platform and picked an instructor. We chose the batch instead. Admins select their courses first, then assign every instructor on one screen. If a course has no instructor in the LMS, they find out before pairing starts.
                   </p>
+                  <CaseImage
+                    src="/admin-tools/iteration-assign-instructors.png"
+                    alt="Assign Instructors screen listing three course copies, one flagged as missing an LMS instructor"
+                    width={1440}
+                    height={1036}
+                  />
                 </SectionBlock>
 
                 <SectionBlock title="Where should progress live?">
                   <p className={`${prose} ${measure}`}>
-                    The June 3 prototype sent admins to a separate activity log to follow their pairings. In the current design, courses move through a queue in the same table, and each row shows its own progress.
+                    The June prototype sent admins to a separate activity log. A later version returned them to the course list with everything collapsed, so it looked like nothing had changed. In the current design, courses move through a queue in the same table, and each row shows its own progress.
                   </p>
                   <IterationPair
                     shots={[
                       {
                         src: "/admin-tools/iteration-activity-log.jpg",
                         alt: "Activity Log page listing four course pairings with a progress bar for each",
-                        caption: "June 3: progress in a separate activity log",
+                        caption: "June: progress in a separate activity log",
                         width: 1024,
                         height: 768,
                       },
