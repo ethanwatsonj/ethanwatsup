@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
 import Image from "next/image";
 
 import { ArrowDown, CaseImage, CaseVideo } from "@/components/assignment-manager/media";
 import { StickyNav } from "@/components/assignment-manager/sticky-nav";
+import { SectionBlock } from "@/components/section-block";
 import { SiteFooter } from "@/components/site-footer";
 import {
   assignmentManagerMeta,
@@ -22,27 +22,8 @@ import {
 const measure = "w-full max-w-measure";
 const prose =
   "font-sans text-prose font-normal text-ink-soft";
-const heading =
-  "font-sans text-heading font-normal text-ink";
 const label =
   "font-sans text-label";
-
-function SectionBlock({
-  title,
-  children,
-  wideTitle = false,
-}: {
-  title: string;
-  children?: ReactNode;
-  wideTitle?: boolean;
-}) {
-  return (
-    <div className="flex w-full flex-col items-stretch gap-6">
-      <h2 className={`${heading} ${wideTitle ? "w-full" : measure}`}>{title}</h2>
-      {children}
-    </div>
-  );
-}
 
 function ComparePair({
   items,
@@ -58,9 +39,9 @@ function ComparePair({
   }[];
 }) {
   return (
-    <div className="grid w-full grid-cols-1 gap-6 desktop:grid-cols-2 desktop:gap-6">
+    <div className="grid w-full grid-cols-1 gap-x-6 gap-y-visual desktop:grid-cols-2">
       {items.map((item) => (
-        <figure key={item.title} className="flex w-full flex-col gap-4">
+        <figure key={item.title} className="flex w-full flex-col gap-caption">
           {item.kind === "video" ? (
             <CaseVideo src={item.src} />
           ) : (
@@ -71,7 +52,7 @@ function ComparePair({
               height={item.height}
             />
           )}
-          <figcaption className="flex flex-col gap-3">
+          <figcaption className="flex flex-col gap-tight">
             <p
               className={`${label} ${item.titleMuted ? "text-neutral-700" : "text-ink"}`}
             >
@@ -117,13 +98,13 @@ export function AssignmentManagerPage() {
       className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper-soft pt-header"
     >
       <div className="flex w-full max-w-case flex-col items-center">
-        <main className="flex w-full flex-col gap-10 px-5 pb-16 pt-10 tablet:px-10 tablet:pt-12 desktop:gap-10 desktop:pb-16 desktop:pt-16">
+        <main className="flex w-full flex-col px-5 pb-16 pt-10 tablet:px-10 tablet:pt-12 desktop:pb-16 desktop:pt-16">
           {/* Overview */}
           <section
             id="overview"
             className="flex w-full scroll-mt-24 flex-col items-start gap-6"
           >
-            <div className={`flex flex-col items-start gap-3 ${measure}`}>
+            <div className={`flex flex-col items-start gap-tight ${measure}`}>
               <div className="flex items-center gap-2">
                 <Image
                   src={assignmentManagerMeta.logo}
@@ -173,9 +154,9 @@ export function AssignmentManagerPage() {
             </a>
           </section>
 
-          <CaseVideo src={assignmentManagerMeta.heroVideo} className="w-full" />
+          <CaseVideo src={assignmentManagerMeta.heroVideo} className="mt-visual w-full" />
 
-          <div className="flex w-full items-start gap-20">
+          <div className="mt-section flex w-full items-start gap-20">
             <div className="flex min-w-0 flex-1 flex-col gap-section">
               {/* Context */}
               <SectionBlock title="Context">
@@ -352,7 +333,7 @@ export function AssignmentManagerPage() {
                     {insightCards.map((card) => (
                       <div
                         key={card.title}
-                        className={`flex flex-col gap-2.5 rounded-sm p-4 ${
+                        className={`flex flex-col gap-tight rounded-sm p-4 ${
                           card.tone === "alert"
                             ? "bg-orange-600 text-paper-soft"
                             : "bg-white text-ink"
@@ -389,16 +370,16 @@ export function AssignmentManagerPage() {
                 </SectionBlock>
 
                 <SectionBlock title="The healthiest level of nesting is a compromise">
-                  <div className="grid w-full grid-cols-1 gap-6 desktop:grid-cols-2">
+                  <div className="grid w-full grid-cols-1 gap-x-6 gap-y-visual desktop:grid-cols-2">
                     {nestingCompare.map((item) => (
-                      <figure key={item.title} className="flex flex-col gap-4">
+                      <figure key={item.title} className="flex flex-col gap-caption">
                         <CaseImage
                           src={item.src}
                           alt=""
                           width={item.width}
                           height={item.height}
                         />
-                        <figcaption className="flex flex-col gap-3">
+                        <figcaption className="flex flex-col gap-tight">
                           <p className={`${label} text-ink`}>{item.title}</p>
                           <p className={prose}>{item.body}</p>
                         </figcaption>
@@ -437,11 +418,13 @@ export function AssignmentManagerPage() {
                 id="impact"
                 className="flex scroll-mt-24 flex-col gap-section"
               >
-                {impactStats.map((stat) => (
-                  <SectionBlock key={stat.title} title={stat.title}>
-                    <p className={`${prose} ${measure}`}>{stat.body}</p>
-                  </SectionBlock>
-                ))}
+                <div className="flex flex-col gap-group">
+                  {impactStats.map((stat) => (
+                    <SectionBlock key={stat.title} title={stat.title}>
+                      <p className={`${prose} ${measure}`}>{stat.body}</p>
+                    </SectionBlock>
+                  ))}
+                </div>
 
                 <SectionBlock title="What instructors said">
                   <div className="grid w-full grid-cols-1 gap-2 tablet:grid-cols-3">
