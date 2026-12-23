@@ -112,7 +112,6 @@ export function LabItemPage({ item }: { item: LabItem }) {
           href={`/lab#${item.id}`}
           style={{ fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on' }}
         />
-        <DetailMedia item={item} />
         <div className="flex w-full max-w-[315px] flex-col items-start gap-2">
           <h1 className="font-sans text-base font-semibold leading-[1.45] tracking-[0.01em] text-ink">
             {item.title}
@@ -123,6 +122,7 @@ export function LabItemPage({ item }: { item: LabItem }) {
             </p>
           ) : null}
         </div>
+        <DetailMedia item={item} />
       </main>
     </div>
   );
