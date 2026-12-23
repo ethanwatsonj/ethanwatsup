@@ -182,6 +182,7 @@ export function AiReaderPage() {
                       alt="ChatGPT learning science gap"
                       width={2900}
                       height={1776}
+                      bordered={false}
                     />
                   </SectionBlock>
                 </div>
@@ -246,6 +247,7 @@ export function AiReaderPage() {
                     alt="Smartbook flow with AI Reader after wrong answers"
                     width={7040}
                     height={2653}
+                    bordered={false}
                   />
                   <p className={`${prose} ${measure}`}>
                     I tried placing AI Reader directly within a question,
@@ -257,6 +259,7 @@ export function AiReaderPage() {
                     alt="AI Reader placement experiments"
                     width={18080}
                     height={8992}
+                    bordered={false}
                   />
                 </SectionBlock>
               </section>
