@@ -43,8 +43,7 @@ export function StickyNav() {
     >
       {stickyNav.map((item) => {
         const id = item.href.slice(1);
-        const isActive =
-          id === "top" ? active === "overview" : active === id;
+        const isActive = active === id;
 
         return (
           <a

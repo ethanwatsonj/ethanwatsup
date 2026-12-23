@@ -185,11 +185,11 @@ export function AiReaderPage() {
           <CaseVideo src={aiReaderMeta.heroVideo} className="w-full" />
 
           <div className="flex w-full items-start gap-20">
-            <div className="flex min-w-0 flex-1 flex-col gap-20">
+            <div className="flex min-w-0 flex-1 flex-col gap-section">
               {/* Context / Overview (sticky target) */}
               <section
                 id="overview-1"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <div className="flex w-full flex-col items-stretch gap-3">
                   <p className={`${label} text-ink`}>Context</p>
@@ -217,7 +217,7 @@ export function AiReaderPage() {
               {/* Define */}
               <section
                 id="define"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <SectionBlock title="McGraw Hill's answer: AI Reader launched in eBook">
                   <div className={`flex flex-col gap-4 ${measure}`}>
@@ -291,7 +291,7 @@ export function AiReaderPage() {
               {/* Design */}
               <section
                 id="design"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <SectionBlock title="Students do NOT read, so why make them?">
                   <p className={`${prose} ${measure}`}>
@@ -354,7 +354,7 @@ export function AiReaderPage() {
               {/* Impact */}
               <section
                 id="impact"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <SectionBlock title="Post launch, AI Reader in Smartbook brings deeper learning to the students looking for it">
                   <div className="flex w-full flex-col gap-2">
@@ -387,7 +387,7 @@ export function AiReaderPage() {
               {/* Reflection */}
               <section
                 id="reflect"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <SectionBlock title={reflection.title}>
                   <div className={`flex flex-col gap-4 ${measure}`}>

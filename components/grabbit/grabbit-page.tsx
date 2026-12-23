@@ -83,7 +83,7 @@ export function GrabbitPage() {
           </section>
 
           <div className="flex w-full items-start gap-20">
-            <div className="flex min-w-0 flex-1 flex-col gap-16 desktop:gap-20">
+            <div className="flex min-w-0 flex-1 flex-col gap-section">
               {/* December 2026 */}
               <section
                 id="december-2026"

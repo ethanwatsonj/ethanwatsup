@@ -186,6 +186,7 @@
   --spacing-header: 4rem; /* site header height: -mt-header pt-header runs a page background under it */
   --spacing-nav: 24px; /* between header links: name, Lab, About */
   --spacing-breadcrumb: 8px; /* either side of the header breadcrumb slash */
+  --spacing-section: 120px; /* between case study sections, and between the ideas inside them */
 
   /* Framer breakpoints: mobile <810, tablet 810–999, desktop ≥1000 */
   --breakpoint-tablet: 810px;
