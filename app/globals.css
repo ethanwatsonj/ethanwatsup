@@ -192,7 +192,7 @@
   --spacing-tight: 8px; /* heading to description, caption title to its text */
   --spacing-caption: 16px; /* image to its caption */
   --spacing-visual: 32px; /* text to image, or heading straight to image */
-  --spacing-group: 64px; /* short items in one group */
+  --spacing-group: 48px; /* short items in one group */
   --spacing-section: 80px; /* one idea to the next, and hero to the first section */
 
   /* Framer breakpoints: mobile <810, tablet 810–999, desktop ≥1000 */
