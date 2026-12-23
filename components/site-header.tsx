@@ -134,7 +134,10 @@ export function SiteHeader() {
 
   return (
     <header className="relative z-10 flex w-full items-center justify-start p-5">
-      <div className="flex min-w-0 items-center justify-start gap-nav">
+      <div
+        className={`flex min-w-0 items-center justify-start ${detail ? "gap-breadcrumb" : "gap-nav"}`}
+        style={{ transition: animate ? `gap 700ms ${ease}` : undefined }}
+      >
         <Link href="/" className={`shrink-0 ${navClass}`}>
           Ethan Watson
         </Link>
@@ -159,7 +162,7 @@ export function SiteHeader() {
               }
               alt={
                 caseStudy ? (
-                  <span className="flex min-w-0 items-center gap-nav">
+                  <span className="flex min-w-0 items-center gap-breadcrumb">
                     <span
                       aria-hidden
                       className="font-mono text-nav text-neutral-400"
