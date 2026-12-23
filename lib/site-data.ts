@@ -18,6 +18,23 @@ export const headerLinks: NavItem[] = [
   { label: "About", href: "/about" },
 ];
 
+export type CaseStudy = {
+  title: string;
+  href: string;
+};
+
+export const caseStudies: CaseStudy[] = [
+  { title: "SIMnet Assignment Manager", href: "/assignment-manager" },
+  { title: "Admin Tools, Pairing and analytics", href: "/admin-tools" },
+  { title: "Grabbit", href: "/grabbit" },
+  { title: "AI Reader in Smartbook", href: "/ai-reader" },
+  { title: "Knowt Streaks", href: "/knowt-streaks" },
+];
+
+export function caseStudyFromPath(pathname: string) {
+  return caseStudies.find((item) => item.href === pathname);
+}
+
 export const footerLinks: NavItem[] = [
   { label: "Email", href: "mailto:ethanwatsonj88@gmail.com", external: true },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/ethanjwatson/", external: true },

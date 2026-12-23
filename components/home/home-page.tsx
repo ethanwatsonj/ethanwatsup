@@ -8,7 +8,6 @@ import { HeroCanvas } from "@/components/home/hero-canvas";
 import { MemeTooltip } from "@/components/home/meme-tooltip";
 import { WorkGrid } from "@/components/home/work-grid";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { featuredProjects, homeIntro } from "@/lib/site-data";
 
 const tilt = {
@@ -22,16 +21,14 @@ const monoLink =
 
 export function HomePage() {
   return (
-    <div className="flex min-h-full w-full flex-col items-center bg-paper">
+    <div className="flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper">
       {/* Hero band — full-bleed canvas behind header + intro (Framer ~366px desktop) */}
-      <div data-hero-band className="relative w-full">
+      <div data-hero-band className="relative -mt-[3.9rem] w-full pt-[3.9rem]">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <HeroCanvas />
         </div>
 
         <div className="relative z-[1] flex w-full flex-col items-center">
-          <SiteHeader />
-
           <div className="flex w-full max-w-content flex-col px-5 py-10 tablet:px-10 tablet:py-20">
             <section
               className="flex w-full flex-col items-start justify-center gap-8 tablet:gap-4"

@@ -4,7 +4,6 @@ import Image from "next/image";
 import { ArrowDown, CaseImage, CaseVideo } from "@/components/assignment-manager/media";
 import { StickyNav } from "@/components/assignment-manager/sticky-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import {
   assignmentManagerMeta,
   bulkPlacement,
@@ -120,9 +119,8 @@ export function AssignmentManagerPage() {
   return (
     <div
       id="top"
-      className="flex min-h-full w-full flex-col items-center bg-paper-soft"
+      className="flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper-soft"
     >
-      <SiteHeader />
       <div className="flex w-full max-w-case flex-col items-center">
         <main className="flex w-full flex-col gap-10 px-5 pb-16 pt-10 tablet:px-10 tablet:pt-12 desktop:gap-10 desktop:pb-16 desktop:pt-16">
           {/* Overview */}
