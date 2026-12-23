@@ -49,7 +49,7 @@ function BlockPreview({ item }: { item: LabItem }) {
         alt=""
         fill
         className="object-cover"
-        sizes="(min-width: 1000px) 360px, (min-width: 810px) 45vw, 50vw"
+        sizes="(min-width: 1000px) 360px, (min-width: 810px) 45vw, calc(100vw - 40px)"
         unoptimized
       />
     );
@@ -71,7 +71,7 @@ function BlockPreview({ item }: { item: LabItem }) {
         alt=""
         fill
         className="object-cover"
-        sizes="(min-width: 1000px) 360px, (min-width: 810px) 45vw, 50vw"
+        sizes="(min-width: 1000px) 360px, (min-width: 810px) 45vw, calc(100vw - 40px)"
         unoptimized
       />
     );
@@ -87,7 +87,7 @@ function BlockPreview({ item }: { item: LabItem }) {
               alt=""
               fill
               className="object-contain"
-              sizes="(min-width: 1000px) 180px, (min-width: 810px) 22vw, 25vw"
+              sizes="(min-width: 1000px) 180px, (min-width: 810px) 22vw, 45vw"
               unoptimized
             />
           </div>
@@ -216,7 +216,7 @@ export function LabGrid() {
 
   return (
     <>
-      <ul className="grid w-full grid-cols-2 gap-3.5 tablet:gap-5 desktop:grid-cols-3 desktop:gap-5">
+      <ul className="grid w-full grid-cols-1 gap-3.5 tablet:grid-cols-2 tablet:gap-5 desktop:grid-cols-3 desktop:gap-5">
         {labItems.map((item) => {
           const hasModal = labItemHasModal(item);
           const hasMedia = Boolean(
