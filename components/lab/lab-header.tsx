@@ -177,18 +177,18 @@ export function LabHeader() {
 
   return (
     <header className="flex w-full items-center justify-between gap-4 p-5">
-      <div className="flex min-w-0 items-center justify-start gap-6">
+      <div className="flex min-w-0 items-center justify-start gap-nav">
         <Link href="/" className={`shrink-0 ${navClass}`} style={navStyle}>
           Ethan Watson
         </Link>
-        <nav className="flex min-w-0 items-center justify-start gap-3">
+        <nav className="flex min-w-0 items-center justify-start gap-nav">
           {headerLinks.length > 0 ? (
             <RollSlot
               animate={animate}
               delayMs={0}
               showAlt={detail}
               primary={
-                <span className="flex items-center gap-3">
+                <span className="flex items-center gap-nav">
                   {headerLinks.map((link) => (
                     <HeaderLink
                       key={link.href}
@@ -202,7 +202,7 @@ export function LabHeader() {
               }
               alt={
                 item ? (
-                  <span className="flex min-w-0 items-center gap-6">
+                  <span className="flex min-w-0 items-center gap-nav">
                     <span
                       aria-hidden
                       className="font-mono text-sm leading-[1.4] text-neutral-400"

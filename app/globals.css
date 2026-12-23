@@ -118,6 +118,7 @@
   --container-measure: 820px;
   --spacing-pad: 40px;
   --spacing-pad-sm: 16px;
+  --spacing-nav: 24px; /* between header items: name, links, breadcrumb */
 
   /* Framer breakpoints: mobile <810, tablet 810–999, desktop ≥1000 */
   --breakpoint-tablet: 810px;
