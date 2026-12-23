@@ -15,7 +15,7 @@ const STEP = 10;
 const SPEED = 1.35;
 const ROW_BIAS = 0.42;
 const FADE_ROWS = 14;
-const BG = "hsl(0, 0%, 99%)";
+const BG = "#ffffff"; // same as the page background
 const PERIOD = 288;
 const SHADES = [94, 95, 97].map((v) => {
   const c = Math.round((v / 100) * 255);
