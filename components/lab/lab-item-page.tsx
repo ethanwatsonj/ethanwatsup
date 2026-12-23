@@ -6,7 +6,13 @@ import { useEffect, useRef } from "react";
 
 import { labItemImages, type LabItem } from "@/lib/lab-data";
 
-function DetailVideo({ src }: { src: string }) {
+function DetailVideo({
+  src,
+  controls = true,
+}: {
+  src: string;
+  controls?: boolean;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -27,7 +33,7 @@ function DetailVideo({ src }: { src: string }) {
       muted
       loop
       playsInline
-      controls
+      controls={controls}
       preload="metadata"
     />
   );
@@ -42,7 +48,7 @@ function DetailMedia({ item }: { item: LabItem }) {
             key={src}
             className="w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100"
           >
-            <DetailVideo src={src} />
+            <DetailVideo src={src} controls={false} />
           </div>
         ))}
       </div>
