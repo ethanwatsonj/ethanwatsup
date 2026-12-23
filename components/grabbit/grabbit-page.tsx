@@ -23,7 +23,7 @@ const monthLabel =
 
 export function GrabbitPage() {
   return (
-    <div className="flex min-h-full w-full scroll-mt-16 flex-col items-center bg-white">
+    <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-white pt-header">
       <div className="flex w-full max-w-case flex-col items-center">
         <main className="flex w-full flex-col gap-9 px-5 pb-16 pt-10 tablet:gap-14 tablet:px-10 tablet:py-6 desktop:gap-14 desktop:pb-16 desktop:pt-6">
           {/* Hero */}

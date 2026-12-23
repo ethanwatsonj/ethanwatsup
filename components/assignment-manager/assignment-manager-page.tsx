@@ -115,7 +115,7 @@ export function AssignmentManagerPage() {
   return (
     <div
       id="top"
-      className="flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper-soft"
+      className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper-soft pt-header"
     >
       <div className="flex w-full max-w-case flex-col items-center">
         <main className="flex w-full flex-col gap-10 px-5 pb-16 pt-10 tablet:px-10 tablet:pt-12 desktop:gap-10 desktop:pb-16 desktop:pt-16">
