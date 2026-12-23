@@ -1,17 +1,17 @@
 export const adminToolsMeta = {
-  title: "Admin Tools, Pairing and analytics",
+  title: "Admin tools, pairing and analytics",
   role: "Product Designer • PM, 4 Developers • Fall 2025",
   logo: "/framer/734Lrh7K4miVgm5nTGrwJSGY40.png",
   summary:
-    "For 40,000+ faculty each semester, customer specialists were the only way to manage 6M+ student assignments. I led the Assignment Manager redesign, from the architecture down to the interactions, so that they can edit and organize on their own.",
-  prototypeHref: "https://assignment-manager-vert.vercel.app",
+    "In the summer of 2026, McGraw Hill's Higher Education team decided to invest in their first dedicated platform for admins. I joined the team as the lead and sole designer, first focusing on growth and platform-agnostic tools like Multiple Course Pairing.",
+  prototypeHref: "https://axis-hype.vercel.app",
   heroVideo: "/framer/yaexSGAntoPom2rO3JZHRQSgCnc.mp4",
 };
 
 export const heroStats = [
-  { value: "14% to 33%", label: "Week 2 retention" },
-  { value: "20% to 90%", label: "Task completion" },
-  { value: "Reduced by 40%", label: "Specialist ticket volume" },
+  { value: "0 to 5 accounts", label: "Beta adopters" },
+  { value: "~1 week to 32min", label: "API workflow completion speed" },
+  { value: "32", label: "Initial NPS score" },
 ] as const;
 
 export const stickyNav = [

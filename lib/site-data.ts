@@ -26,7 +26,7 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   { title: "SIMnet Assignment Manager", href: "/assignment-manager" },
-  { title: "Admin Tools, Pairing and analytics", href: "/admin-tools" },
+  { title: "Admin tools, pairing and analytics", href: "/admin-tools" },
   { title: "Grabbit", href: "/grabbit" },
   { title: "AI Reader in Smartbook", href: "/ai-reader" },
   { title: "Knowt Streaks", href: "/knowt-streaks" },
@@ -82,7 +82,7 @@ export const featuredProjects: WorkItem[] = [
     video: "/framer/jiOX9NDC1kz2gebP03MFAtH7g.mp4",
   },
   {
-    title: "Admin Tools, Pairing and analytics",
+    title: "Admin tools, pairing and analytics",
     blurb: "Designing admin tools for pairing and analytics",
     href: "/admin-tools",
     image: "/framer/DtVAO54lXTht18Sc1frKu0dpEUU.png",
