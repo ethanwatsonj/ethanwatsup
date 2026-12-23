@@ -124,10 +124,10 @@ export function KnowtStreaksPage() {
           </div>
 
           <div className="flex w-full items-start gap-20">
-            <div className="flex min-w-0 flex-1 flex-col gap-20">
+            <div className="flex min-w-0 flex-1 flex-col gap-section">
               <section
                 id="overview-1"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <div className="flex w-full flex-col items-stretch gap-3">
                   <p className={`${label} text-ink`}>Context</p>
@@ -139,7 +139,7 @@ export function KnowtStreaksPage() {
 
               <section
                 id="empathize"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <SectionBlock title="Knowt was growing fast, but 70% of new users never came back after their first week.">
                   <p className={`${prose} ${measure}`}>
@@ -190,7 +190,7 @@ export function KnowtStreaksPage() {
 
               <section
                 id="objective"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <SectionBlock title="What shape will this feature take?">
                   <p className={`${prose} ${measure}`}>
@@ -238,7 +238,7 @@ export function KnowtStreaksPage() {
 
               <section
                 id="iteration"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <SectionBlock title="Students seek an optional feature for setting goals, staying motivated, and sharing progress." />
 
@@ -301,7 +301,7 @@ export function KnowtStreaksPage() {
 
               <section
                 id="features"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <SectionBlock title="Key features">
                   <PhoneVideo
@@ -355,7 +355,7 @@ export function KnowtStreaksPage() {
 
               <section
                 id="reflect"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <SectionBlock title="Reflection">
                   <p className={`${prose} ${measure}`}>

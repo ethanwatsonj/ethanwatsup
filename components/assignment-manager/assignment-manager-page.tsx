@@ -114,7 +114,6 @@ function JourneyStep({
 export function AssignmentManagerPage() {
   return (
     <div
-      id="top"
       className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper-soft pt-header"
     >
       <div className="flex w-full max-w-case flex-col items-center">
@@ -177,7 +176,7 @@ export function AssignmentManagerPage() {
           <CaseVideo src={assignmentManagerMeta.heroVideo} className="w-full" />
 
           <div className="flex w-full items-start gap-20">
-            <div className="flex min-w-0 flex-1 flex-col gap-20">
+            <div className="flex min-w-0 flex-1 flex-col gap-section">
               {/* Context */}
               <SectionBlock title="Context">
                 <p className={`${prose} ${measure}`}>
@@ -191,7 +190,7 @@ export function AssignmentManagerPage() {
               {/* Define */}
               <section
                 id="define"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <SectionBlock title="Instructors hit two walls: finding features and using them">
                   <p className={`${prose} ${measure}`}>
@@ -275,7 +274,7 @@ export function AssignmentManagerPage() {
               {/* Design */}
               <section
                 id="design"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <SectionBlock title="One workspace eliminates instructors needing to context switch">
                   <p className={`${prose} ${measure}`}>
@@ -436,7 +435,7 @@ export function AssignmentManagerPage() {
               {/* Impact */}
               <section
                 id="impact"
-                className="flex scroll-mt-24 flex-col gap-10"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 {impactStats.map((stat) => (
                   <SectionBlock key={stat.title} title={stat.title}>
@@ -473,7 +472,7 @@ export function AssignmentManagerPage() {
               {/* Reflection */}
               <section
                 id="reflection"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <SectionBlock title="Instincts are a starting point, not a conclusion">
                   <div className={`flex flex-col gap-4 ${measure}`}>

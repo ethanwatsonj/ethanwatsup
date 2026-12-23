@@ -55,7 +55,6 @@ function IterationPair({ shots }: { shots: [Shot, Shot] }) {
 export function AdminToolsPage() {
   return (
     <div
-      id="top"
       className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper-soft pt-header"
     >
       <div className="flex w-full max-w-case flex-col items-center">
@@ -116,7 +115,7 @@ export function AdminToolsPage() {
           </section>
 
           <div className="flex w-full items-start gap-20">
-            <div className="flex min-w-0 flex-1 flex-col gap-20">
+            <div className="flex min-w-0 flex-1 flex-col gap-section">
               {/* Context */}
               <SectionBlock title="Context">
                 <p className={`${prose} ${measure}`}>
@@ -131,7 +130,7 @@ export function AdminToolsPage() {
               {/* Define */}
               <section
                 id="define"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <SectionBlock title="Pairing one course at a time cost many admins a week">
                   <p className={`${prose} ${measure}`}>
@@ -166,7 +165,7 @@ export function AdminToolsPage() {
               {/* Design */}
               <section
                 id="design"
-                className="flex scroll-mt-24 flex-col gap-12"
+                className="flex scroll-mt-24 flex-col gap-section"
               >
                 <SectionBlock title="Should pairing be linear or non-linear?">
                   <p className={`${prose} ${measure}`}>

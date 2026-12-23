@@ -1,40 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
+import { useActiveSection } from "@/components/use-active-section";
 import { stickyNav } from "@/lib/assignment-manager-data";
 
-const sectionIds = ["overview", "define", "design", "impact", "reflection"] as const;
-
 export function StickyNav() {
-  const [active, setActive] = useState<string>("define");
-
-  useEffect(() => {
-    const nodes = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-
-    if (!nodes.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible[0]?.target.id) {
-          setActive(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-20% 0px -55% 0px",
-        threshold: [0, 0.1, 0.25, 0.5],
-      },
-    );
-
-    for (const node of nodes) observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const active = useActiveSection(stickyNav);
 
   return (
     <nav
@@ -43,8 +13,7 @@ export function StickyNav() {
     >
       {stickyNav.map((item) => {
         const id = item.href.slice(1);
-        const isActive =
-          id === "top" ? active === "overview" : active === id;
+        const isActive = active === id;
 
         return (
           <a

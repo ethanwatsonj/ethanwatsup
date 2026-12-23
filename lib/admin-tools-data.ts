@@ -17,7 +17,6 @@ export const heroStats = [
 ] as const;
 
 export const stickyNav = [
-  { label: "Back to Top", href: "#top" },
   { label: "Define", href: "#define" },
   { label: "Design", href: "#design" },
   { label: "Vision", href: "#vision" },
