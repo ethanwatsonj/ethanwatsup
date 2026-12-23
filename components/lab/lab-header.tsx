@@ -46,7 +46,7 @@ function RollSlot({
 
   useLayoutEffect(() => {
     const node = showAlt ? altMeasure.current : primaryMeasure.current;
-    setWidth(node?.offsetWidth ?? 0);
+    setWidth(node ? Math.ceil(node.getBoundingClientRect().width) : 0);
   }, [showAlt, primary, alt]);
 
   const motion = animate
