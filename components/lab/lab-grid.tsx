@@ -128,7 +128,7 @@ export function LabGrid() {
         const hasMedia = Boolean(
           item.video || item.videos?.length || labItemImages(item).length,
         );
-        const blockClass = `relative aspect-[3/2] w-full overflow-hidden border border-neutral-200 bg-white transition-colors cursor-pointer hover:border-neutral-400 ${
+        const blockClass = `group relative aspect-[3/2] w-full overflow-hidden border border-neutral-200 bg-white cursor-pointer ${
           hasMedia ? "bg-neutral-100" : ""
         }`;
 
@@ -136,6 +136,10 @@ export function LabGrid() {
           <li key={item.id} id={item.id} className="scroll-mt-24">
             <Link href={labItemHref(item)} className={`${blockClass} block`}>
               <BlockPreview item={item} />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-black/[0.04] opacity-0 transition-opacity group-hover:opacity-100"
+              />
               <span className="sr-only">{item.title}</span>
             </Link>
           </li>
