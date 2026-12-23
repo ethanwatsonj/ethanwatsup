@@ -13,9 +13,8 @@ import {
   whyStreaks,
 } from "@/lib/knowt-streaks-data";
 
-/** Framer case-study measure is 810px; token measure is 820 — match Framer. */
 const measure = "w-full max-w-measure";
-const prose = "font-sans text-prose font-normal text-ink-soft";
+const prose = "font-sans text-prose font-normal text-pretty text-ink-soft";
 const label =
   "font-sans text-label";
 
@@ -67,13 +66,13 @@ export function KnowtStreaksPage() {
             className="flex w-full scroll-mt-24 flex-col items-start gap-6"
           >
             <div className={`flex flex-col items-start gap-tight ${measure}`}>
-              <h1 className="font-sans text-title font-normal text-ink">
+              <h1 className="font-sans text-title text-ink">
                 {knowtStreaksMeta.title}
               </h1>
               <p className={prose}>{knowtStreaksMeta.summary}</p>
             </div>
 
-            <div className="flex w-full max-w-measure flex-col gap-6 tablet:flex-row tablet:flex-wrap tablet:gap-x-10 tablet:gap-y-4">
+            <div className="flex w-full max-w-headline flex-col gap-6 tablet:flex-row tablet:flex-wrap tablet:gap-x-10 tablet:gap-y-4">
               {heroStats.map((stat) => (
                 <div
                   key={stat.label}

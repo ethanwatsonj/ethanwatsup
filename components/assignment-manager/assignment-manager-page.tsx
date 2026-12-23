@@ -18,10 +18,9 @@ import {
   supportMetrics,
 } from "@/lib/assignment-manager-data";
 
-/** Framer case-study measure is 810px; token measure is 820 — match Framer. */
 const measure = "w-full max-w-measure";
 const prose =
-  "font-sans text-prose font-normal text-ink-soft";
+  "font-sans text-prose font-normal text-pretty text-ink-soft";
 const label =
   "font-sans text-label";
 
@@ -120,14 +119,14 @@ export function AssignmentManagerPage() {
                 </p>
               </div>
 
-              <h1 className="font-sans text-title font-normal text-ink">
+              <h1 className="font-sans text-title text-ink">
                 {assignmentManagerMeta.title}
               </h1>
 
               <p className={prose}>{assignmentManagerMeta.summary}</p>
             </div>
 
-            <div className="flex w-full max-w-measure flex-col gap-6 tablet:flex-row tablet:flex-wrap tablet:gap-x-10 tablet:gap-y-4">
+            <div className="flex w-full max-w-headline flex-col gap-6 tablet:flex-row tablet:flex-wrap tablet:gap-x-10 tablet:gap-y-4">
               {heroStats.map((stat) => (
                 <div key={stat.label} className="flex min-w-[8rem] flex-col gap-1.5">
                   <p
@@ -392,7 +391,7 @@ export function AssignmentManagerPage() {
                     src="/assignment-manager/drag-states.png"
                     alt="Nested folder edge cases"
                   />
-                  <p className={`${prose} w-full`}>
+                  <p className={`${prose} ${measure}`}>
                     In reality, nested folders had heavy usage up to 3 levels
                     and are a market differentiator, so I mapped edge cases with
                     developers.

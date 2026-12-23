@@ -13,7 +13,7 @@ import {
 const prose =
   "font-sans text-prose font-normal text-ink-soft";
 const heading =
-  "font-sans text-heading font-medium text-ink";
+  "font-sans text-heading text-ink";
 
 const mediaBorder =
   "overflow-hidden rounded-sm border border-neutral-200";
@@ -134,8 +134,8 @@ export function AboutPage() {
               sizes="(min-width: 1000px) min(480px, 33vw), calc(100vw - 32px)"
             />
 
-            <div className="flex w-full max-w-measure flex-col items-start gap-2 desktop:min-w-0 desktop:flex-[2]">
-              <h1 className="w-full font-sans text-title font-medium text-ink">
+            <div className="flex w-full max-w-headline flex-col items-start gap-2 desktop:min-w-0 desktop:flex-[2]">
+              <h1 className="w-full font-sans text-title text-ink">
                 {aboutMeta.headline}
               </h1>
 
