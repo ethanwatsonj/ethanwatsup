@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { getLabItem, labNeighbors } from "@/lib/lab-data";
+import { getLabItem } from "@/lib/lab-data";
 import { headerLinks } from "@/lib/site-data";
 
 const navClass =
@@ -129,41 +129,11 @@ function HeaderLink({
   );
 }
 
-function IconButton({
-  href,
-  label,
-  disabled,
-  children,
-}: {
-  href?: string;
-  label: string;
-  disabled?: boolean;
-  children: ReactNode;
-}) {
-  const className =
-    "flex size-7 items-center justify-center rounded-sm text-ink-soft transition-colors hover:bg-neutral-100 hover:text-ink";
-
-  if (disabled || !href) {
-    return (
-      <span aria-hidden className={`${className} pointer-events-none text-neutral-400`}>
-        {children}
-      </span>
-    );
-  }
-
-  return (
-    <Link href={href} aria-label={label} className={className}>
-      {children}
-    </Link>
-  );
-}
-
 export function LabHeader() {
   const pathname = usePathname();
   const slug = labSlugFromPath(pathname);
   const item = slug ? getLabItem(slug) : undefined;
   const detail = Boolean(item && !item.href);
-  const neighbors = item ? labNeighbors(item.id) : { prev: null, next: null };
   const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
@@ -172,7 +142,7 @@ export function LabHeader() {
   }, []);
 
   return (
-    <header className="flex w-full items-center justify-between gap-4 p-5">
+    <header className="flex w-full items-center p-5">
       <div
         className={`flex min-w-0 items-center justify-start ${detail ? "gap-breadcrumb" : "gap-nav"}`}
         style={{ transition: animate ? `gap 700ms ${ease}` : undefined }}
@@ -221,61 +191,6 @@ export function LabHeader() {
           ) : null}
         </nav>
       </div>
-
-      <RollSlot
-        animate={animate}
-        delayMs={120}
-        showAlt={detail}
-        primary={<span className="block h-[1.4em] w-0" />}
-        alt={
-          item ? (
-            <div className="flex items-center gap-0.5">
-              <IconButton
-                href={neighbors.prev ? `/lab/${neighbors.prev.id}` : undefined}
-                label="Previous lab item"
-                disabled={!neighbors.prev}
-              >
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-                  <path
-                    d="M3.5 8.5L7 5L10.5 8.5"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </IconButton>
-              <IconButton
-                href={neighbors.next ? `/lab/${neighbors.next.id}` : undefined}
-                label="Next lab item"
-                disabled={!neighbors.next}
-              >
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-                  <path
-                    d="M3.5 5.5L7 9L10.5 5.5"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </IconButton>
-              <IconButton href="/lab" label="Back to lab">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-                  <path
-                    d="M4 4L10 10M10 4L4 10"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </IconButton>
-            </div>
-          ) : (
-            <span className="block h-[1.4em] w-0" />
-          )
-        }
-      />
     </header>
   );
 }

@@ -159,16 +159,6 @@ export function labPageItems() {
   return labItems.filter(labItemHasPage);
 }
 
-export function labNeighbors(id: string) {
-  const items = labPageItems();
-  const index = items.findIndex((item) => item.id === id);
-  if (index < 0) return { prev: null, next: null };
-  return {
-    prev: index > 0 ? items[index - 1] : null,
-    next: index < items.length - 1 ? items[index + 1] : null,
-  };
-}
-
 export function labItemImages(item: LabItem) {
   if (item.images?.length) return item.images;
   if (item.image) return [item.image];
