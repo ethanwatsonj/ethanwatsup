@@ -1,6 +1,6 @@
 export const adminToolsMeta = {
   title: "Admin tools, pairing and analytics",
-  role: "Product Designer • PM, 4 Developers • Fall 2025",
+  role: "Founding Product Designer • PM, 3 Developers • Fall 2026",
   logo: "/framer/734Lrh7K4miVgm5nTGrwJSGY40.png",
   summary:
     "In the summer of 2026, McGraw Hill's Higher Education team decided to invest in their first dedicated platform for admins. I joined the team as the lead and sole designer, first focusing on growth and platform-agnostic tools like Multiple Course Pairing.",
