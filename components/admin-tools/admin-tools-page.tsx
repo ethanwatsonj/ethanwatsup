@@ -28,6 +28,30 @@ function SectionBlock({
   );
 }
 
+type Shot = {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
+/** Two iterations next to each other; stacks on phones. */
+function IterationPair({ shots }: { shots: [Shot, Shot] }) {
+  return (
+    <div className="grid w-full items-start gap-6 tablet:grid-cols-2">
+      {shots.map(({ caption, ...image }) => (
+        <figure key={image.src} className="flex flex-col gap-2">
+          <CaseImage {...image} />
+          <figcaption className="font-sans text-caption text-ink-muted">
+            {caption}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 export function AdminToolsPage() {
   return (
     <div
@@ -148,13 +172,45 @@ export function AdminToolsPage() {
               >
                 <SectionBlock title="Should pairing be linear or non-linear?">
                   <p className={`${prose} ${measure}`}>
-                    We weighed a step-by-step flow against one admins could start from anywhere. The design has no wizard: admins filter, select and pair from the same page where they manage their courses.
+                    I worked through six rounds of pairing between May 26 and June 3. The first ones were linear: select copies, review the pairings, then watch them run. By June 3 the steps were gone, and admins could select courses and pair them from one page.
                   </p>
+                  <figure className="flex flex-col gap-2">
+                    <CaseImage
+                      src="/admin-tools/iteration-may-28.png"
+                      alt="Early pairing design with three numbered steps across the top and a Review Pairings button"
+                      width={1020}
+                      height={944}
+                    />
+                    <figcaption className="font-sans text-caption text-ink-muted">
+                      May 28: three steps, with a review before pairing
+                    </figcaption>
+                  </figure>
                 </SectionBlock>
 
                 <SectionBlock title="Cards or a table?">
                   <p className={`${prose} ${measure}`}>
-                    We went with a table. Status, platform, instructor and student count line up for every course, so admins can see what still needs pairing.
+                    The early rounds stacked courses as cards, with each group of copies sitting under the course they came from. The next version was a table that kept that grouping: admins picked one parent course to pair all of its copies.
+                  </p>
+                  <IterationPair
+                    shots={[
+                      {
+                        src: "/admin-tools/iteration-june-3.jpg",
+                        alt: "Course copies stacked as cards under two parent courses",
+                        caption: "First: cards, grouped by parent course",
+                        width: 1024,
+                        height: 844,
+                      },
+                      {
+                        src: "/admin-tools/iteration-parent-table.jpg",
+                        alt: "Table of parent courses with one row expanded to show four copies that are not paired",
+                        caption: "Next: a table that expands to show copies",
+                        width: 1440,
+                        height: 1036,
+                      },
+                    ]}
+                  />
+                  <p className={`${prose} ${measure}`}>
+                    The current design lists every course in one flat table. Status, platform, instructor and student count line up, and admins can filter and select across courses instead of opening one parent at a time.
                   </p>
                   <CaseImage
                     src="/admin-tools/pairing-table.jpg"
@@ -166,13 +222,31 @@ export function AdminToolsPage() {
 
                 <SectionBlock title="One by one on a single screen, or one bulk batch?">
                   <p className={`${prose} ${measure}`}>
-                    We chose the batch. Admins select as many courses as they need and pair them with one action. Courses then move through a queue, and each row shows its own progress.
+                    On May 28, each copy opened its own setup, where the admin confirmed the platform and picked an instructor. We chose the batch instead. Admins select as many courses as they need and pair them with one action.
                   </p>
-                  <CaseImage
-                    src="/admin-tools/pairing-queue.jpg"
-                    alt="Manage Courses table with one course pairing and others waiting in the queue"
-                    width={3120}
-                    height={2160}
+                </SectionBlock>
+
+                <SectionBlock title="Where should progress live?">
+                  <p className={`${prose} ${measure}`}>
+                    The June 3 prototype sent admins to a separate activity log to follow their pairings. In the current design, courses move through a queue in the same table, and each row shows its own progress.
+                  </p>
+                  <IterationPair
+                    shots={[
+                      {
+                        src: "/admin-tools/iteration-activity-log.jpg",
+                        alt: "Activity Log page listing four course pairings with a progress bar for each",
+                        caption: "June 3: progress in a separate activity log",
+                        width: 1024,
+                        height: 768,
+                      },
+                      {
+                        src: "/admin-tools/pairing-progress.jpg",
+                        alt: "Manage Courses table with one course pairing and others waiting in the queue",
+                        caption: "Current design: progress in each row",
+                        width: 2200,
+                        height: 1400,
+                      },
+                    ]}
                   />
                 </SectionBlock>
 
