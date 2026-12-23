@@ -12,17 +12,13 @@ const navClass =
 
 /*
   A small version of the home headline flicker. A black box runs left to right
-  over the old text. Each new letter shows inside the box first, and a few
-  a/o/e letters rest as an asterisk before they settle.
+  over the old text, and each new letter shows inside the box first.
 */
 const SWEEP_MS = 450;
 const MIN_STEP_MS = 14;
 const MAX_STEP_MS = 40;
 /** How many letters the box covers at once. */
 const BOX_STEPS = 2;
-const ASTERISK_MS = 240;
-const MAX_ASTERISKS = 3;
-const ASTERISK_LETTERS = new Set(["a", "o", "e"]);
 
 /**
  * The trail last shown by any header. The main site and the Lab each mount
@@ -30,32 +26,15 @@ const ASTERISK_LETTERS = new Set(["a", "o", "e"]);
  */
 let lastTrail: Trail | null | undefined;
 
-type Cell = { span: HTMLElement; char: string; at: number; asterisk: boolean };
+type Cell = { span: HTMLElement; at: number };
 
-function pickAsterisks(spans: HTMLElement[]) {
-  const picked = new Set<HTMLElement>();
-  const letters = spans.filter((span) =>
-    ASTERISK_LETTERS.has(span.dataset.cell ?? ""),
-  );
-  while (letters.length && picked.size < MAX_ASTERISKS) {
-    const index = Math.floor(Math.random() * letters.length);
-    picked.add(letters.splice(index, 1)[0]!);
-  }
-  return picked;
-}
-
-function paintCell(cell: Cell, elapsed: number, boxMs: number) {
-  const { span, char } = cell;
-  const age = elapsed - cell.at;
+function paintCell({ span, at }: Cell, elapsed: number, boxMs: number) {
+  const age = elapsed - at;
   const boxed = age >= 0 && age < boxMs;
-  const asterisk =
-    cell.asterisk && age >= boxMs && age < boxMs + ASTERISK_MS;
-  const text = asterisk ? "*" : char;
 
   span.style.visibility = age < 0 ? "hidden" : "";
   span.style.backgroundColor = boxed ? "var(--color-black)" : "";
   span.style.color = boxed ? "var(--color-white)" : "";
-  if (span.textContent !== text) span.textContent = text;
 }
 
 function playSweep(
@@ -95,12 +74,9 @@ function playSweep(
     Math.max(MIN_STEP_MS, SWEEP_MS / lastColumn),
   );
   const boxMs = step * BOX_STEPS;
-  const asterisks = pickAsterisks(newSpans);
   const cells: Cell[] = newSpans.map((span, index) => ({
     span,
-    char: span.dataset.cell ?? "",
     at: newColumns[index]! * step,
-    asterisk: asterisks.has(span),
   }));
   // The texts are not on the same grid, so old letters go one letter early
   // instead of showing through the box.
@@ -111,7 +87,7 @@ function playSweep(
   const sweepEnd = lastColumn * step;
   const end = Math.max(
     sweepEnd,
-    ...cells.map((cell) => cell.at + boxMs + (cell.asterisk ? ASTERISK_MS : 0)),
+    ...cells.map((cell) => cell.at + boxMs),
   );
   const title = incoming.querySelector<HTMLElement>("[data-trail-title]");
 
@@ -144,7 +120,7 @@ function playSweep(
 function Cells({ text, split }: { text: string; split: boolean }) {
   if (!split) return text;
   return [...text].map((char, index) => (
-    <span key={index} data-cell={char} className="rounded-xs">
+    <span key={index} data-cell className="rounded-xs">
       {char}
     </span>
   ));
