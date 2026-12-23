@@ -5,7 +5,8 @@ export const adminToolsMeta = {
   summary:
     "In the summer of 2026, McGraw Hill's Higher Education team decided to invest in their first dedicated platform for admins. I joined the team as the lead and sole designer, first focusing on growth and platform-agnostic tools like Multiple Course Pairing.",
   prototypeHref: "https://axis-hype.vercel.app",
-  heroVideo: "/admin-tools/axis-launch-film.mp4",
+  launchFilm: "/admin-tools/axis-launch-film.mp4",
+  launchFilmPoster: "/admin-tools/axis-launch-film-poster.jpg",
   pairingVideo: "/admin-tools/bulk-pairing.mp4",
 };
 
@@ -19,6 +20,7 @@ export const stickyNav = [
   { label: "Back to Top", href: "#top" },
   { label: "Define", href: "#define" },
   { label: "Design", href: "#design" },
+  { label: "Vision", href: "#vision" },
 ] as const;
 
 export const pairingMetrics = [
