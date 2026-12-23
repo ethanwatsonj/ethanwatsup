@@ -295,8 +295,8 @@ export function AssignmentManagerPage() {
                     the top left, where half of our core actions already lived.
                   </p>
                   <CaseImage
-                    src="/framer/CfghTZBMAY4KxNVoImRKgesM.png"
-                    alt="Checkbox selection instead of drag-to-select"
+                    src="/assignment-manager/checkboxes-and-handles.png"
+                    alt="Assignment table with checkboxes for bulk actions, nested folders and drag handles for re-ordering"
                   />
                 </SectionBlock>
 
@@ -309,7 +309,7 @@ export function AssignmentManagerPage() {
                     interactions with single-click solutions.
                   </p>
                   <CaseImage
-                    src="/framer/6ofSVEr7t18JlQmwA1vKsuGSX8w.png"
+                    src="/assignment-manager/single-click-menus.png"
                     alt="Accessible drag-and-drop reference gaps"
                   />
                 </SectionBlock>
@@ -323,8 +323,10 @@ export function AssignmentManagerPage() {
                     could be made with both sides at the table.
                   </p>
                   <CaseImage
-                    src="/framer/PsHqPXrnXjGaU8z51dpHbjeHM.png"
+                    src="/assignment-manager/accessibility-annotations.png"
                     alt="Accessibility annotations mapped to product requirements"
+                    width={1605}
+                    height={1080}
                   />
                 </SectionBlock>
 
@@ -387,7 +389,7 @@ export function AssignmentManagerPage() {
                     ))}
                   </div>
                   <CaseImage
-                    src="/framer/Zdy2PTSGHZXVxLsZVgMVGThB3M.png"
+                    src="/assignment-manager/drag-states.png"
                     alt="Nested folder edge cases"
                   />
                   <p className={`${prose} w-full`}>
@@ -396,7 +398,7 @@ export function AssignmentManagerPage() {
                     developers.
                   </p>
                   <CaseImage
-                    src="/framer/FU0lspTBIggaiIIBRror8eXKE.png"
+                    src="/assignment-manager/drag-rules.png"
                     alt="Final nesting rules with developers"
                   />
                 </SectionBlock>
@@ -446,7 +448,7 @@ export function AssignmentManagerPage() {
                     products used it as reference.
                   </p>
                   <CaseImage
-                    src="/framer/VR6pBw00zaXuiPStaoMZr1FtVrM.png"
+                    src="/assignment-manager/pattern-adoption.png"
                     alt="Designers adopting the tree grid patterns"
                   />
                 </SectionBlock>
@@ -480,7 +482,7 @@ export function AssignmentManagerPage() {
                   wideTitle
                 >
                   <CaseImage
-                    src="/framer/5Au3F4uherFCqAbKnpczyRIdU.png"
+                    src="/assignment-manager/collaboration.png"
                     alt="Working with product partners"
                     width={1920}
                     height={1080}
