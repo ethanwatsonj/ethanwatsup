@@ -114,8 +114,6 @@ export function AdminToolsPage() {
             </a>
           </section>
 
-          <CaseVideo src={adminToolsMeta.heroVideo} className="w-full" />
-
           <div className="flex w-full items-start gap-20">
             <div className="flex min-w-0 flex-1 flex-col gap-section">
               {/* Context */}
@@ -297,6 +295,26 @@ export function AdminToolsPage() {
                     An admin can narrow the list to one program, select every course in it and pair them together. A notification lets them know when the batch is done.
                   </p>
                   <CaseVideo src={adminToolsMeta.pairingVideo} />
+                </SectionBlock>
+              </section>
+
+              {/* Vision */}
+              <section id="vision" className="scroll-mt-24">
+                <SectionBlock title="Where the vision landed">
+                  <p className={`${prose} ${measure}`}>
+                    This film shows where we took AXIS. It was highly successful within the company and at the admin onsite we organized, where we gathered feedback on AXIS as a platform and on the first version of bulk course pairing.
+                  </p>
+                  <video
+                    src={adminToolsMeta.launchFilm}
+                    poster={adminToolsMeta.launchFilmPoster}
+                    aria-label="AXIS launch film, with music"
+                    width={2080}
+                    height={1440}
+                    className="h-auto w-full rounded-sm border border-neutral-200"
+                    controls
+                    playsInline
+                    preload="metadata"
+                  />
                 </SectionBlock>
               </section>
             </div>
