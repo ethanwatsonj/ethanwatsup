@@ -117,7 +117,7 @@ function lifeSpanClass(span: (typeof lifeSection.photos)[number]["span"]) {
 
 export function AboutPage() {
   return (
-    <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper-soft pt-header">
+    <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper pt-header">
       <div className="flex w-full max-w-page flex-col items-center">
         <main className="flex w-full max-w-content flex-col items-center gap-20 px-5 py-10 tablet:px-10 desktop:py-20">
           {/* Intro — portrait + story */}
@@ -226,7 +226,7 @@ export function AboutPage() {
           </section>
 
           {/* Contact */}
-          <section className="flex w-full flex-col items-start gap-8 rounded-sm border border-neutral-100 bg-white p-6 tablet:p-6 desktop:flex-row desktop:items-center desktop:gap-16 desktop:p-10">
+          <section className="flex w-full flex-col items-start gap-8 rounded-sm border border-neutral-200 bg-white p-6 tablet:p-6 desktop:flex-row desktop:items-center desktop:gap-16 desktop:p-10">
             <PixelFriend />
             <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
               <h2 className={`w-full ${heading}`}>{contactSection.title}</h2>

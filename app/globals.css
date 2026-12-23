@@ -7,9 +7,9 @@
 
 :root {
   /* Semantic surfaces & ink (Framer usage) */
-  --background: #fcfcfc; /* token-69b9eb5e page */
+  --background: #ffffff; /* every page */
   --foreground: #2b2b2b; /* token-8c4a4115 ink */
-  --paper: #fcfcfc;
+  --paper: #ffffff;
   --paper-soft: #fafafa; /* token-083732f2 */
   --paper-muted: #f2f2f2; /* token-372edcde footer */
   --ink: #2b2b2b;
