@@ -295,7 +295,7 @@ export function AssignmentManagerPage() {
                     the top left, where half of our core actions already lived.
                   </p>
                   <CaseImage
-                    src="/assignment-manager/checkboxes-and-handles.png"
+                    src="/assignment-manager/reorder-table.png"
                     alt="Assignment table with checkboxes for bulk actions, nested folders and drag handles for re-ordering"
                   />
                 </SectionBlock>
