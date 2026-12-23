@@ -1,22 +1,10 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 
-import { ArrowDown, CaseImage, CaseVideo } from "@/components/assignment-manager/media";
+import { CaseImage, CaseVideo } from "@/components/assignment-manager/media";
 import { StickyNav } from "@/components/admin-tools/sticky-nav";
 import { SiteFooter } from "@/components/site-footer";
-import {
-  adminToolsMeta,
-  bulkPlacement,
-  featureDemos,
-  heroStats,
-  impactStats,
-  insightCards,
-  journeySteps,
-  nestingCompare,
-  organizeModes,
-  quotes,
-  supportMetrics,
-} from "@/lib/admin-tools-data";
+import { adminToolsMeta, heroStats, pairingMetrics } from "@/lib/admin-tools-data";
 
 /** Framer case-study measure is 810px; token measure is 820 — match Framer. */
 const measure = "w-full max-w-measure";
@@ -24,89 +12,42 @@ const prose =
   "font-sans text-prose font-normal text-ink-soft";
 const heading =
   "font-sans text-heading font-normal text-ink";
-const label =
-  "font-sans text-label";
 
 function SectionBlock({
   title,
   children,
-  wideTitle = false,
 }: {
   title: string;
   children?: ReactNode;
-  wideTitle?: boolean;
 }) {
   return (
     <div className="flex w-full flex-col items-stretch gap-6">
-      <h2 className={`${heading} ${wideTitle ? "w-full" : measure}`}>{title}</h2>
+      <h2 className={`${heading} ${measure}`}>{title}</h2>
       {children}
     </div>
   );
 }
 
-function ComparePair({
-  items,
-}: {
-  items: readonly {
-    src: string;
-    kind: "image" | "video";
-    title: string;
-    titleMuted?: boolean;
-    body: string;
-    width?: number;
-    height?: number;
-  }[];
-}) {
+type Shot = {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
+/** Two iterations next to each other; stacks on phones. */
+function IterationPair({ shots }: { shots: [Shot, Shot] }) {
   return (
-    <div className="grid w-full grid-cols-1 gap-6 desktop:grid-cols-2 desktop:gap-6">
-      {items.map((item) => (
-        <figure key={item.title} className="flex w-full flex-col gap-4">
-          {item.kind === "video" ? (
-            <CaseVideo src={item.src} />
-          ) : (
-            <CaseImage
-              src={item.src}
-              alt=""
-              width={item.width}
-              height={item.height}
-            />
-          )}
-          <figcaption className="flex flex-col gap-3">
-            <p
-              className={`${label} ${item.titleMuted ? "text-neutral-700" : "text-ink"}`}
-            >
-              {item.title}
-            </p>
-            <p className={prose}>{item.body}</p>
+    <div className="grid w-full items-start gap-6 tablet:grid-cols-2">
+      {shots.map(({ caption, ...image }) => (
+        <figure key={image.src} className="flex flex-col gap-2">
+          <CaseImage {...image} />
+          <figcaption className="font-sans text-caption text-ink-muted">
+            {caption}
           </figcaption>
         </figure>
       ))}
-    </div>
-  );
-}
-
-function JourneyStep({
-  text,
-  accent,
-  tone = "default",
-}: {
-  text: string;
-  accent?: string;
-  tone?: "default" | "alert";
-}) {
-  const alert = tone === "alert";
-  return (
-    <div
-      className={`flex w-full items-center justify-center px-4 py-4 text-center font-mono text-caption ${
-        alert
-          ? "rounded-md bg-accent text-neutral-50"
-          : "rounded-xs border border-neutral-200 bg-paper-soft text-ink-soft"
-      }`}
-    >
-      <p>
-        {text}
-        {accent ? <span className="text-accent">{accent}</span> : null}
-      </p>
     </div>
   );
 }
@@ -181,10 +122,11 @@ export function AdminToolsPage() {
               {/* Context */}
               <SectionBlock title="Context">
                 <p className={`${prose} ${measure}`}>
-                  SIMnet is McGraw Hill&apos;s learning platform for computer
-                  software, and assignment management is where instructors live
-                  and breathe. Despite being the most-used feature in the
-                  product, it consistently ranked last in NPS.
+                  AXIS brings an institution&apos;s McGraw Hill courses, people
+                  and reports into one place, across Connect, SIMnet, ALEKS and
+                  Sharpen. One of an admin&apos;s biggest jobs there is pairing:
+                  linking each course in their school&apos;s LMS to its McGraw
+                  Hill platform.
                 </p>
               </SectionBlock>
 
@@ -193,20 +135,13 @@ export function AdminToolsPage() {
                 id="define"
                 className="flex scroll-mt-24 flex-col gap-12"
               >
-                <SectionBlock title="Instructors hit two walls: finding features and using them">
+                <SectionBlock title="Pairing one course at a time cost many admins a week">
                   <p className={`${prose} ${measure}`}>
-                    Customer specialists I spoke with shared similar stories
-                    about instructors most often{" "}
-                    <strong className="font-semibold text-ink-soft">
-                      needing help
-                    </strong>{" "}
-                    on already available features, and the analytics backed them
-                    up. When I tasked instructors (n=10), I uncovered the ones
-                    they struggled most on.
+                    Admins had no way to pair courses together, so the work grew with every section they were responsible for, right before a semester started.
                   </p>
 
                   <div className="flex w-full flex-col gap-2 rounded-md bg-neutral-100 p-4 tablet:flex-row">
-                    {supportMetrics.map((metric) => (
+                    {pairingMetrics.map((metric) => (
                       <div
                         key={metric}
                         className="flex flex-1 rounded-md bg-white p-4"
@@ -217,58 +152,16 @@ export function AdminToolsPage() {
                   </div>
                 </SectionBlock>
 
-                <SectionBlock title="Instructors like Pam resorted to tedious workarounds">
+                <SectionBlock title="When something went wrong, admins had to impersonate the instructor">
                   <p className={`${prose} ${measure}`}>
-                    The 5 instructors I interviewed brought clarity to what was
-                    challenging about management. For instructors like Pam, even
-                    when she navigated to the right space, she resorted to
-                    editing assignments one at a time just to get things done.
+                    Assignments might not be linked correctly, or a setting could be off, like an instructor being added as a secondary instructor. To fix it, the admin had to step into that instructor&apos;s account.
                   </p>
-                  <CaseImage
-                    src="/framer/xZFFonnLG2i7YLrh5tvjgPS7BWE.png"
-                    alt="Instructor interview insight over the Course Organizer"
-                    width={3820}
-                    height={1612}
-                  />
                 </SectionBlock>
 
-                <SectionBlock title="How might we help instructors find and use assignment management features on their own?">
-                  <div className="flex w-full flex-col gap-2 rounded-sm bg-neutral-100 p-4">
-                    {journeySteps.top.map((step, index) => (
-                      <div key={step.text} className="flex flex-col items-center gap-2">
-                        <JourneyStep {...step} />
-                        {index < journeySteps.top.length - 1 ? (
-                          <ArrowDown />
-                        ) : (
-                          <div className="flex w-full justify-center gap-[30%]">
-                            <ArrowDown className="-rotate-[30deg]" />
-                            <ArrowDown className="rotate-[30deg]" />
-                          </div>
-                        )}
-                      </div>
-                    ))}
-
-                    <div className="grid w-full grid-cols-1 gap-6 tablet:grid-cols-2">
-                      <div className="flex flex-col items-center gap-2">
-                        {journeySteps.left.map((step) => (
-                          <JourneyStep key={step.text} {...step} />
-                        ))}
-                      </div>
-                      <div className="flex flex-col items-center gap-2">
-                        {journeySteps.right.map((step, index) => (
-                          <div
-                            key={step.text}
-                            className="flex w-full flex-col items-center gap-2"
-                          >
-                            <JourneyStep {...step} />
-                            {index < journeySteps.right.length - 1 ? (
-                              <ArrowDown />
-                            ) : null}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                <SectionBlock title="Interviews with ~15 admins set the priority">
+                  <p className={`${prose} ${measure}`}>
+                    Before I joined, an external team sat down with about 15 admins to map their weekly workload and ask which tools would matter most. I analyzed those interviews and helped set our priorities from them.
+                  </p>
                 </SectionBlock>
               </section>
 
@@ -277,232 +170,134 @@ export function AdminToolsPage() {
                 id="design"
                 className="flex scroll-mt-24 flex-col gap-12"
               >
-                <SectionBlock title="One workspace eliminates instructors needing to context switch">
+                <SectionBlock title="Should pairing be linear or non-linear?">
                   <p className={`${prose} ${measure}`}>
-                    I unified everything into a tree grid – the same pattern
-                    used in Jira, Canvas, and Google Drive, with folders always
-                    visible and every action reachable without switching spaces.
+                    My first rounds in May were linear: select copies, review the pairings, then watch them run. In June I put that stepped workflow next to an in-line version, where admins could pair straight from their course list.
                   </p>
-                  <CaseImage
-                    src="/framer/M3xp4XdcJgGy2Tubyye7NNXJ74E.png"
-                    alt="Unified assignment workspace tree grid"
-                    width={5760}
-                    height={2545}
+                  <IterationPair
+                    shots={[
+                      {
+                        src: "/admin-tools/iteration-stepped.png",
+                        alt: "Select Unpaired Courses to Pair screen with six copies selected and Cancel and Pair buttons",
+                        caption: "June: a separate workflow for pairing",
+                        width: 1440,
+                        height: 1024,
+                      },
+                      {
+                        src: "/admin-tools/iteration-in-line.png",
+                        alt: "Course Pairings table with checkboxes and a Pair Course Copies button above it",
+                        caption: "June: pairing in line with the course list",
+                        width: 1440,
+                        height: 1024,
+                      },
+                    ]}
                   />
-                  <div className="grid w-full grid-cols-1 gap-4 rounded-sm bg-neutral-100 p-4 desktop:grid-cols-3">
-                    {featureDemos.map((demo) => (
-                      <figure key={demo.title} className="flex flex-col gap-2">
-                        <p className={`${label} text-ink`}>{demo.title}</p>
-                        <CaseVideo src={demo.src} />
-                      </figure>
-                    ))}
-                  </div>
+                  <p className={`${prose} ${measure}`}>
+                    The question came back in December, when we looked at dropping admins straight into a pairing workflow. It kept them focused, but they had to back out of it to manage the rest of their courses. The course list matched how admins think about their work, and how other McGraw Hill platforms handle courses and assignments. The current design starts from the list.
+                  </p>
                 </SectionBlock>
 
-                <SectionBlock title="Bulk editing gets placed where instructors look first">
+                <SectionBlock title="How do you design around one parent course at a time?">
                   <p className={`${prose} ${measure}`}>
-                    In the existing product, bulk editing was hidden under drag
-                    selections. Since it&apos;s a core action, I iterated on
-                    finding the right home for it.
+                    In August we had to limit each batch to copies of a single parent course. We started with checkboxes that locked every other group once an admin picked a course. In September I tried a single choice per parent course, so the limit was clear before anyone ran into it.
                   </p>
-                  <ComparePair items={bulkPlacement} />
-                </SectionBlock>
-
-                <SectionBlock title="Dragging is expected to reorder, not select and take action">
-                  <p className={`${prose} ${measure}`}>
-                    Instructors expect drag to reorder, so I used checkboxes for
-                    selections and bulk edits instead. I moved bulk actions to
-                    the top left, where half of our core actions already lived.
-                  </p>
-                  <CaseImage
-                    src="/framer/CfghTZBMAY4KxNVoImRKgesM.png"
-                    alt="Checkbox selection instead of drag-to-select"
+                  <IterationPair
+                    shots={[
+                      {
+                        src: "/admin-tools/iteration-one-parent-checkbox.png",
+                        alt: "Course table with locked checkboxes and a tooltip saying you can only select courses from one parent course at a time",
+                        caption: "Before: other groups lock after the first selection",
+                        width: 1440,
+                        height: 1036,
+                      },
+                      {
+                        src: "/admin-tools/iteration-one-parent-radio.png",
+                        alt: "Course table with one radio button per parent course and all four copies of the selected parent highlighted",
+                        caption: "September: pick one parent, get all of its copies",
+                        width: 1440,
+                        height: 1036,
+                      },
+                    ]}
                   />
-                </SectionBlock>
-
-                <SectionBlock title="Nobody at the company could ship accessible drag-and-drop">
                   <p className={`${prose} ${measure}`}>
-                    My PM and team couldn&apos;t agree on a solution because
-                    accessible references and pre-built grids all had gaps that
-                    made them fall short. Across the whole org, teams were
-                    cutting features from roadmaps and replacing drag
-                    interactions with single-click solutions.
+                    That was clearer, but it was all or nothing. Admins couldn&apos;t pair only a few copies, or select everything at once. The current design removes the limit, so one batch can include courses from anywhere in the list.
                   </p>
-                  <CaseImage
-                    src="/framer/6ofSVEr7t18JlQmwA1vKsuGSX8w.png"
-                    alt="Accessible drag-and-drop reference gaps"
-                  />
                 </SectionBlock>
 
-                <SectionBlock title="To break the deadlock, I learned both sides">
+                <SectionBlock title="Cards or a table?">
                   <p className={`${prose} ${measure}`}>
-                    I dove into WCAG 2.2 AA criteria alongside our product
-                    requirements, understanding both sides well enough to find
-                    where they could meet. Accessibility annotations usually
-                    happen near delivery, but I moved them earlier so decisions
-                    could be made with both sides at the table.
+                    In November I explored other ways to show parent courses and their copies. Cards gave each parent its own Pair button. A split view let admins move between parents without losing their place, but left less room for the table on a laptop.
                   </p>
-                  <CaseImage
-                    src="/framer/PsHqPXrnXjGaU8z51dpHbjeHM.png"
-                    alt="Accessibility annotations mapped to product requirements"
+                  <IterationPair
+                    shots={[
+                      {
+                        src: "/admin-tools/iteration-cards.png",
+                        alt: "Parent courses as expandable cards, each with a count of unpaired copies and a Pair Copies button",
+                        caption: "November: expandable cards",
+                        width: 1440,
+                        height: 900,
+                      },
+                      {
+                        src: "/admin-tools/iteration-split-view.png",
+                        alt: "Parent courses listed on the left with the selected course and its four copies on the right",
+                        caption: "November: split view",
+                        width: 1440,
+                        height: 900,
+                      },
+                    ]}
                   />
-                </SectionBlock>
-
-                <SectionBlock title="I assumed instructors wanted everything up front, but some still struggled">
-                  <div className="grid w-full grid-cols-1 gap-2 tablet:grid-cols-3">
-                    {insightCards.map((card) => (
-                      <div
-                        key={card.title}
-                        className={`flex flex-col gap-2.5 rounded-sm p-4 ${
-                          card.tone === "alert"
-                            ? "bg-orange-600 text-paper-soft"
-                            : "bg-white text-ink"
-                        }`}
-                      >
-                        <p
-                          className={`${label} ${
-                            card.tone === "alert" ? "text-paper-soft" : "text-ink"
-                          }`}
-                        >
-                          {card.title}
-                        </p>
-                        <p
-                          className={`${prose} ${
-                            card.tone === "alert"
-                              ? "text-paper-soft"
-                              : "text-ink-soft"
-                          }`}
-                        >
-                          {card.body}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </SectionBlock>
-
-                <SectionBlock title="Is a separate organize mode still discoverable?">
                   <p className={`${prose} ${measure}`}>
-                    Instructors usually organize their assignments and schedule
-                    at the start of a semester, so I pitched putting organize
-                    into a separate yet identical mode.
-                  </p>
-                  <ComparePair items={organizeModes} />
-                </SectionBlock>
-
-                <SectionBlock title="The healthiest level of nesting is a compromise">
-                  <div className="grid w-full grid-cols-1 gap-6 desktop:grid-cols-2">
-                    {nestingCompare.map((item) => (
-                      <figure key={item.title} className="flex flex-col gap-4">
-                        <CaseImage
-                          src={item.src}
-                          alt=""
-                          width={item.width}
-                          height={item.height}
-                        />
-                        <figcaption className="flex flex-col gap-3">
-                          <p className={`${label} text-ink`}>{item.title}</p>
-                          <p className={prose}>{item.body}</p>
-                        </figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                  <CaseImage
-                    src="/framer/Zdy2PTSGHZXVxLsZVgMVGThB3M.png"
-                    alt="Nested folder edge cases"
-                  />
-                  <p className={`${prose} w-full`}>
-                    In reality, nested folders had heavy usage up to 3 levels
-                    and are a market differentiator, so I mapped edge cases with
-                    developers.
+                    Cards worked well for viewing courses, but not for filtering and acting on many of them. Nesting copies under a parent would also struggle once a course could pair with more than one platform. The current design is one flat table, where admins can filter, compare and select across every course.
                   </p>
                   <CaseImage
-                    src="/framer/FU0lspTBIggaiIIBRror8eXKE.png"
-                    alt="Final nesting rules with developers"
+                    src="/admin-tools/pairing-table.jpg"
+                    alt="Manage Courses table with 15 accounting courses selected and a Pair Courses action"
+                    width={3120}
+                    height={2160}
                   />
                 </SectionBlock>
 
-                <SectionBlock title="The final solution: two modes, one workspace">
+                <SectionBlock title="One by one on a single screen, or one bulk batch?">
                   <p className={`${prose} ${measure}`}>
-                    Stakeholders agreed, so I moved organize into its own space.
-                    An identical layout with drag handles instead of checkboxes
-                    made the transition feel familiar rather than learning
-                    something new. This removed confusion from them being
-                    together.
-                  </p>
-                  <CaseVideo src={adminToolsMeta.finalSolutionVideo} />
-                </SectionBlock>
-              </section>
-
-              {/* Impact */}
-              <section
-                id="impact"
-                className="flex scroll-mt-24 flex-col gap-10"
-              >
-                {impactStats.map((stat) => (
-                  <SectionBlock key={stat.title} title={stat.title}>
-                    <p className={`${prose} ${measure}`}>{stat.body}</p>
-                  </SectionBlock>
-                ))}
-
-                <SectionBlock title="What instructors said">
-                  <div className="grid w-full grid-cols-1 gap-2 tablet:grid-cols-3">
-                    {quotes.map((quote) => (
-                      <blockquote
-                        key={quote.text}
-                        className={`rounded-sm p-4 text-prose ${quote.tone}`}
-                      >
-                        {quote.text}
-                      </blockquote>
-                    ))}
-                  </div>
-                </SectionBlock>
-
-                <SectionBlock title="9 designers & 4 products adopted my patterns">
-                  <p className={`${prose} ${measure}`}>
-                    The accessible tree grid interaction patterns solved my
-                    team&apos;s deadlock, and 9 other designers on 4 different
-                    products used it as reference.
+                    In May, each copy opened its own setup, where the admin confirmed the platform and picked an instructor. We chose the batch instead. Admins select their courses first, then assign every instructor on one screen. If a course has no instructor in the LMS, they find out before pairing starts.
                   </p>
                   <CaseImage
-                    src="/framer/VR6pBw00zaXuiPStaoMZr1FtVrM.png"
-                    alt="Designers adopting the tree grid patterns"
+                    src="/admin-tools/iteration-assign-instructors.png"
+                    alt="Assign Instructors screen listing three course copies, one flagged as missing an LMS instructor"
+                    width={1440}
+                    height={1036}
                   />
                 </SectionBlock>
-              </section>
 
-              {/* Reflection */}
-              <section
-                id="reflection"
-                className="flex scroll-mt-24 flex-col gap-12"
-              >
-                <SectionBlock title="Instincts are a starting point, not a conclusion">
-                  <div className={`flex flex-col gap-4 ${measure}`}>
-                    <p className={prose}>
-                      I was convinced instructors wanted everything in one
-                      workspace; it&apos;s how I&apos;d want it, and how anyone
-                      comfortable with modern software tools would expect it to
-                      work.
-                    </p>
-                    <p className={prose}>
-                      Testing with instructors, however, told a different story,
-                      and I had to stay curious enough to let the data lead. The
-                      best solution wasn&apos;t the one I started with or the
-                      one I validated in the middle. It was the one testing
-                      found for us.
-                    </p>
-                  </div>
+                <SectionBlock title="Where should progress live?">
+                  <p className={`${prose} ${measure}`}>
+                    The June prototype sent admins to a separate activity log. A later version returned them to the course list with everything collapsed, so it looked like nothing had changed. In the current design, courses move through a queue in the same table, and each row shows its own progress.
+                  </p>
+                  <IterationPair
+                    shots={[
+                      {
+                        src: "/admin-tools/iteration-activity-log.jpg",
+                        alt: "Activity Log page listing four course pairings with a progress bar for each",
+                        caption: "June: progress in a separate activity log",
+                        width: 1024,
+                        height: 768,
+                      },
+                      {
+                        src: "/admin-tools/pairing-progress.jpg",
+                        alt: "Manage Courses table with one course pairing and others waiting in the queue",
+                        caption: "Current design: progress in each row",
+                        width: 2200,
+                        height: 1400,
+                      },
+                    ]}
+                  />
                 </SectionBlock>
 
-                <SectionBlock
-                  title="Know your product partners as well as you know your users"
-                  wideTitle
-                >
-                  <CaseImage
-                    src="/framer/5Au3F4uherFCqAbKnpczyRIdU.png"
-                    alt="Working with product partners"
-                    width={1920}
-                    height={1080}
-                  />
+                <SectionBlock title="The solution: filter, select, pair">
+                  <p className={`${prose} ${measure}`}>
+                    An admin can narrow the list to one program, select every course in it and pair them together. A notification lets them know when the batch is done.
+                  </p>
+                  <CaseVideo src={adminToolsMeta.pairingVideo} />
                 </SectionBlock>
               </section>
             </div>
