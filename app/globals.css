@@ -182,7 +182,8 @@
   --container-narrow: 480px; /* portraits, phone video, short intros */
   --spacing-pad: 40px;
   --spacing-pad-sm: 16px;
-  --spacing-nav: 24px; /* between header items: name, links, breadcrumb */
+  --spacing-nav: 24px; /* between header links: name, Lab, About */
+  --spacing-breadcrumb: 8px; /* either side of the header breadcrumb slash */
 
   /* Framer breakpoints: mobile <810, tablet 810–999, desktop ≥1000 */
   --breakpoint-tablet: 810px;
