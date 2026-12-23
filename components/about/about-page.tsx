@@ -2,7 +2,6 @@ import Image from "next/image";
 
 import { PixelFriend } from "@/components/about/pixel-friend";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import {
   aboutIntro,
   aboutMeta,
@@ -121,8 +120,7 @@ function lifeSpanClass(span: (typeof lifeSection.photos)[number]["span"]) {
 
 export function AboutPage() {
   return (
-    <div className="flex min-h-full w-full flex-col items-center bg-paper-soft">
-      <SiteHeader />
+    <div className="flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper-soft">
       <div className="flex w-full max-w-page flex-col items-center">
         <main className="flex w-full max-w-content flex-col items-center gap-20 px-5 py-10 tablet:px-10 desktop:py-20">
           {/* Intro — portrait + story */}
