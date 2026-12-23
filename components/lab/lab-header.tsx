@@ -257,7 +257,7 @@ export function LabHeader() {
                   />
                 </svg>
               </IconButton>
-              <IconButton href={`/lab#${item.id}`} label="Back to lab">
+              <IconButton href="/lab" label="Back to lab">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
                   <path
                     d="M4 4L10 10M10 4L4 10"
