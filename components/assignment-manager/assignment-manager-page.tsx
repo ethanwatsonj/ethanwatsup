@@ -123,7 +123,7 @@ export function AssignmentManagerPage() {
       className="flex min-h-full w-full flex-col items-center bg-paper-soft"
     >
       <SiteHeader />
-      <div className="flex w-full max-w-page flex-col items-center">
+      <div className="flex w-full max-w-case flex-col items-center">
         <main className="flex w-full flex-col gap-10 px-5 pb-16 pt-10 tablet:px-10 tablet:pt-12 desktop:gap-10 desktop:pb-16 desktop:pt-16">
           {/* Overview */}
           <section

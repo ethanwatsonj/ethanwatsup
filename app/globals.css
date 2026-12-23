@@ -112,6 +112,7 @@
 
   /* ——— Layout (max-w-* via --container-*) ——— */
   --container-page: 1400px;
+  --container-case: 1200px;
   --container-content: 1000px;
   /* Avoid --container-prose: Tailwind's built-in max-w-prose is 65ch and wins. */
   --container-measure: 820px;
