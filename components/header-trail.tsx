@@ -110,7 +110,8 @@ function paintCell(cell: Cell, elapsed: number) {
 
   style.visibility = shown ? "" : "hidden";
   style.backgroundColor = blocked ? "var(--color-black)" : "";
-  style.color = blocked ? "var(--color-white)" : "";
+  // The block is solid: a letter only appears once the block has moved on.
+  style.color = blocked ? "transparent" : "";
 }
 
 function playTyping(
