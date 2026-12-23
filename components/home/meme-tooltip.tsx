@@ -120,7 +120,7 @@ export function MemeTooltip({ children }: { children: ReactNode }) {
             <div
               ref={tipRef}
               role="dialog"
-              className="pointer-events-none fixed z-50 h-[60px] w-[240px] overflow-hidden rounded-[10px]"
+              className="pointer-events-none fixed z-50 h-[60px] w-[240px] overflow-hidden rounded-lg"
               style={{ left: coords.left, top: coords.top, opacity: 0 }}
             >
               {STICKERS.map((spec, index) => (

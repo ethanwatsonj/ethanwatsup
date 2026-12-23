@@ -17,7 +17,7 @@ const tilt = {
 };
 
 const monoLink =
-  "font-mono text-sm leading-[1.4] tracking-[0.02em] text-ink-soft transition-colors hover:text-ink";
+  "font-mono text-caption text-ink-soft transition-colors hover:text-ink";
 
 export function HomePage() {
   return (
@@ -36,27 +36,22 @@ export function HomePage() {
             >
                 <FlickerHeading
                   words={homeIntro.words}
-                  className="w-full max-w-measure font-sans text-[2.25rem] font-medium leading-[1.2] tracking-[-0.02em] text-ink"
+                  className="w-full max-w-measure font-sans text-display text-ink"
                 />
 
                 <div className="flex w-full flex-col items-start gap-4 tablet:flex-row tablet:flex-wrap tablet:items-center tablet:gap-x-10 tablet:gap-y-3">
                   {homeIntro.callouts.map((item) => {
-                    const features = {
-                      fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on',
-                    };
-
                     const link = item.external ? (
                       <a
                         href={item.href}
                         target="_blank"
                         rel="noreferrer"
                         className={monoLink}
-                        style={features}
                       >
                         {item.label}
                       </a>
                     ) : (
-                      <Link href={item.href} className={monoLink} style={features}>
+                      <Link href={item.href} className={monoLink}>
                         {item.label}
                       </Link>
                     );

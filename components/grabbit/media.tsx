@@ -14,7 +14,7 @@ export function CaseImage({
   src,
   alt = "",
   className = "",
-  rounded = "rounded-[12px]",
+  rounded = "rounded-media",
   width = 3840,
   height = 2160,
 }: MediaProps) {

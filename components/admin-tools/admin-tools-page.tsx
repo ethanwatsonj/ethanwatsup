@@ -19,16 +19,13 @@ import {
 } from "@/lib/admin-tools-data";
 
 /** Framer case-study measure is 810px; token measure is 820 — match Framer. */
-const measure = "w-full max-w-[810px]";
+const measure = "w-full max-w-measure";
 const prose =
-  "font-sans text-lg font-normal leading-[1.6] text-ink-soft";
+  "font-sans text-prose font-normal text-ink-soft";
 const heading =
-  "font-sans text-2xl font-normal leading-[1.25] tracking-[-0.01em] text-ink";
+  "font-sans text-heading font-normal text-ink";
 const label =
-  "font-sans text-base font-semibold leading-[1.25] tracking-[0.02em]";
-const monoFeatures = {
-  fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on',
-} as const;
+  "font-sans text-label";
 
 function SectionBlock({
   title,
@@ -100,16 +97,15 @@ function JourneyStep({
   const alert = tone === "alert";
   return (
     <div
-      className={`flex w-full items-center justify-center px-4 py-4 text-center font-mono text-sm leading-[1.4] tracking-[0.02em] ${
+      className={`flex w-full items-center justify-center px-4 py-4 text-center font-mono text-caption ${
         alert
-          ? "rounded-md bg-[#de5501] text-neutral-50"
-          : "rounded-[2px] border border-neutral-200 bg-paper-soft text-ink-soft"
+          ? "rounded-md bg-accent text-neutral-50"
+          : "rounded-xs border border-neutral-200 bg-paper-soft text-ink-soft"
       }`}
-      style={monoFeatures}
     >
       <p>
         {text}
-        {accent ? <span className="text-[#de5501]">{accent}</span> : null}
+        {accent ? <span className="text-accent">{accent}</span> : null}
       </p>
     </div>
   );
@@ -138,14 +134,13 @@ export function AdminToolsPage() {
                   className="mt-0.5 size-6 shrink-0"
                 />
                 <p
-                  className="font-sans text-base leading-[1.5] tracking-[0.02em] text-ink-soft"
-                  style={monoFeatures}
+                  className="font-sans text-body text-ink-soft"
                 >
                   {adminToolsMeta.role}
                 </p>
               </div>
 
-              <h1 className="font-sans text-[2rem] font-normal leading-[1.15] tracking-[-0.02em] text-ink">
+              <h1 className="font-sans text-title font-normal text-ink">
                 {adminToolsMeta.title}
               </h1>
 
@@ -156,14 +151,12 @@ export function AdminToolsPage() {
               {heroStats.map((stat) => (
                 <div key={stat.label} className="flex min-w-[8rem] flex-col gap-1.5">
                   <p
-                    className="font-sans text-2xl font-normal leading-[1.15] tracking-[-0.015em] text-ink"
-                    style={monoFeatures}
+                    className="font-sans text-stat font-normal text-ink"
                   >
                     {stat.value}
                   </p>
                   <p
-                    className="font-sans text-base leading-[1.5] tracking-[0.02em] text-ink-muted"
-                    style={monoFeatures}
+                    className="font-sans text-body text-ink-muted"
                   >
                     {stat.label}
                   </p>
@@ -175,7 +168,7 @@ export function AdminToolsPage() {
               href={adminToolsMeta.prototypeHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-[4px] bg-ink px-4 py-3 font-sans text-base font-semibold leading-[1.25] tracking-[0.02em] text-paper-soft transition-colors hover:bg-ink-strong"
+              className="inline-flex items-center justify-center rounded-sm bg-ink px-4 py-3 font-sans text-label text-paper-soft transition-colors hover:bg-ink-strong"
             >
               Try Live Prototype
             </a>
@@ -456,8 +449,7 @@ export function AdminToolsPage() {
                     {quotes.map((quote) => (
                       <blockquote
                         key={quote.text}
-                        className="rounded-sm p-4 text-lg leading-[1.6]"
-                        style={{ backgroundColor: quote.bg, color: quote.color }}
+                        className={`rounded-sm p-4 text-prose ${quote.tone}`}
                       >
                         {quote.text}
                       </blockquote>

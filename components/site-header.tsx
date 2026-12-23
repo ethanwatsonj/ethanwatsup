@@ -13,10 +13,7 @@ import {
 import { caseStudyFromPath, headerLinks } from "@/lib/site-data";
 
 const navClass =
-  "px-1 py-0.5 font-mono text-sm leading-[1.4] text-ink-soft transition-colors hover:text-ink active:text-ink";
-const navStyle = {
-  fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on',
-} as const;
+  "px-1 py-0.5 font-mono text-nav text-ink-soft transition-colors hover:text-ink active:text-ink";
 const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 function RollSlot({
@@ -111,7 +108,6 @@ function HeaderLink({
         target="_blank"
         rel="noreferrer"
         className={navClass}
-        style={navStyle}
       >
         {children}
       </a>
@@ -119,7 +115,7 @@ function HeaderLink({
   }
 
   return (
-    <Link href={href} className={navClass} style={navStyle}>
+    <Link href={href} className={navClass}>
       {children}
     </Link>
   );
@@ -139,7 +135,7 @@ export function SiteHeader() {
   return (
     <header className="relative z-10 flex w-full items-center justify-start p-5">
       <div className="flex min-w-0 items-center justify-start gap-nav">
-        <Link href="/" className={`shrink-0 ${navClass}`} style={navStyle}>
+        <Link href="/" className={`shrink-0 ${navClass}`}>
           Ethan Watson
         </Link>
         <nav className="flex min-w-0 items-center justify-start gap-nav">
@@ -166,15 +162,13 @@ export function SiteHeader() {
                   <span className="flex min-w-0 items-center gap-nav">
                     <span
                       aria-hidden
-                      className="font-mono text-sm leading-[1.4] text-neutral-400"
-                      style={navStyle}
+                      className="font-mono text-nav text-neutral-400"
                     >
                       /
                     </span>
                     <Link
                       href={caseStudy.href}
                       className={`${navClass} max-w-[min(52vw,28rem)] truncate`}
-                      style={navStyle}
                     >
                       {caseStudy.title}
                     </Link>

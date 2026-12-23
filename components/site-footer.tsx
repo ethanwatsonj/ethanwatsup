@@ -1,8 +1,7 @@
 import { footerLinks } from "@/lib/site-data";
 
 const linkClass =
-  "px-1 py-0.5 font-mono text-sm leading-[1.4] text-ink transition-colors hover:text-ink-soft";
-const linkStyle = { fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on' } as const;
+  "px-1 py-0.5 font-mono text-nav text-ink transition-colors hover:text-ink-soft";
 
 export function SiteFooter() {
   return (
@@ -18,7 +17,6 @@ export function SiteFooter() {
             target={item.external ? "_blank" : undefined}
             rel={item.external ? "noreferrer" : undefined}
             className={linkClass}
-            style={linkStyle}
           >
             {item.label}
           </a>

@@ -56,10 +56,9 @@ export function StickyNav() {
           <a
             key={item.label}
             href={item.href}
-            className={`font-mono text-sm leading-[1.4] tracking-[0.02em] transition-colors ${
+            className={`font-mono text-caption transition-colors ${
               isActive ? "text-ink" : "text-ink-soft hover:text-ink"
             }`}
-            style={{ fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on' }}
           >
             {item.label}
           </a>

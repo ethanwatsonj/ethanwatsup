@@ -11,12 +11,9 @@ import {
 } from "@/lib/about-data";
 
 const prose =
-  "font-sans text-lg font-normal leading-[1.6] text-ink-soft";
+  "font-sans text-prose font-normal text-ink-soft";
 const heading =
-  "font-sans text-2xl font-medium leading-[1.25] tracking-[-0.01em] text-ink";
-const monoFeatures = {
-  fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on, "cv04" on, "cv11" on',
-} as const;
+  "font-sans text-heading font-medium text-ink";
 
 const mediaBorder =
   "overflow-hidden rounded-sm border border-neutral-200";
@@ -133,12 +130,12 @@ export function AboutPage() {
               alt="Portrait of Ethan Watson"
               width={aboutMeta.portrait.width}
               height={aboutMeta.portrait.height}
-              className="aspect-[402/612] w-full max-w-[480px] shrink-0 desktop:min-w-0 desktop:flex-1"
+              className="aspect-[402/612] w-full max-w-narrow shrink-0 desktop:min-w-0 desktop:flex-1"
               sizes="(min-width: 1000px) min(480px, 33vw), calc(100vw - 32px)"
             />
 
-            <div className="flex w-full max-w-[900px] flex-col items-start gap-2 desktop:min-w-0 desktop:flex-[2]">
-              <h1 className="w-full font-sans text-[2rem] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
+            <div className="flex w-full max-w-measure flex-col items-start gap-2 desktop:min-w-0 desktop:flex-[2]">
+              <h1 className="w-full font-sans text-title font-medium text-ink">
                 {aboutMeta.headline}
               </h1>
 
@@ -229,7 +226,7 @@ export function AboutPage() {
           </section>
 
           {/* Contact */}
-          <section className="flex w-full flex-col items-start gap-8 rounded-sm border border-[#f4f1f0] bg-white p-6 tablet:p-6 desktop:flex-row desktop:items-center desktop:gap-16 desktop:p-10">
+          <section className="flex w-full flex-col items-start gap-8 rounded-sm border border-neutral-100 bg-white p-6 tablet:p-6 desktop:flex-row desktop:items-center desktop:gap-16 desktop:p-10">
             <PixelFriend />
             <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
               <h2 className={`w-full ${heading}`}>{contactSection.title}</h2>
@@ -241,8 +238,7 @@ export function AboutPage() {
                     {...(link.external
                       ? { target: "_blank", rel: "noreferrer" }
                       : {})}
-                    className="font-mono text-sm leading-[1.4] tracking-[0.02em] text-ink-soft transition-colors hover:text-ink"
-                    style={monoFeatures}
+                    className="font-mono text-caption text-ink-soft transition-colors hover:text-ink"
                   >
                     {link.label}
                   </a>

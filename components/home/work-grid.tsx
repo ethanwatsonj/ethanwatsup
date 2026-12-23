@@ -4,9 +4,9 @@ import Link from "next/link";
 import type { WorkItem } from "@/lib/site-data";
 
 const heading =
-  "font-sans text-[1.375rem] font-medium leading-[1.25] tracking-[-0.01em] text-ink";
+  "font-sans text-subheading text-ink";
 const bodyMd =
-  "font-sans text-md font-normal tracking-[0.02em] text-ink-soft";
+  "font-sans text-body font-normal text-ink-soft";
 
 export function WorkGrid({ items }: { items: WorkItem[] }) {
   return (

@@ -15,15 +15,12 @@ import {
 } from "@/lib/ai-reader-data";
 
 /** Framer case-study measure is 810px; token measure is 820 — match Framer. */
-const measure = "w-full max-w-[810px]";
-const prose = "font-sans text-lg font-normal leading-[1.6] text-ink-soft";
+const measure = "w-full max-w-measure";
+const prose = "font-sans text-prose font-normal text-ink-soft";
 const heading =
-  "font-sans text-2xl font-normal leading-[1.25] tracking-[-0.01em] text-ink";
+  "font-sans text-heading font-normal text-ink";
 const label =
-  "font-sans text-base font-semibold leading-[1.25] tracking-[0.02em]";
-const monoFeatures = {
-  fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on',
-} as const;
+  "font-sans text-label";
 
 function SectionBlock({
   title,
@@ -108,7 +105,7 @@ export function AiReaderPage() {
             id="overview"
             className="flex w-full scroll-mt-24 flex-col items-stretch gap-6 desktop:flex-row desktop:items-start desktop:justify-between desktop:gap-12"
           >
-            <div className="flex min-w-0 w-full flex-1 flex-col items-start gap-6 desktop:max-w-[810px] desktop:pr-6">
+            <div className="flex min-w-0 w-full flex-1 flex-col items-start gap-6 desktop:max-w-measure desktop:pr-6">
               <div className="flex w-full flex-col items-start gap-3">
                 <div className="flex items-start gap-3">
                   <Image
@@ -119,14 +116,13 @@ export function AiReaderPage() {
                     className="mt-0.5 size-6 shrink-0"
                   />
                   <p
-                    className="font-sans text-base leading-[1.5] tracking-[0.02em] text-ink-soft"
-                    style={monoFeatures}
+                    className="font-sans text-body text-ink-soft"
                   >
                     {aiReaderMeta.role}
                   </p>
                 </div>
 
-                <h1 className="font-sans text-[2rem] font-normal leading-[1.15] tracking-[-0.02em] text-ink">
+                <h1 className="font-sans text-title font-normal text-ink">
                   {aiReaderMeta.title}
                 </h1>
 
@@ -146,14 +142,12 @@ export function AiReaderPage() {
                     className="flex min-w-0 flex-1 flex-col gap-1.5"
                   >
                     <p
-                      className="font-sans text-2xl font-normal leading-[1.15] tracking-[-0.015em] text-ink"
-                      style={monoFeatures}
+                      className="font-sans text-stat font-normal text-ink"
                     >
                       {stat.value}
                     </p>
                     <p
-                      className="font-sans text-base leading-[1.5] tracking-[0.02em] text-ink-soft"
-                      style={monoFeatures}
+                      className="font-sans text-body text-ink-soft"
                     >
                       {stat.label}
                     </p>
@@ -175,8 +169,7 @@ export function AiReaderPage() {
                 {quote.paragraphs.map((paragraph) => (
                   <p
                     key={paragraph.before}
-                    className="font-sans text-base font-normal leading-[1.5] tracking-[0.02em] text-ink-soft"
-                    style={monoFeatures}
+                    className="font-sans text-body font-normal text-ink-soft"
                   >
                     {paragraph.before}
                     {paragraph.emphasis ? (

@@ -136,18 +136,15 @@ export const insightCards = [
 export const quotes = [
   {
     text: '"We all used the course organizer to move and update lessons—very intuitive."',
-    bg: "#dcffd1",
-    color: "#1d7500",
+    tone: "bg-quote-green text-quote-green-ink",
   },
   {
     text: '"First, I really liked the look of it and the ease of making assignments. Changing dates in a group was so much easier."',
-    bg: "#cffcf6",
-    color: "#00806f",
+    tone: "bg-quote-teal text-quote-teal-ink",
   },
   {
     text: '"Scheduling assignments and adjusting scheduling options like due dates was easy and seamless."',
-    bg: "#ffebc7",
-    color: "#a66c00",
+    tone: "bg-yellow-100 text-quote-amber-ink",
   },
 ] as const;
 
