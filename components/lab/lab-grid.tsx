@@ -116,12 +116,6 @@ function BlockPreview({ item }: { item: LabItem }) {
 }
 
 export function LabGrid() {
-  useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (!id) return;
-    document.getElementById(id)?.scrollIntoView({ block: "center" });
-  }, []);
-
   return (
     <ul className="grid w-full grid-cols-1 gap-3.5 tablet:grid-cols-2 tablet:gap-5 desktop:grid-cols-3 desktop:gap-5">
       {labItems.map((item) => {
@@ -133,7 +127,7 @@ export function LabGrid() {
         }`;
 
         return (
-          <li key={item.id} id={item.id} className="scroll-mt-24">
+          <li key={item.id}>
             <Link href={labItemHref(item)} className={`${blockClass} block`}>
               <BlockPreview item={item} />
               <div

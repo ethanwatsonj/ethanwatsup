@@ -109,7 +109,7 @@ export function LabItemPage({ item }: { item: LabItem }) {
     <div className="flex w-full max-w-case flex-col items-center">
       <main className="flex w-full flex-col gap-8 px-5 pb-16 pt-6 tablet:gap-10 tablet:px-10 tablet:pt-8 desktop:pb-20 desktop:pt-10">
         <LabBackLink
-          href={`/lab#${item.id}`}
+          href="/lab"
           style={{ fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on' }}
         />
         <div className="flex w-full flex-col items-start gap-2">
