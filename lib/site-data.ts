@@ -63,6 +63,13 @@ export const featuredProjects: WorkItem[] = [
     video: "/framer/jiOX9NDC1kz2gebP03MFAtH7g.mp4",
   },
   {
+    title: "Admin Tools, Pairing and analytics",
+    blurb: "Designing admin tools for pairing and analytics",
+    href: "/admin-tools",
+    image: "/framer/DtVAO54lXTht18Sc1frKu0dpEUU.png",
+    video: "/framer/jiOX9NDC1kz2gebP03MFAtH7g.mp4",
+  },
+  {
     title: "Grabbit",
     blurb:
       "Raising the bar on how designers and developers organize their projects' creative files",
