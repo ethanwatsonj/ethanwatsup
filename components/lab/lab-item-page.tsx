@@ -8,9 +8,13 @@ import { labItemImages, type LabItem } from "@/lib/lab-data";
 
 function DetailVideo({
   src,
+  poster,
+  autoPlay = true,
   controls = true,
 }: {
   src: string;
+  poster?: string;
+  autoPlay?: boolean;
   controls?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -18,18 +22,19 @@ function DetailVideo({
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    void video.play().catch(() => {});
+    if (autoPlay) void video.play().catch(() => {});
     return () => {
       video.pause();
     };
-  }, [src]);
+  }, [src, autoPlay]);
 
   return (
     <video
       ref={ref}
       src={src}
+      poster={poster}
       className="h-auto w-full bg-neutral-100"
-      autoPlay
+      autoPlay={autoPlay}
       muted
       loop
       playsInline
@@ -58,7 +63,11 @@ function DetailMedia({ item }: { item: LabItem }) {
   if (item.video) {
     return (
       <div className="w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100">
-        <DetailVideo src={item.video} />
+        <DetailVideo
+          src={item.video}
+          poster={item.poster}
+          autoPlay={item.autoPlay}
+        />
       </div>
     );
   }

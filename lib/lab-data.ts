@@ -9,6 +9,8 @@ export type LabItem = {
   video?: string;
   videos?: readonly string[];
   poster?: string;
+  /** Set to false for videos that should wait for the visitor to press play. */
+  autoPlay?: boolean;
   image?: string;
   images?: readonly string[];
   imageAlt?: string;
@@ -26,6 +28,7 @@ export const labItems: LabItem[] = [
     body: "Introducing my design team to a new tool in Figma – Take an html page in a dev environment, bring that code into Figma, and we can now edit it from inside Figma.",
     video: "/lab/figma-code-layers-demo.mp4",
     poster: "/lab/figma-code-layers-preview.png",
+    autoPlay: false,
   },
   {
     id: "excitement-generator",
