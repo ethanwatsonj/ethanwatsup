@@ -11,16 +11,27 @@ const navClass =
   "px-1 py-0.5 font-mono text-nav text-ink-soft transition-colors hover:text-ink active:text-ink";
 
 /*
-  A small version of the home headline flicker. A black block types the new
-  text over the old text, one letter at a time, with the uneven rhythm of a
-  person typing: quick runs of letters, then a short pause.
+  A small version of the home headline flicker. Opening a page, a black block
+  types its title over the header links, with the uneven rhythm of a person
+  typing. Going back out, the block deletes the title from the end, then types
+  the links back in.
 */
-/** Aim for this in total. Long titles are typed faster per letter. */
-const TYPING_MS = 750;
-const MIN_KEY_MS = 24;
-const MAX_KEY_MS = 60;
+type Pace = { totalMs: number; minKeyMs: number; maxKeyMs: number };
+/** Aim for the total. Long titles go faster per letter, short ones slower. */
+const TITLE_PACE: Pace = { totalMs: 1150, minKeyMs: 38, maxKeyMs: 85 };
+const DELETE_PACE: Pace = { totalMs: 550, minKeyMs: 20, maxKeyMs: 45 };
+const LINKS_PACE: Pace = { totalMs: 600, minKeyMs: 38, maxKeyMs: 85 };
 /** How long the block rests on the last letter. */
-const REST_MS = 180;
+const REST_MS = 240;
+/** Beat before the first letter, so the eye gets there first. */
+const LEAD_MS = 120;
+/**
+ * Opening a page causes a few slow frames, which would swallow several letters
+ * at once. The typing waits for them instead, up to a limit, so that it still
+ * finishes on time on a device where every frame is slow.
+ */
+const SLOW_FRAME_MS = 32;
+const MAX_HELD_MS = 300;
 
 /**
  * The trail last shown by any header. The main site and the Lab each mount
@@ -28,21 +39,41 @@ const REST_MS = 180;
  */
 let lastTrail: Trail | null | undefined;
 
-type Cell = { span: HTMLElement; at: number; until: number };
+/** When a letter shows, and when the block sits on it. */
+type Cell = {
+  span: HTMLElement;
+  showAt: number;
+  hideAt: number;
+  blockAt: number;
+  blockUntil: number;
+};
 
 const between = (min: number, max: number) =>
   min + Math.random() * (max - min);
 
+/** Turn relative waits into moments, paced to suit how many there are. */
+function toTimes(waits: number[], start: number, pace: Pace) {
+  const count = Math.max(1, waits.length);
+  const keyMs = Math.min(
+    pace.maxKeyMs,
+    Math.max(pace.minKeyMs, pace.totalMs / count),
+  );
+  const total = waits.reduce((sum, wait) => sum + wait, 0) || 1;
+  const scale = (keyMs * count) / total;
+  const times = [start];
+  for (const wait of waits) times.push(times[times.length - 1]! + wait * scale);
+  return times;
+}
+
 /**
- * When the block reaches each letter position. `typed` holds the new text by
- * position, with gaps where there is nothing to type and old text is cleared.
+ * Waits between letter positions. `typed` holds the new text by position, with
+ * gaps where there is nothing to type.
  */
-function typingTimes(typed: Map<number, string>, lastColumn: number) {
+function typingWaits(typed: Map<number, string>, first: number, last: number) {
   let run = Math.round(between(2, 5));
   const waits: number[] = [];
-  for (let column = 1; column <= lastColumn; column++) {
-    const char = typed.get(column);
-    if (char === undefined) {
+  for (let column = first + 1; column <= last; column++) {
+    if (!typed.has(column)) {
       waits.push(0.4);
     } else if (typed.get(column - 1) === " ") {
       // Think for a moment before the next word.
@@ -54,29 +85,38 @@ function typingTimes(typed: Map<number, string>, lastColumn: number) {
       waits.push(between(0.3, 0.9));
     }
   }
-
-  const keyMs = Math.min(
-    MAX_KEY_MS,
-    Math.max(MIN_KEY_MS, TYPING_MS / Math.max(1, lastColumn)),
-  );
-  const total = waits.reduce((sum, wait) => sum + wait, 0) || 1;
-  const scale = (keyMs * waits.length) / total;
-  const times = [0];
-  for (const wait of waits) times.push(times[times.length - 1]! + wait * scale);
-  return times;
+  return waits;
 }
 
-function paintCell({ span, at, until }: Cell, elapsed: number) {
-  const boxed = elapsed >= at && elapsed < until;
+/** Delete from the end: one press, a beat, then a held key. */
+function planDeleting(spans: HTMLElement[]) {
+  const reversed = [...spans].reverse();
+  const waits = reversed.map((_, i) => (i === 0 ? 3 : between(0.6, 1.4)));
+  const times = toTimes(waits, LEAD_MS, DELETE_PACE);
+  const cells: Cell[] = reversed.map((span, i) => ({
+    span,
+    showAt: 0,
+    hideAt: times[i + 1]!,
+    blockAt: times[i]!,
+    blockUntil: times[i + 1]!,
+  }));
+  return { cells, end: times[times.length - 1]! };
+}
 
-  span.style.visibility = elapsed < at ? "hidden" : "";
-  span.style.backgroundColor = boxed ? "var(--color-black)" : "";
-  span.style.color = boxed ? "var(--color-white)" : "";
+function paintCell(cell: Cell, elapsed: number) {
+  const { style } = cell.span;
+  const shown = elapsed >= cell.showAt && elapsed < cell.hideAt;
+  const blocked = elapsed >= cell.blockAt && elapsed < cell.blockUntil;
+
+  style.visibility = shown ? "" : "hidden";
+  style.backgroundColor = blocked ? "var(--color-black)" : "";
+  style.color = blocked ? "var(--color-white)" : "";
 }
 
 function playTyping(
   incoming: HTMLElement,
   outgoing: HTMLElement,
+  goingBack: boolean,
   onDone: () => void,
 ) {
   let frame = 0;
@@ -110,39 +150,69 @@ function playTyping(
   const oldColumns = oldSpans.map((span) =>
     Math.max(0, Math.floor(column(span) - 1)),
   );
-  const times = typingTimes(
-    new Map(newSpans.map((span, i) => [newColumns[i]!, span.textContent ?? ""])),
-    Math.max(0, ...newColumns, ...oldColumns),
+
+  const deleting = goingBack ? planDeleting(oldSpans) : null;
+  const first = deleting ? (newColumns[0] ?? 0) : 0;
+  const last = Math.max(first, ...newColumns, ...(deleting ? [] : oldColumns));
+  const times = toTimes(
+    typingWaits(
+      new Map(
+        newSpans.map((span, i) => [newColumns[i]!, span.textContent ?? ""]),
+      ),
+      first,
+      last,
+    ),
+    deleting?.end ?? LEAD_MS,
+    deleting ? LINKS_PACE : TITLE_PACE,
   );
-  const typedEnd = times[times.length - 1]!;
+  const timeAt = (position: number) => times[position - first]!;
+  const typedEnd = timeAt(last);
   const end = typedEnd + REST_MS;
-  // The block waits on each letter until the next one is typed.
-  const cells: Cell[] = newSpans.map((span, i) => ({
-    span,
-    at: times[newColumns[i]!]!,
-    until: i + 1 < newSpans.length ? times[newColumns[i + 1]!]! : end,
-  }));
-  const oldCells = oldSpans.map((span, i) => ({
-    span,
-    until: times[oldColumns[i]!]!,
-  }));
-  const title = incoming.querySelector<HTMLElement>("[data-trail-title]");
+
+  const cells: Cell[] = [
+    ...newSpans.map((span, i) => ({
+      span,
+      showAt: timeAt(newColumns[i]!),
+      hideAt: Infinity,
+      blockAt: timeAt(newColumns[i]!),
+      // The block waits on each letter until the next one is typed.
+      blockUntil: i + 1 < newSpans.length ? timeAt(newColumns[i + 1]!) : end,
+    })),
+    ...(deleting?.cells ??
+      oldSpans.map((span, i) => ({
+        span,
+        showAt: 0,
+        hideAt: timeAt(oldColumns[i]!),
+        blockAt: Infinity,
+        blockUntil: Infinity,
+      }))),
+  ];
+  // The ellipsis of a cut title belongs to no letter, so it needs its own
+  // timing: last to arrive when typing, first to go when deleting.
+  const newTitle = incoming.querySelector<HTMLElement>("[data-trail-title]");
+  const oldTitle = outgoing.querySelector<HTMLElement>("[data-trail-title]");
+  const oldEnd = deleting?.end ?? typedEnd;
 
   const paint = (elapsed: number) => {
     for (const cell of cells) paintCell(cell, elapsed);
-    for (const { span, until } of oldCells) {
-      span.style.visibility = elapsed >= until ? "hidden" : "";
+    if (newTitle) {
+      newTitle.style.textOverflow = elapsed < typedEnd ? "clip" : "";
     }
-    // The ellipsis of a cut title belongs to no letter: hold it to the end of
-    // the typing, and drop the old one with the last of the old text.
-    if (title) title.style.textOverflow = elapsed < typedEnd ? "clip" : "";
-    if (elapsed >= typedEnd) outgoing.style.visibility = "hidden";
+    if (oldTitle && deleting) {
+      oldTitle.style.textOverflow = elapsed >= LEAD_MS ? "clip" : "";
+    }
+    if (elapsed >= oldEnd) outgoing.style.visibility = "hidden";
   };
 
-  let start: number | undefined;
+  let elapsed = 0;
+  let holdLeft = MAX_HELD_MS;
+  let previous: number | undefined;
   const tick = (now: number) => {
-    start ??= now;
-    const elapsed = now - start;
+    const passed = now - (previous ?? now);
+    const held = Math.min(Math.max(0, passed - SLOW_FRAME_MS), holdLeft);
+    holdLeft -= held;
+    elapsed += passed - held;
+    previous = now;
     paint(elapsed);
     if (elapsed >= end) onDone();
     else frame = requestAnimationFrame(tick);
@@ -221,7 +291,7 @@ export function HeaderTrail({ trail }: { trail: Trail | null }) {
 
   useLayoutEffect(() => {
     if (from === undefined || !incoming.current || !outgoing.current) return;
-    return playTyping(incoming.current, outgoing.current, () =>
+    return playTyping(incoming.current, outgoing.current, !href, () =>
       setFrom(undefined),
     );
   }, [from, href]);
