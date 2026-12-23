@@ -70,7 +70,7 @@ export function SplicedCaseVideo({
 
   return (
     <div
-      className={`flex w-full overflow-hidden bg-[#161616] ${rounded} ${className}`}
+      className={`flex w-full overflow-hidden bg-backdrop-dark ${rounded} ${className}`}
       style={{ aspectRatio: `${totalWidth} / ${height}` }}
     >
       {panes.map((pane, index) => (

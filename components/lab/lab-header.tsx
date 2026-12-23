@@ -14,10 +14,7 @@ import { getLabItem, labNeighbors } from "@/lib/lab-data";
 import { headerLinks } from "@/lib/site-data";
 
 const navClass =
-  "px-1 py-0.5 font-mono text-sm leading-[1.4] text-ink-soft transition-colors hover:text-ink active:text-ink";
-const navStyle = {
-  fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on',
-} as const;
+  "px-1 py-0.5 font-mono text-nav text-ink-soft transition-colors hover:text-ink active:text-ink";
 const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 function labSlugFromPath(pathname: string) {
@@ -119,7 +116,6 @@ function HeaderLink({
         target="_blank"
         rel="noreferrer"
         className={navClass}
-        style={navStyle}
       >
         {children}
       </a>
@@ -127,7 +123,7 @@ function HeaderLink({
   }
 
   return (
-    <Link href={href} className={navClass} style={navStyle}>
+    <Link href={href} className={navClass}>
       {children}
     </Link>
   );
@@ -145,7 +141,7 @@ function IconButton({
   children: ReactNode;
 }) {
   const className =
-    "flex size-7 items-center justify-center rounded-[6px] text-ink-soft transition-colors hover:bg-neutral-100 hover:text-ink";
+    "flex size-7 items-center justify-center rounded-sm text-ink-soft transition-colors hover:bg-neutral-100 hover:text-ink";
 
   if (disabled || !href) {
     return (
@@ -178,7 +174,7 @@ export function LabHeader() {
   return (
     <header className="flex w-full items-center justify-between gap-4 p-5">
       <div className="flex min-w-0 items-center justify-start gap-nav">
-        <Link href="/" className={`shrink-0 ${navClass}`} style={navStyle}>
+        <Link href="/" className={`shrink-0 ${navClass}`}>
           Ethan Watson
         </Link>
         <nav className="flex min-w-0 items-center justify-start gap-nav">
@@ -205,15 +201,13 @@ export function LabHeader() {
                   <span className="flex min-w-0 items-center gap-nav">
                     <span
                       aria-hidden
-                      className="font-mono text-sm leading-[1.4] text-neutral-400"
-                      style={navStyle}
+                      className="font-mono text-nav text-neutral-400"
                     >
                       /
                     </span>
                     <Link
                       href={`/lab/${item.id}`}
                       className={`${navClass} max-w-[min(52vw,28rem)] truncate`}
-                      style={navStyle}
                     >
                       {item.title}
                     </Link>

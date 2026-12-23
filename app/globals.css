@@ -24,6 +24,9 @@
 }
 
 @theme inline {
+  /* Only the palette below exists: Tailwind's default colors are switched off. */
+  --color-*: initial;
+
   /* ——— Neutral (10-step, Framer gray scale) ——— */
   --color-neutral-50: #fafafa; /* token-083732f2 */
   --color-neutral-100: #f2f2f2; /* token-372edcde */
@@ -97,25 +100,86 @@
   --color-green: #5ec46a; /* token-d696ff01 */
   --color-navy: #063a99; /* token-661aadd3 */
 
+  /* Accent for callouts in case studies (sits between orange-600 and 700) */
+  --color-accent: #de5501;
+
+  /* Quote cards: background + matching text. Amber's background is yellow-100. */
+  --color-quote-green: #dcffd1;
+  --color-quote-green-ink: #1d7500;
+  --color-quote-teal: #cffcf6;
+  --color-quote-teal-ink: #00806f;
+  --color-quote-amber-ink: #a66c00;
+
+  /* Backdrops matched to the footage they sit behind */
+  --color-backdrop-mint: #f3f9f8;
+  --color-backdrop-dark: #161616;
+
   /* ——— Typography (Google Fonts via next/font) ——— */
   --font-sans: var(--font-onest), "Onest", system-ui, sans-serif;
   --font-geist: var(--font-geist-sans), "Geist", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
-  --text-md: 1rem;
-  --text-md--line-height: calc(1.5 / 1);
+  /* Alternate glyphs that go with every use of the mono font */
+  --font-mono--font-feature-settings: "blwf" on, "cv09" on, "cv03" on;
+
+  /*
+    Text styles. Each text-* class sets size, line height and letter spacing,
+    plus weight where the style always has the same one.
+  */
+  --text-display: 2.25rem; /* home headline */
+  --text-display--line-height: 1.2;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 500;
+
+  --text-title: 2rem; /* page titles */
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.02em;
+
+  --text-heading: 1.5rem; /* section headings */
+  --text-heading--line-height: 1.25;
+  --text-heading--letter-spacing: -0.01em;
+
+  --text-stat: 1.5rem; /* case study facts and numbers */
+  --text-stat--line-height: 1.15;
+  --text-stat--letter-spacing: -0.015em;
+
+  --text-subheading: 1.375rem; /* card titles */
+  --text-subheading--line-height: 1.25;
+  --text-subheading--letter-spacing: -0.01em;
+  --text-subheading--font-weight: 500;
+
+  --text-prose: 1.125rem; /* long-form reading text */
+  --text-prose--line-height: 1.6;
+
+  --text-body: 1rem; /* supporting text */
+  --text-body--line-height: 1.5;
+  --text-body--letter-spacing: 0.02em;
+
+  --text-label: 1rem; /* buttons and small bold labels */
+  --text-label--line-height: 1.25;
+  --text-label--letter-spacing: 0.02em;
+  --text-label--font-weight: 600;
+
+  --text-caption: 0.875rem; /* mono captions and section nav */
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.02em;
+
+  --text-nav: 0.875rem; /* mono header, footer and back links */
+  --text-nav--line-height: 1.4;
 
   /* ——— Radii (Framer) ——— */
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 10px;
   --radius-xl: 16px;
+  --radius-media: 12px; /* Grabbit screenshots and video */
 
   /* ——— Layout (max-w-* via --container-*) ——— */
   --container-page: 1400px;
   --container-case: 1200px;
   --container-content: 1000px;
   /* Avoid --container-prose: Tailwind's built-in max-w-prose is 65ch and wins. */
-  --container-measure: 820px;
+  --container-measure: 810px; /* reading width */
+  --container-narrow: 480px; /* portraits, phone video, short intros */
   --spacing-pad: 40px;
   --spacing-pad-sm: 16px;
   --spacing-nav: 24px; /* between header items: name, links, breadcrumb */

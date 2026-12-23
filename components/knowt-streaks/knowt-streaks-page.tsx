@@ -14,15 +14,12 @@ import {
 } from "@/lib/knowt-streaks-data";
 
 /** Framer case-study measure is 810px; token measure is 820 — match Framer. */
-const measure = "w-full max-w-[810px]";
-const prose = "font-sans text-lg font-normal leading-[1.6] text-ink-soft";
+const measure = "w-full max-w-measure";
+const prose = "font-sans text-prose font-normal text-ink-soft";
 const heading =
-  "font-sans text-2xl font-normal leading-[1.25] tracking-[-0.01em] text-ink";
+  "font-sans text-heading font-normal text-ink";
 const label =
-  "font-sans text-base font-semibold leading-[1.25] tracking-[0.02em]";
-const monoFeatures = {
-  fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on',
-} as const;
+  "font-sans text-label";
 
 function SectionBlock({
   title,
@@ -52,7 +49,7 @@ function PhoneVideo({
       className={
         framed
           ? "h-full w-auto max-w-full"
-          : "h-auto w-full max-w-[406px]"
+          : "h-auto w-full max-w-narrow"
       }
       autoPlay
       muted
@@ -64,14 +61,14 @@ function PhoneVideo({
 
   if (!framed) {
     return (
-      <div className="mx-auto w-full max-w-[406px] overflow-hidden rounded-sm border border-neutral-200 bg-[#f3f9f8]">
+      <div className="mx-auto w-full max-w-narrow overflow-hidden rounded-sm border border-neutral-200 bg-backdrop-mint">
         {video}
       </div>
     );
   }
 
   return (
-    <div className="flex aspect-[1.42596] w-full items-center justify-center overflow-hidden rounded-sm border border-neutral-200 bg-[#f3f9f8] py-4">
+    <div className="flex aspect-[1.42596] w-full items-center justify-center overflow-hidden rounded-sm border border-neutral-200 bg-backdrop-mint py-4">
       {video}
     </div>
   );
@@ -87,7 +84,7 @@ export function KnowtStreaksPage() {
             className="flex w-full scroll-mt-24 flex-col items-start gap-6"
           >
             <div className={`flex flex-col items-start gap-3 ${measure}`}>
-              <h1 className="font-sans text-[2rem] font-normal leading-[1.15] tracking-[-0.02em] text-ink">
+              <h1 className="font-sans text-title font-normal text-ink">
                 {knowtStreaksMeta.title}
               </h1>
               <p className={prose}>{knowtStreaksMeta.summary}</p>
@@ -100,14 +97,12 @@ export function KnowtStreaksPage() {
                   className="flex min-w-[8rem] flex-col gap-1.5"
                 >
                   <p
-                    className="font-sans text-2xl font-normal leading-[1.15] tracking-[-0.015em] text-ink"
-                    style={monoFeatures}
+                    className="font-sans text-stat font-normal text-ink"
                   >
                     {stat.value}
                   </p>
                   <p
-                    className="font-sans text-base leading-[1.5] tracking-[0.02em] text-ink-muted"
-                    style={monoFeatures}
+                    className="font-sans text-body text-ink-muted"
                   >
                     {stat.label}
                   </p>

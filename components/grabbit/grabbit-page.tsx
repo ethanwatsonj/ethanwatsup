@@ -13,16 +13,13 @@ import {
   iosSection,
 } from "@/lib/grabbit-data";
 
-const prose = "font-sans text-lg font-normal leading-[1.6] text-ink-soft";
+const prose = "font-sans text-prose font-normal text-ink-soft";
 const sectionHeading =
-  "font-sans text-2xl font-medium leading-[1.25] tracking-[-0.01em] text-ink";
+  "font-sans text-heading font-medium text-ink";
 const cardHeading =
-  "font-sans text-[1.375rem] font-medium leading-[1.25] tracking-[-0.01em] text-ink";
+  "font-sans text-subheading text-ink";
 const monthLabel =
-  "font-mono text-sm leading-[1.4] tracking-[0.02em] text-ink-muted";
-const monoFeatures = {
-  fontFeatureSettings: '"blwf" on, "cv09" on, "cv03" on',
-} as const;
+  "font-mono text-caption text-ink-muted";
 
 export function GrabbitPage() {
   return (
@@ -31,12 +28,12 @@ export function GrabbitPage() {
         <main className="flex w-full flex-col gap-9 px-5 pb-16 pt-10 tablet:gap-14 tablet:px-10 tablet:py-6 desktop:gap-14 desktop:pb-16 desktop:pt-6">
           {/* Hero */}
           <section className="flex w-full flex-col items-start gap-6 p-0 desktop:py-10">
-            <h1 className="w-full text-start font-sans text-[2rem] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
+            <h1 className="w-full text-start font-sans text-title font-medium text-ink">
               {grabbitMeta.title}
             </h1>
 
             <p
-              className={`${prose} w-full max-w-[480px] text-start text-ink-muted`}
+              className={`${prose} w-full max-w-narrow text-start text-ink-muted`}
             >
               {grabbitMeta.summary}
             </p>
@@ -46,7 +43,7 @@ export function GrabbitPage() {
                 href={grabbitMeta.downloadHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center justify-center rounded-sm bg-ink px-4 py-3 font-sans text-base font-semibold leading-[1.25] tracking-[0.02em] text-paper-soft transition-colors hover:bg-ink-strong"
+                className="inline-flex shrink-0 items-center justify-center rounded-sm bg-ink px-4 py-3 font-sans text-label text-paper-soft transition-colors hover:bg-ink-strong"
               >
                 {grabbitMeta.downloadLabel}
               </a>
@@ -54,7 +51,7 @@ export function GrabbitPage() {
                 href={grabbitMeta.followHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center justify-center font-sans text-lg leading-[1.6] text-blue-500 underline"
+                className="inline-flex shrink-0 items-center justify-center font-sans text-prose text-blue-500 underline"
               >
                 {grabbitMeta.followLabel}
               </a>
@@ -79,7 +76,7 @@ export function GrabbitPage() {
                   alt={card.title}
                   width={card.width}
                   height={card.height}
-                  rounded="rounded-[12px]"
+                  rounded="rounded-media"
                 />
               </article>
             ))}
@@ -92,7 +89,7 @@ export function GrabbitPage() {
                 id="december-2026"
                 className="flex w-full scroll-mt-24 flex-col items-start gap-4"
               >
-                <p className={monthLabel} style={monoFeatures}>
+                <p className={monthLabel}>
                   December 2026
                 </p>
 
@@ -115,7 +112,7 @@ export function GrabbitPage() {
                         rounded="rounded-md"
                         className="border border-neutral-200 bg-black"
                       />
-                      <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-[#f5f5f5] p-3">
+                      <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 p-3">
                         <SplicedCaseVideo
                           src={fileSuggestionSection.after.src}
                           sourceWidth={fileSuggestionSection.after.topCrop.sourceWidth}
@@ -126,13 +123,13 @@ export function GrabbitPage() {
                           rounded="rounded-md"
                         />
                       </div>
-                      <figcaption className={monthLabel} style={monoFeatures}>
+                      <figcaption className={monthLabel}>
                         {fileSuggestionSection.after.label}
                       </figcaption>
                     </figure>
 
                     <figure className="flex min-w-0 flex-col gap-2">
-                      <div className="flex min-h-[140px] flex-1 items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-[#f5f5f5] p-3">
+                      <div className="flex min-h-[140px] flex-1 items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 p-3">
                         <Image
                           src={fileSuggestionSection.before.src}
                           alt={fileSuggestionSection.before.alt}
@@ -142,7 +139,7 @@ export function GrabbitPage() {
                           sizes="(min-width: 810px) 50vw, calc(100vw - 32px)"
                         />
                       </div>
-                      <figcaption className={monthLabel} style={monoFeatures}>
+                      <figcaption className={monthLabel}>
                         {fileSuggestionSection.before.label}
                       </figcaption>
                     </figure>
@@ -155,7 +152,7 @@ export function GrabbitPage() {
                 id="october-2026"
                 className="flex w-full scroll-mt-24 flex-col items-start gap-4"
               >
-                <p className={monthLabel} style={monoFeatures}>
+                <p className={monthLabel}>
                   October 2026
                 </p>
 
@@ -172,7 +169,7 @@ export function GrabbitPage() {
                   <div className="w-px max-w-[280px] flex-1">
                     <CaseVideo
                       src={iosSection.video}
-                      rounded="rounded-[32px]"
+                      rounded="rounded-4xl"
                       className="aspect-[230/500]"
                       objectCover
                     />
@@ -185,7 +182,7 @@ export function GrabbitPage() {
                 id="summer-2026"
                 className="flex w-full scroll-mt-24 flex-col items-start gap-4"
               >
-                <p className={monthLabel} style={monoFeatures}>
+                <p className={monthLabel}>
                   Summer 2026
                 </p>
 
