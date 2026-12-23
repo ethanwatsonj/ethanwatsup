@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   useCallback,
   useEffect,
@@ -10,10 +11,12 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
-import { labItemHasModal, labItems, type LabItem } from "@/lib/lab-data";
-
-const caption =
-  "mt-2 text-center font-sans text-[0.8125rem] leading-[1.35] text-ink-muted";
+import {
+  labItemHasModal,
+  labItemImages,
+  labItems,
+  type LabItem,
+} from "@/lib/lab-data";
 
 function PreviewVideo({
   src,
@@ -39,36 +42,57 @@ function PreviewVideo({
 }
 
 function BlockPreview({ item }: { item: LabItem }) {
-  if (item.videos?.length) {
+  if (item.poster) {
     return (
-      <div className="absolute inset-0 grid grid-rows-3 bg-black">
-        {item.videos.map((src) => (
-          <div key={src} className="relative overflow-hidden">
-            <PreviewVideo src={src} />
-          </div>
-        ))}
-      </div>
+      <Image
+        src={item.poster}
+        alt=""
+        fill
+        className="object-cover"
+        sizes="(min-width: 1000px) 360px, (min-width: 810px) 45vw, 50vw"
+        unoptimized
+      />
     );
+  }
+
+  if (item.videos?.[0]) {
+    return <PreviewVideo src={item.videos[0]} fit={item.previewFit} />;
   }
 
   if (item.video) {
     return <PreviewVideo src={item.video} fit={item.previewFit} />;
   }
 
-  if (item.image) {
+  const images = labItemImages(item);
+  if (images.length === 1 && item.previewFit !== "contain") {
     return (
       <Image
-        src={item.image}
+        src={images[0]}
         alt=""
         fill
-        className={
-          item.previewFit === "contain"
-            ? "object-contain p-3 tablet:p-4"
-            : "object-cover"
-        }
+        className="object-cover"
         sizes="(min-width: 1000px) 360px, (min-width: 810px) 45vw, 50vw"
         unoptimized
       />
+    );
+  }
+
+  if (images.length) {
+    return (
+      <div className="absolute inset-0 flex items-stretch justify-center gap-2 bg-neutral-100 p-3 tablet:gap-3 tablet:p-4">
+        {images.map((src) => (
+          <div key={src} className="relative h-full min-w-0 flex-1">
+            <Image
+              src={src}
+              alt=""
+              fill
+              className="object-contain"
+              sizes="(min-width: 1000px) 180px, (min-width: 810px) 22vw, 25vw"
+              unoptimized
+            />
+          </div>
+        ))}
+      </div>
     );
   }
 
@@ -119,16 +143,35 @@ function ModalMedia({ item }: { item: LabItem }) {
     );
   }
 
-  if (item.image) {
+  const images = labItemImages(item);
+  if (images.length) {
+    if (images.length === 1) {
+      return (
+        <Image
+          src={images[0]}
+          alt={item.imageAlt ?? item.title}
+          width={item.imageWidth ?? 1024}
+          height={item.imageHeight ?? 1024}
+          className="h-auto w-full"
+          unoptimized
+        />
+      );
+    }
+
     return (
-      <Image
-        src={item.image}
-        alt={item.imageAlt ?? item.title}
-        width={item.imageWidth ?? 1024}
-        height={item.imageHeight ?? 1024}
-        className="h-auto w-full"
-        unoptimized
-      />
+      <div className="grid grid-cols-2 gap-3 rounded-sm bg-neutral-100 p-3 tablet:gap-4 tablet:p-4">
+        {images.map((src, index) => (
+          <Image
+            key={src}
+            src={src}
+            alt={item.imageAlts?.[index] ?? item.title}
+            width={item.imageWidth ?? 281}
+            height={item.imageHeight ?? 612}
+            className="h-auto w-full"
+            unoptimized
+          />
+        ))}
+      </div>
     );
   }
 
@@ -142,7 +185,10 @@ export function LabGrid() {
   const titleId = useId();
   const openItem = labItems.find((item) => item.id === openId) ?? null;
   const mediaModal = Boolean(
-    openItem && (openItem.video || openItem.videos?.length || openItem.image),
+    openItem &&
+      (openItem.video ||
+        openItem.videos?.length ||
+        labItemImages(openItem).length),
   );
 
   const close = useCallback(() => {
@@ -173,12 +219,20 @@ export function LabGrid() {
       <ul className="grid w-full grid-cols-2 gap-3.5 tablet:gap-5 desktop:grid-cols-3 desktop:gap-5">
         {labItems.map((item) => {
           const hasModal = labItemHasModal(item);
-          const hasMedia = Boolean(item.video || item.videos?.length || item.image);
-          const blockClass = `relative aspect-square w-full overflow-hidden border border-neutral-200 bg-white transition-colors ${
-            hasModal ? "cursor-pointer hover:border-neutral-400" : ""
+          const hasMedia = Boolean(
+            item.video || item.videos?.length || labItemImages(item).length,
+          );
+          const isInteractive = hasModal || Boolean(item.href);
+          const blockClass = `relative aspect-[3/2] w-full overflow-hidden border border-neutral-200 bg-white transition-colors ${
+            isInteractive ? "cursor-pointer hover:border-neutral-400" : ""
           } ${hasMedia ? "bg-neutral-100" : ""}`;
 
-          const block = hasModal ? (
+          const block = item.href ? (
+            <Link href={item.href} className={`${blockClass} block`}>
+              <BlockPreview item={item} />
+              <span className="sr-only">{item.title}</span>
+            </Link>
+          ) : hasModal ? (
             <button
               type="button"
               className={blockClass}
@@ -197,12 +251,7 @@ export function LabGrid() {
             </div>
           );
 
-          return (
-            <li key={item.id} className="flex flex-col">
-              {block}
-              <p className={caption}>{item.title}</p>
-            </li>
-          );
+          return <li key={item.id}>{block}</li>;
         })}
       </ul>
 

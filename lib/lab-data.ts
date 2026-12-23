@@ -8,11 +8,15 @@ export type LabItem = {
   body?: string;
   video?: string;
   videos?: readonly string[];
+  poster?: string;
   image?: string;
+  images?: readonly string[];
   imageAlt?: string;
+  imageAlts?: readonly string[];
   imageWidth?: number;
   imageHeight?: number;
   previewFit?: "cover" | "contain";
+  href?: string;
   /** When false, the block stays on the grid and does not open a modal. */
   modal?: boolean;
 };
@@ -23,6 +27,7 @@ export const labItems: LabItem[] = [
     title: "Figma Code Layers",
     body: "Introducing my design team to a new tool in Figma – Take an html page in a dev environment, bring that code into Figma, and we can now edit it from inside Figma.",
     video: "/lab/figma-code-layers-demo.mp4",
+    poster: "/lab/figma-code-layers-preview.png",
     modal: true,
   },
   {
@@ -50,7 +55,35 @@ export const labItems: LabItem[] = [
     imageAlt: "Weight Up iMessage screens showing a shared workout",
     imageWidth: 1024,
     imageHeight: 997,
+    previewFit: "contain",
     modal: true,
+  },
+  {
+    id: "shorts-blocker",
+    title: "Shorts Blocker",
+    body: "Hide YouTube Shorts in Safari. Regular videos keep playing.",
+    images: [
+      "/lab/shorts-blocker-settings.jpg",
+      "/lab/shorts-blocker-blocked.jpg",
+    ],
+    imageAlts: [
+      "Shorts Blocker setup screen in Safari",
+      "YouTube Shorts blocked screen in Safari",
+    ],
+    imageWidth: 281,
+    imageHeight: 612,
+    modal: true,
+  },
+  {
+    id: "knowt-streaks",
+    title: "Knowt Streaks",
+    body: "Motivating learners to maintain consistent study habits",
+    image: "/framer/3PAnngtYzBgi3ns5XV1mQabE.png",
+    imageAlt: "Knowt Streaks screens for home, streak progress, and goals",
+    imageWidth: 2400,
+    imageHeight: 1350,
+    href: "/knowt-streaks",
+    modal: false,
   },
   {
     id: "usaid-myplan",
@@ -124,5 +157,11 @@ export const labItems: LabItem[] = [
 ];
 
 export function labItemHasModal(item: LabItem) {
-  return item.modal !== false;
+  return item.modal !== false && !item.href;
+}
+
+export function labItemImages(item: LabItem) {
+  if (item.images?.length) return item.images;
+  if (item.image) return [item.image];
+  return [];
 }
