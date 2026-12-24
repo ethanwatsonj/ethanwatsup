@@ -237,8 +237,8 @@ export const labItems: LabItem[] = [
   },
   {
     id: "habit-master",
-    title: "Habit Master",
-    body: "Track daily habits, log them by voice, and compete with friends.",
+    title: "F3 Habit Master",
+    body: "Track daily habits, month long goals, and compete with friends. This one felt particularly good. I introduced Claude to my dad and helped him put this together for him and his workout group. Using Claude, xCode, and Supabase",
     video: "/lab/habit-master.mp4",
     poster: "/lab/habit-master.jpg",
   },
