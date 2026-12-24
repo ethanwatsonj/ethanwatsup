@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
 import { LabItemPage } from "@/components/lab/lab-item-page";
+import { PmelCaseStudy } from "@/components/lab/pmel-case-study";
 import {
   getLabItem,
   labPageItems,
@@ -40,5 +41,9 @@ export default async function LabItem({
   if (!item) notFound();
   if (item.href) redirect(item.href);
 
-  return <LabItemPage item={item} />;
+  return (
+    <LabItemPage item={item}>
+      {item.id === "pmel" ? <PmelCaseStudy /> : null}
+    </LabItemPage>
+  );
 }
