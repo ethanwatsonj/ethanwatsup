@@ -1,8 +1,8 @@
 export const aiReaderMeta = {
   title: "AI Reader in Smartbook",
-  role: "Product Designer • AI PM, 2 Developers • 2026",
+  role: "Product Designer • AI PM, 2 Developers • Fall 2025",
   logo: "/framer/734Lrh7K4miVgm5nTGrwJSGY40.png",
-  summaryBefore: "At the start of 2026, I led design for a gen-AI study tool to give underserved students personalized learning. Today, it accounts for",
+  summaryBefore: "I led design for a gen-AI study tool to give underserved students personalized learning. Today, it accounts for",
   summaryEmphasis: "91% of AI Reader's usage",
   summaryAfter: "in McGraw Hill products.",
   heroVideo: "/framer/skMxBIxsWj2wCN1Z7xxmTy3eFZQ.mp4",
@@ -13,7 +13,7 @@ export const aiReaderMeta = {
 export const heroStats = [
   {
     value: "52M interactions from 2.3M+ students since launch",
-    label: "Feature Adoption",
+    label: "Feature adoption",
   },
   {
     value: "Spend 2.12x more time on their assignments",
