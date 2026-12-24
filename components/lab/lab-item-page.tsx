@@ -140,6 +140,11 @@ export function LabItemPage({ item }: { item: LabItem }) {
           ) : null}
         </div>
         <DetailMedia item={item} />
+        {item.pageVideo ? (
+          <div className="w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100">
+            <DetailVideo src={item.pageVideo} poster={item.pageVideoPoster} />
+          </div>
+        ) : null}
       </main>
     </div>
   );

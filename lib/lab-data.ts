@@ -11,6 +11,9 @@ export type LabItem = {
   poster?: string;
   /** Set to false for videos that should wait for the visitor to press play. */
   autoPlay?: boolean;
+  /** Shown under the other media on the item's own page, not on the Lab grid. */
+  pageVideo?: string;
+  pageVideoPoster?: string;
   image?: string;
   images?: readonly string[];
   imageAlt?: string;
@@ -61,6 +64,8 @@ export const labItems: LabItem[] = [
     imageWidth: 1024,
     imageHeight: 997,
     previewFit: "contain",
+    pageVideo: "/lab/weight-up.mp4",
+    pageVideoPoster: "/lab/weight-up-video.jpg",
     repoHref: "https://github.com/ethanwatsonj/up-lifting",
   },
   {
