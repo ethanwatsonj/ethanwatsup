@@ -48,7 +48,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "excitement-generator",
-    title: "Introducing new badges for a self-service platform",
+    title: "Introducing new badges and new onboarding",
     videos: [
       "/lab/cred-anim-1.mp4",
       "/lab/cred-anim-2.mp4",
