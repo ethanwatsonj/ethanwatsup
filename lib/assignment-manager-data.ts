@@ -3,7 +3,7 @@ export const assignmentManagerMeta = {
   role: "Product Designer • PM, 4 Developers • Fall 2025",
   logo: "/framer/734Lrh7K4miVgm5nTGrwJSGY40.png",
   summary:
-    "For 40,000+ faculty each semester, customer specialists were the only way to manage 6M+ student assignments. I led the Assignment Manager redesign, from the architecture down to the interactions, so that they can edit and organize on their own.",
+    "For 40,000+ faculty, customer specialists were the only way to manage 6M+ student assignments. I designed Assignment Manager, from the architecture down to the interactions, so that they can edit and organize on their own.",
   prototypeHref: "https://assignment-manager-vert.vercel.app",
   heroVideo: "/framer/yaexSGAntoPom2rO3JZHRQSgCnc.mp4",
 };

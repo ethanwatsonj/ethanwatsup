@@ -174,13 +174,13 @@ export function AssignmentManagerPage() {
               >
                 <SectionBlock title="Instructors hit two walls: finding features and using them">
                   <p className={`${prose} ${measure}`}>
-                    Customer specialists I spoke with shared similar stories
-                    about instructors most often{" "}
+                    The customer specialists I talked to all mentioned how
+                    instructors often{" "}
                     <strong className="font-semibold text-ink-soft">
-                      needing help
+                      needed help
                     </strong>{" "}
-                    on already available features, and the analytics backed them
-                    up. When I tasked instructors (n=10), I uncovered the ones
+                    with already available features, and the analytics backed
+                    them up. When I tasked instructors (n=10), I uncovered the ones
                     they struggled most on.
                   </p>
 
