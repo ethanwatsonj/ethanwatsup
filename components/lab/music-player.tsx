@@ -1,7 +1,7 @@
 "use client";
 
 import { PauseIcon, PlayIcon } from "@radix-ui/react-icons";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 
 import { tracks, type Track } from "@/lib/music-data";
 
@@ -10,16 +10,30 @@ function formatTime(seconds: number) {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
 }
 
-/** One path holding every bar, in a box one unit wide per bar and 100 high. */
-function barsPath(levels: readonly number[]) {
-  return levels
-    .map((level, index) => {
+// Matches the w-1 bars and gap-0.5 below.
+const BAR_WIDTH = 4;
+const BAR_GAP = 2;
+
+/** Averages the levels down to one per bar, so bars keep their size at any width. */
+function levelsFor(levels: readonly number[], count: number) {
+  return Array.from({ length: count }, (_, index) => {
+    const part = levels.slice(
+      Math.floor((index * levels.length) / count),
+      Math.ceil(((index + 1) * levels.length) / count),
+    );
+    return part.reduce((sum, level) => sum + level, 0) / part.length;
+  });
+}
+
+function Bars({ levels, color }: { levels: readonly number[]; color: string }) {
+  return levels.map((level, index) => (
+    <span
+      key={index}
+      className={`min-h-1 w-1 shrink-0 rounded-xs ${color}`}
       // Squared to make the quiet and loud parts stand apart.
-      const height = Math.max(2, level ** 2 / 100);
-      const top = (100 - height) / 2;
-      return `M${index + 0.3} ${top.toFixed(1)}h0.4v${height.toFixed(1)}h-0.4z`;
-    })
-    .join("");
+      style={{ height: `${level ** 2 / 100}%` }}
+    />
+  ));
 }
 
 function Waveform({
@@ -36,8 +50,21 @@ function Waveform({
   onSeek: (seconds: number) => void;
 }) {
   const { levels, duration } = track;
-  const playedRef = useRef<SVGSVGElement>(null);
-  const bars = barsPath(levels);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const playedRef = useRef<HTMLDivElement>(null);
+  const [barCount, setBarCount] = useState(0);
+  const bars = useMemo(() => levelsFor(levels, barCount), [levels, barCount]);
+
+  // Wider screens get more bars, not wider gaps.
+  useEffect(() => {
+    if (!boxRef.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const { width } = entry.contentRect;
+      setBarCount(Math.floor((width + BAR_GAP) / (BAR_WIDTH + BAR_GAP)));
+    });
+    observer.observe(boxRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   // The browser reports the time only about four times a second, so while playing
   // this reads it every frame to fill the bars smoothly from left to right.
@@ -56,24 +83,23 @@ function Waveform({
   }, [audioRef, duration, playing, time]);
 
   return (
-    <div className="relative h-10 min-w-0 flex-1 rounded-xs has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-link">
-      <svg
+    <div
+      ref={boxRef}
+      className="relative h-10 min-w-0 flex-1 rounded-xs has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-link"
+    >
+      <div
         aria-hidden
-        viewBox={`0 0 ${levels.length} 100`}
-        preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full fill-neutral-400"
+        className="absolute inset-y-0 left-0 flex items-center gap-0.5"
       >
-        <path d={bars} />
-      </svg>
-      <svg
+        <Bars levels={bars} color="bg-neutral-400" />
+      </div>
+      <div
         ref={playedRef}
         aria-hidden
-        viewBox={`0 0 ${levels.length} 100`}
-        preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full fill-ink [clip-path:inset(0_100%_0_0)]"
+        className="absolute inset-y-0 left-0 flex items-center gap-0.5 [clip-path:inset(0_100%_0_0)]"
       >
-        <path d={bars} />
-      </svg>
+        <Bars levels={bars} color="bg-ink" />
+      </div>
       <input
         type="range"
         aria-label={`Position in ${track.title}`}
