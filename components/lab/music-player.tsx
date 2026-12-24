@@ -152,7 +152,7 @@ export function MusicPlayer() {
           type="button"
           aria-label={playing ? "Pause" : "Play"}
           onClick={toggle}
-          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-sm bg-ink text-paper-soft transition-colors hover:bg-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-sm bg-paper-muted text-ink-soft transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
         >
           {playing ? <PauseIcon /> : <PlayIcon />}
         </button>

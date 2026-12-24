@@ -147,7 +147,7 @@ export function AssignmentManagerPage() {
               href={assignmentManagerMeta.prototypeHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-sm bg-ink px-4 py-3 font-sans text-label text-paper-soft transition-colors hover:bg-ink-strong"
+              className="inline-flex items-center justify-center rounded-sm bg-paper-muted px-4 py-3 font-sans text-label text-ink-soft transition-colors hover:bg-neutral-200"
             >
               Try Live Prototype
             </a>
