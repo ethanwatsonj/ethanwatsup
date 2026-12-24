@@ -155,7 +155,7 @@ function LinkButton({ href, children }: { href: string; children: ReactNode }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center justify-center rounded-sm bg-paper-muted px-4 py-3 font-sans text-label text-ink transition-colors hover:bg-neutral-200"
+      className="relative inline-flex items-center justify-center rounded-sm bg-paper-muted px-4 py-2.5 font-sans text-label text-ink transition-colors hover:bg-neutral-200 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5"
     >
       {children}
     </a>
