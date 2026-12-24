@@ -27,15 +27,18 @@ type Drop = {
   trail: number;
 };
 
+// Grays stay close to the home page clouds, which run from 240 to 247
 const LAYERS: Layer[] = [
-  { perColumn: 0.6, shade: 200, alpha: 0.5, speed: 9, bar: [1, 1], trail: [0, 2] },
-  { perColumn: 0.4, shade: 165, alpha: 0.5, speed: 14, bar: [2, 4], trail: [1, 3] },
-  { perColumn: 0.16, shade: 115, alpha: 0.55, speed: 20, bar: [3, 6], trail: [2, 5] },
+  { perColumn: 0.14, shade: 240, alpha: 0.9, speed: 4.5, bar: [1, 1], trail: [0, 2] },
+  { perColumn: 0.09, shade: 234, alpha: 0.9, speed: 7, bar: [2, 3], trail: [1, 3] },
+  { perColumn: 0.035, shade: 224, alpha: 0.9, speed: 10, bar: [2, 4], trail: [2, 4] },
 ];
 
-const CLOUD_ROWS = 7; // how far the storm cloud hangs down, on average
-const CLOUD_SHADE = 218; // light enough to read the header links on
-const GATHER_ROWS = 9; // drops reach full strength by here, clear of the header links
+const CLOUD_ROWS = 3; // how far the cloud hangs down, on average; it breaks into patches
+const CLOUD_REACH = 9; // the lowest row it can touch
+const CLOUD_SHADE = 240;
+const DROP_INSET = 1; // loose drops look bigger than packed cloud squares, so they are 6px, not 8
+const GATHER_ROWS = 6; // drops reach full strength by here, clear of the header links
 
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 const wholeBetween = (min: number, max: number) =>
@@ -91,22 +94,23 @@ export function startRainCanvas(canvas: HTMLCanvasElement) {
         const color = (a: number) =>
           `rgba(${layer.shade}, ${layer.shade}, ${layer.shade}, ${a})`;
 
-        paintCell(ctx, col, top, color(alpha), bar);
+        paintCell(ctx, col, top, color(alpha), bar, DROP_INSET);
         for (let i = 1; i <= trail; i++) {
-          paintCell(ctx, col, top - i, color(alpha * (1 - i / (trail + 1)) * 0.7));
+          const faded = alpha * (1 - i / (trail + 1)) * 0.7;
+          paintCell(ctx, col, top - i, color(faded), 1, DROP_INSET);
         }
       });
 
       // The cloud goes over the drops, so they appear to fall out of it
-      for (let row = 0; row < CLOUD_ROWS * 2; row++) {
+      for (let row = 0; row < CLOUD_REACH; row++) {
         for (let col = 0; col < cols; col++) {
-          const billow = noise2(X, col * 0.07 + time * 0.1, 4.7) * 6;
-          const ragged = noise2(X, col * 0.3 + time * 0.25, row * 0.3) * 2.5;
+          const billow = noise2(X, col * 0.05 + time * 0.08, 4.7) * 8;
+          const ragged = noise2(X, col * 0.3 + time * 0.15, row * 0.3) * 2;
           const depth = (CLOUD_ROWS + billow + ragged - row) / CLOUD_ROWS;
           if (depth <= 0) continue;
           const shade = Math.round(
-            CLOUD_SHADE + 24 * (1 - Math.min(1, depth)) +
-              noise2(X, col * 0.35 + time * 0.3, row * 0.35) * 12,
+            CLOUD_SHADE + 7 * (1 - Math.min(1, depth)) +
+              noise2(X, col * 0.35 + time * 0.15, row * 0.35) * 4,
           );
           paintCell(ctx, col, row, `rgba(${shade}, ${shade}, ${shade}, ${soft(depth)})`);
         }

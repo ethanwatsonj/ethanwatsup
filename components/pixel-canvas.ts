@@ -50,16 +50,25 @@ export function noise2(X: Uint8Array, x: number, y: number) {
   );
 }
 
-/** Fills one grid cell, or a solid bar of several rows when `span` is above 1. */
+/**
+ * Fills one grid cell, or a solid bar of several rows when `span` is above 1.
+ * `inset` shrinks it on every side, in pixels.
+ */
 export function paintCell(
   ctx: CanvasRenderingContext2D,
   col: number,
   row: number,
   color: string,
   span = 1,
+  inset = 0,
 ) {
   ctx.fillStyle = color;
-  ctx.fillRect(col * STEP, row * STEP, CELL, span * STEP - (STEP - CELL));
+  ctx.fillRect(
+    col * STEP + inset,
+    row * STEP + inset,
+    CELL - inset * 2,
+    span * STEP - (STEP - CELL) - inset * 2,
+  );
 }
 
 export type PixelFrame = {
