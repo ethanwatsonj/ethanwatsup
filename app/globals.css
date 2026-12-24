@@ -229,7 +229,40 @@ body {
   }
 }
 
+/*
+  Lab page dome. A meridian's width follows a sine as the globe turns, and this
+  curve is that sine, so the lines slow down toward the edges like a real sphere.
+*/
+.dome path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 0.75px;
+}
+
+.dome-meridian {
+  animation: dome-turn cubic-bezier(0.3642, 0, 0.6358, 1) infinite;
+}
+
+@keyframes dome-turn {
+  from {
+    transform: scaleX(-1);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Every other line on phones, where the full set crowds together */
+@media (width < 810px) {
+  .dome-meridian:nth-of-type(even) {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .dome-meridian {
+    animation-play-state: paused;
+  }
+
   header * {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
