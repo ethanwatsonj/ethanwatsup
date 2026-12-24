@@ -160,14 +160,53 @@ function sample(
   return shadeColor(X, amount, col, row);
 }
 
-export function startCloudCanvas(canvas: HTMLCanvasElement) {
-  const X = makePerm();
-  return startPixelCanvas(canvas, (ctx, { cols, rows, time }) => {
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < cols; col++) {
-        const color = sample(X, col, row, time, rows, cols);
-        if (color) paintCell(ctx, col, row, color);
-      }
+type CloudScene = { X: Uint8Array; time: number; rows: number };
+
+/** The clouds as they were when the home page was last left. */
+let lastScene: (CloudScene & { leftAt: number }) | null = null;
+
+/**
+ * The home page's clouds, if the visitor left it for this page just now. The
+ * window is wide because a slow page in development can take a while to start.
+ */
+export function cloudsJustLeft() {
+  return lastScene && performance.now() - lastScene.leftAt < 1500
+    ? lastScene
+    : null;
+}
+
+/**
+ * Draws the clouds, raised by `lift` rows. Raised clouds carry their soft bottom
+ * edge with them, in place of the page's fade that they rise out of.
+ */
+export function drawClouds(
+  ctx: CanvasRenderingContext2D,
+  { X, time, rows }: CloudScene,
+  cols: number,
+  lift = 0,
+) {
+  const alpha = ctx.globalAlpha;
+  for (let row = 0; row < rows - lift; row++) {
+    if (lift > 0) {
+      ctx.globalAlpha = alpha * Math.min(1, (rows - row - lift) / (rows * 0.2));
     }
+    for (let col = 0; col < cols; col++) {
+      const color = sample(X, col, row + lift, time, rows, cols);
+      if (color) paintCell(ctx, col, row, color);
+    }
+  }
+  ctx.globalAlpha = alpha;
+}
+
+export function startCloudCanvas(canvas: HTMLCanvasElement) {
+  const scene: CloudScene = { X: makePerm(), time: 0, rows: 0 };
+  const stop = startPixelCanvas(canvas, (ctx, { cols, rows, time }) => {
+    scene.time = time;
+    scene.rows = rows;
+    drawClouds(ctx, scene, cols);
   });
+  return () => {
+    stop();
+    lastScene = { ...scene, leftAt: performance.now() };
+  };
 }

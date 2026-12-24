@@ -157,7 +157,11 @@ export function startPixelCanvas(
   if (canvas.parentElement) ro.observe(canvas.parentElement);
   ro.observe(canvas);
   window.addEventListener("resize", resize);
-  if (!still) raf = requestAnimationFrame(loop);
+  // Draw right away, so moving between pages never shows an empty frame
+  if (!still) {
+    paint(0);
+    raf = requestAnimationFrame(loop);
+  }
 
   return () => {
     cancelAnimationFrame(raf);
