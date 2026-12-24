@@ -51,7 +51,7 @@ export function Button({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="relative inline-flex shrink-0 items-center justify-center rounded-sm bg-paper-muted px-3.5 py-2 font-sans text-label text-ink transition-colors hover:bg-neutral-200 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1"
+      className="relative inline-flex shrink-0 items-center justify-center rounded-sm bg-paper-muted px-4 py-2.5 font-sans text-label text-ink transition-colors hover:bg-neutral-200 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5"
     >
       {children}
     </a>
