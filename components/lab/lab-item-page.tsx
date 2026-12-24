@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import { labItemImages, type LabItem } from "@/lib/lab-data";
 
@@ -113,38 +113,48 @@ function DetailMedia({ item }: { item: LabItem }) {
   );
 }
 
-export function LabItemPage({ item }: { item: LabItem }) {
+export function LabItemPage({
+  item,
+  children,
+}: {
+  item: LabItem;
+  /** A longer write-up, shown under the item's text and media. */
+  children?: ReactNode;
+}) {
   return (
     <div className="flex w-full max-w-case flex-col items-center">
-      <main className="flex w-full flex-col gap-8 px-5 pb-16 pt-6 tablet:gap-10 tablet:px-10 tablet:pt-8 desktop:pb-20 desktop:pt-10">
-        <div className="flex w-full flex-col items-start gap-6">
-          <div className="flex w-full flex-col items-start gap-2">
-            <h1 className="w-full text-start font-sans text-title text-ink">
-              {item.title}
-            </h1>
-            {item.body ? (
-              <p className="max-w-measure font-sans text-body text-pretty text-ink-soft">
-                {item.body}
-              </p>
+      <main className="flex w-full flex-col gap-section px-5 pb-16 pt-6 tablet:px-10 tablet:pt-8 desktop:pb-20 desktop:pt-10">
+        <div className="flex w-full flex-col gap-8 tablet:gap-10">
+          <div className="flex w-full flex-col items-start gap-6">
+            <div className="flex w-full flex-col items-start gap-2">
+              <h1 className="w-full text-start font-sans text-title text-ink">
+                {item.title}
+              </h1>
+              {item.body ? (
+                <p className="max-w-measure font-sans text-body text-pretty text-ink-soft">
+                  {item.body}
+                </p>
+              ) : null}
+            </div>
+            {item.repoHref ? (
+              <a
+                href={item.repoHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center rounded-sm bg-ink px-4 py-3 font-sans text-label text-paper-soft transition-colors hover:bg-ink-strong"
+              >
+                View on GitHub
+              </a>
             ) : null}
           </div>
-          {item.repoHref ? (
-            <a
-              href={item.repoHref}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-sm bg-ink px-4 py-3 font-sans text-label text-paper-soft transition-colors hover:bg-ink-strong"
-            >
-              View on GitHub
-            </a>
+          <DetailMedia item={item} />
+          {item.pageVideo ? (
+            <div className="w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100">
+              <DetailVideo src={item.pageVideo} poster={item.pageVideoPoster} />
+            </div>
           ) : null}
         </div>
-        <DetailMedia item={item} />
-        {item.pageVideo ? (
-          <div className="w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100">
-            <DetailVideo src={item.pageVideo} poster={item.pageVideoPoster} />
-          </div>
-        ) : null}
+        {children}
       </main>
     </div>
   );
