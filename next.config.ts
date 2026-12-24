@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   allowedDevOrigins: ["127.0.0.1"],
+  async redirects() {
+    return [
+      { source: "/lab/andy", destination: "/lab/suro", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
