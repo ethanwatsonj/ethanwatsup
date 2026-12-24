@@ -94,6 +94,12 @@
   --color-link: var(--link);
   --color-link-hover: var(--link-hover);
 
+  /*
+    Card edge, drawn over the image. On white it equals neutral-200; on a
+    colored image it only darkens the edge a little, so no border shows.
+  */
+  --color-edge: color-mix(in srgb, var(--color-black) 8%, transparent);
+
   /* Accents used once-off in Framer */
   --color-cyan: #0dcbed; /* token-9b820b53 */
   --color-teal: #078ea6; /* token-8ad6803c */

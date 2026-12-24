@@ -12,6 +12,8 @@ export type LabItem = {
   poster?: string;
   /** Set to false for videos that should wait for the visitor to press play. */
   autoPlay?: boolean;
+  /** Width divided by height. Set it for phone recordings, so the whole video fits on a desktop screen. */
+  phoneVideoRatio?: number;
   /** Shown under the other media on the item's own page, not on the Lab grid. */
   pageVideo?: string;
   pageVideoPoster?: string;
@@ -41,7 +43,7 @@ export const labItems: LabItem[] = [
   {
     id: "figma-code-layers",
     title: "Figma Code Layers",
-    body: "Introducing my design team to a new tool in Figma – Take an html page in a dev environment, bring that code into Figma, and we can now edit it from inside Figma.",
+    body: "Introducing my design team to a new tool in Figma – take an html page in a dev environment, bring that code into Figma, and we can now edit it from inside Figma.",
     video: "/lab/figma-code-layers-demo.mp4",
     poster: "/lab/figma-code-layers-preview.png",
     autoPlay: false,
@@ -66,6 +68,7 @@ export const labItems: LabItem[] = [
     imageHeight: 997,
     previewFit: "contain",
     pageVideo: "/lab/weight-up.mp4",
+    phoneVideoRatio: 2160 / 1440,
     pageVideoPoster: "/lab/weight-up-video.jpg",
     repoHref: "https://github.com/ethanwatsonj/up-lifting",
   },
@@ -118,6 +121,7 @@ export const labItems: LabItem[] = [
     title: "Garmin Connect",
     body: "Re-thinking how an app I use daily (Garmin Connect) could be more useful to me",
     video: "/framer/3jns1Efa8swU9s91o0nYhh7o.mp4",
+    phoneVideoRatio: 2320 / 1652,
     previewFit: "contain",
     previewBackground: "#eef0f2",
   },
@@ -146,6 +150,7 @@ export const labItems: LabItem[] = [
     title: "Trackback",
     body: "Experiencing concerts, Protothon 2024",
     video: "/lab/trackback.mp4",
+    phoneVideoRatio: 1036 / 1730,
     previewFit: "contain",
     previewBackground: "#fafafe",
   },
@@ -160,6 +165,7 @@ export const labItems: LabItem[] = [
     title: "Artle",
     body: "Bite-size art history lessons",
     video: "/lab/artle.mp4",
+    phoneVideoRatio: 1374 / 1656,
     previewFit: "contain",
     previewBackground: "#f7f7f7",
   },
@@ -190,14 +196,14 @@ export const labItems: LabItem[] = [
     repoHref: "https://github.com/ethanwatsonj/kom-browser",
   },
   {
-    id: "andy",
-    title: "Andy",
+    id: "suro",
+    title: "Suro",
     body: "A personal design system. Its colors come from Grabbit, and other projects can copy its components in.",
-    image: "/lab/andy.jpg",
-    imageAlt: "Andy design system page showing button, input and checkbox components",
+    image: "/lab/suro.jpg",
+    imageAlt: "Suro design system page showing button, input and checkbox components",
     imageWidth: 2160,
     imageHeight: 1440,
-    repoHref: "https://github.com/ethanwatsonj/andy",
+    repoHref: "https://github.com/ethanwatsonj/suro",
   },
   {
     id: "agenda-inbox",
@@ -212,6 +218,7 @@ export const labItems: LabItem[] = [
     title: "Waddle",
     body: "The Got2Go Google Maps Shared List is a lifesaver in NYC, so I built a wrapper that loads places dynamically (Shared Lists load 1000+ entries all at once).",
     video: "/lab/waddle.mp4",
+    phoneVideoRatio: 2160 / 1440,
     poster: "/lab/waddle.jpg",
   },
   {
@@ -219,6 +226,7 @@ export const labItems: LabItem[] = [
     title: "F3 Habit Master",
     body: "Track daily habits, month long goals, and compete with friends. This one felt particularly good. I introduced Claude to my dad and helped him put this together for him and his workout group. Using Claude, xCode, and Supabase",
     video: "/lab/habit-master.mp4",
+    phoneVideoRatio: 2160 / 1440,
     poster: "/lab/habit-master.jpg",
   },
   {

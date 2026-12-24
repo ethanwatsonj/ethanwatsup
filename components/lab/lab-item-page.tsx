@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 import { labItemImages, type LabItem } from "@/lib/lab-data";
 
@@ -43,6 +43,37 @@ function DetailVideo({
   );
 }
 
+/** Phone recordings stop growing at 65% of the screen height, so all of the video is in view. */
+function MediaFrame({
+  phoneRatio,
+  className = "bg-neutral-100",
+  backgroundColor,
+  children,
+}: {
+  phoneRatio?: number;
+  className?: string;
+  backgroundColor?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={`w-full overflow-hidden rounded-sm border border-neutral-200 ${className} ${
+        phoneRatio ? "tablet:max-w-(--phone-video-width)" : ""
+      }`}
+      style={
+        {
+          backgroundColor,
+          "--phone-video-width": phoneRatio
+            ? `calc(65svh * ${phoneRatio})`
+            : undefined,
+        } as CSSProperties
+      }
+    >
+      {children}
+    </div>
+  );
+}
+
 function DetailMedia({ item }: { item: LabItem }) {
   if (item.videos?.length) {
     return (
@@ -61,13 +92,13 @@ function DetailMedia({ item }: { item: LabItem }) {
 
   if (item.video) {
     return (
-      <div className="w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100">
+      <MediaFrame phoneRatio={item.phoneVideoRatio}>
         <DetailVideo
           src={item.video}
           poster={item.poster}
           autoPlay={item.autoPlay}
         />
-      </div>
+      </MediaFrame>
     );
   }
 
@@ -76,22 +107,27 @@ function DetailMedia({ item }: { item: LabItem }) {
 
   if (images.length === 1) {
     return (
-      <div
-        className={`w-full overflow-hidden rounded-sm border border-neutral-200 ${
+      <MediaFrame
+        phoneRatio={item.phoneVideoRatio}
+        className={
           item.previewFit === "contain" ? "bg-neutral-100 p-6 tablet:p-10" : ""
-        }`}
-        style={{ backgroundColor: item.previewBackground }}
+        }
+        backgroundColor={item.previewBackground}
       >
         <Image
           src={images[0]}
           alt={item.imageAlt ?? item.title}
           width={item.imageWidth ?? 1024}
           height={item.imageHeight ?? 1024}
-          className="mx-auto h-auto w-full"
+          className={`mx-auto h-auto w-full ${
+            item.phoneVideoRatio
+              ? "tablet:max-h-[calc(65svh-5rem)] tablet:object-contain"
+              : ""
+          }`}
           unoptimized
           priority
         />
-      </div>
+      </MediaFrame>
     );
   }
 
@@ -152,9 +188,9 @@ export function LabItemPage({
           </div>
           {media ?? <DetailMedia item={item} />}
           {item.pageVideo ? (
-            <div className="w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100">
+            <MediaFrame phoneRatio={item.phoneVideoRatio}>
               <DetailVideo src={item.pageVideo} poster={item.pageVideoPoster} />
-            </div>
+            </MediaFrame>
           ) : null}
         </div>
         {children}
