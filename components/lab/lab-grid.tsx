@@ -14,9 +14,12 @@ import {
 function PreviewVideo({
   src,
   fit = "cover",
+  bleed = false,
 }: {
   src: string;
   fit?: "cover" | "contain";
+  /** Runs 1px past the card, where browsers can draw a dark line along a video's edge. */
+  bleed?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
 
@@ -33,7 +36,11 @@ function PreviewVideo({
     <video
       ref={ref}
       src={src}
-      className={`pointer-events-none absolute inset-0 h-full w-full ${
+      className={`pointer-events-none absolute ${
+        bleed
+          ? "-inset-px h-[calc(100%+2px)] w-[calc(100%+2px)] max-w-none"
+          : "inset-0 h-full w-full"
+      } ${
         fit === "contain" ? "object-contain p-3 tablet:p-4" : "object-cover"
       }`}
       autoPlay
@@ -84,6 +91,8 @@ function BlockPreview({ item }: { item: LabItem }) {
   if (item.videos?.[0]) {
     return <PreviewVideo src={item.videos[0]} fit={item.previewFit} />;
   }
+
+  if (item.cardVideo) return <PreviewVideo src={item.cardVideo} bleed />;
 
   if (item.video) {
     return <PreviewVideo src={item.video} fit={item.previewFit} />;
