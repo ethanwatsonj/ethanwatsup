@@ -63,22 +63,9 @@ export function FaireCaseStudy() {
         <Copy>
           <p>
             Apps like Garmin Connect have a cumbersome process to create a run
-            workout, and the only workouts that already exist are centered
-            around stretching.
-          </p>
-          <p>
-            Similarly, Garmin has very few pre-made workout plans, which
-            don&apos;t go past a half marathon. This misses out on all the
-            marathoners and iron mans.
-          </p>
-          <p>
-            There are other opportunities to use popular plans, but they are
-            either silo&apos;ed off behind a paywall or hidden away inside a
-            Youtube video.
-          </p>
-          <p>
-            Either way, you have two options: go down a long process by
-            starting from scratch, or use an unchangeable pre-made plan.
+            workout, and their few pre-made plans don&apos;t go past a half
+            marathon. Other popular plans are either silo&apos;ed off behind a
+            paywall or hidden away inside a Youtube video.
           </p>
         </Copy>
       </SectionBlock>
