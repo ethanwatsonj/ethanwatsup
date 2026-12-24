@@ -1,22 +1,20 @@
 import Image from "next/image";
 
+import { imageSize } from "@/lib/image-size";
+
 type MediaProps = {
   src: string;
   alt?: string;
   className?: string;
   rounded?: string;
-  width?: number;
-  height?: number;
   objectCover?: boolean;
 };
 
-export function CaseImage({
+export async function CaseImage({
   src,
   alt = "",
   className = "",
   rounded = "rounded-media",
-  width = 3840,
-  height = 2160,
 }: MediaProps) {
   return (
     <div
@@ -25,8 +23,7 @@ export function CaseImage({
       <Image
         src={src}
         alt={alt}
-        width={width}
-        height={height}
+        {...(await imageSize(src))}
         className="h-auto w-full"
         sizes="(min-width: 1000px) 1200px, (min-width: 810px) calc(100vw - 48px), calc(100vw - 32px)"
       />

@@ -1,66 +1,40 @@
+import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 import { PixelFriend } from "@/components/about/pixel-friend";
 import { SiteFooter } from "@/components/site-footer";
-import {
-  aboutIntro,
-  aboutMeta,
-  contactSection,
-  lifeSection,
-  memeSection,
-} from "@/lib/about-data";
+import AboutContent from "@/content/about.mdx";
 
-const prose =
-  "font-sans text-prose font-normal text-ink-soft";
-const heading =
-  "font-sans text-heading text-ink";
+/** Layout for the About page. The words and images are in content/about.mdx. */
+
+const heading = "w-full font-sans text-heading text-ink";
 
 const mediaBorder =
   "overflow-hidden rounded-sm border border-neutral-200";
 
-/** Tablet-only reflow; desktop falls back to DOM order. */
-const tabletOrderClass = [
-  "tablet:order-0 desktop:order-none",
-  "tablet:order-1 desktop:order-none",
-  "tablet:order-2 desktop:order-none",
-  "tablet:order-3 desktop:order-none",
-  "tablet:order-4 desktop:order-none",
-] as const;
-
 function MediaImage({
   src,
   alt = "",
-  width,
-  height,
-  className = "",
-  fill = false,
+  className,
   sizes,
-  objectPosition,
+  focus,
 }: {
   src: string;
   alt?: string;
-  width: number;
-  height: number;
-  className?: string;
-  fill?: boolean;
-  sizes?: string;
-  objectPosition?: string;
+  className: string;
+  sizes: string;
+  focus?: string;
 }) {
-  const sizeProps = fill
-    ? { fill: true as const }
-    : { width, height };
   return (
     <div className={`relative ${mediaBorder} ${className}`}>
       <Image
         src={src}
         alt={alt}
-        {...sizeProps}
-        className={fill ? "object-cover" : "h-full w-full object-cover"}
-        sizes={
-          sizes ??
-          "(min-width: 1000px) 480px, (min-width: 810px) calc(100vw - 48px), calc(100vw - 32px)"
-        }
-        style={objectPosition ? { objectPosition } : undefined}
+        fill
+        className="object-cover"
+        sizes={sizes}
+        style={focus ? { objectPosition: focus } : undefined}
       />
     </div>
   );
@@ -102,150 +76,185 @@ function MediaVideo({
   );
 }
 
-function lifeSpanClass(span: (typeof lifeSection.photos)[number]["span"]) {
-  switch (span) {
-    /** Framer: span 2 stretches to row height set by adjacent squares */
-    case "wide":
-      return "aspect-square tablet:col-span-2 tablet:aspect-auto tablet:min-h-0 tablet:self-stretch desktop:col-span-2 desktop:aspect-auto desktop:min-h-0 desktop:self-stretch";
-    /** Framer: span 3 stretches beside a square on desktop; natural ratio on mobile */
-    case "panorama":
-      return "aspect-[1022/493] tablet:col-span-3 tablet:aspect-[3/1] desktop:col-span-3 desktop:aspect-auto desktop:min-h-0 desktop:self-stretch";
-    default:
-      return "aspect-square";
-  }
+function Intro({
+  image,
+  alt,
+  children,
+}: {
+  image: string;
+  alt: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      className="flex w-full flex-col items-start gap-4 desktop:flex-row desktop:items-center desktop:gap-12"
+      aria-label="About"
+    >
+      <MediaImage
+        src={image}
+        alt={alt}
+        className="aspect-[402/612] w-full max-w-narrow shrink-0 desktop:min-w-0 desktop:flex-1"
+        sizes="(min-width: 1000px) min(480px, 33vw), calc(100vw - 32px)"
+      />
+      <div className="flex w-full max-w-headline flex-col items-start gap-3 desktop:min-w-0 desktop:flex-[2] [&>h1]:-mb-1">
+        {children}
+      </div>
+    </section>
+  );
 }
+
+function Section({ id, children }: { id?: string; children: ReactNode }) {
+  return (
+    <section
+      id={id}
+      className="flex w-full scroll-mt-8 flex-col gap-4 [&>h2+p]:-mt-2"
+    >
+      {children}
+    </section>
+  );
+}
+
+function Memes({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex w-full flex-col gap-4 desktop:flex-row desktop:items-start">
+      {children}
+    </div>
+  );
+}
+
+function LargeMemes({ children }: { children: ReactNode }) {
+  return (
+    <div className="grid w-full min-w-0 flex-[3] grid-cols-2 gap-4 max-[480px]:grid-cols-1">
+      {children}
+    </div>
+  );
+}
+
+function Stickers({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex w-full gap-4 desktop:w-[120px] desktop:shrink-0 desktop:flex-col">
+      {children}
+    </div>
+  );
+}
+
+/** On tablets the 3rd and 5th photos move below the 4th, so each row fills. */
+function Photos({ children }: { children: ReactNode }) {
+  return (
+    <div className="grid w-full grid-cols-1 gap-6 tablet:grid-cols-3 desktop:grid-cols-4 tablet:max-desktop:[&>*:nth-child(3)]:order-1 tablet:max-desktop:[&>*:nth-child(5)]:order-1">
+      {children}
+    </div>
+  );
+}
+
+const photoShapes = {
+  square: "aspect-square",
+  /** Spans 2 columns and stretches to the height of the squares beside it. */
+  wide: "aspect-square tablet:col-span-2 tablet:aspect-auto tablet:min-h-0 tablet:self-stretch desktop:col-span-2 desktop:aspect-auto desktop:min-h-0 desktop:self-stretch",
+  /** Spans 3 columns; natural ratio on phones. */
+  panorama:
+    "aspect-[1022/493] tablet:col-span-3 tablet:aspect-[3/1] desktop:col-span-3 desktop:aspect-auto desktop:min-h-0 desktop:self-stretch",
+};
+
+function Photo({
+  src,
+  alt,
+  shape = "square",
+  focus,
+}: {
+  src: string;
+  alt?: string;
+  shape?: keyof typeof photoShapes;
+  /** The part of the image to keep when it's cropped, such as "40% 55%". */
+  focus?: string;
+}) {
+  return (
+    <MediaImage
+      src={src}
+      alt={alt}
+      className={`h-auto w-full ${photoShapes[shape]}`}
+      focus={focus}
+      sizes="(min-width: 1000px) 220px, (min-width: 810px) 30vw, calc(100vw - 32px)"
+    />
+  );
+}
+
+function Contact({ children }: { children: ReactNode }) {
+  return (
+    <section className="flex w-full flex-col items-start gap-8 rounded-sm border border-neutral-200 bg-white p-6 tablet:p-6 desktop:flex-row desktop:items-center desktop:gap-16 desktop:p-10">
+      <PixelFriend />
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
+        {children}
+      </div>
+    </section>
+  );
+}
+
+const components: MDXComponents = {
+  h1: ({ children }) => (
+    <h1 className="w-full font-sans text-title text-ink">{children}</h1>
+  ),
+  h2: ({ children }) => <h2 className={heading}>{children}</h2>,
+  p: ({ children }) => (
+    <p className="font-sans text-prose font-normal text-ink-soft">{children}</p>
+  ),
+  em: ({ children }) => <em className="italic">{children}</em>,
+  /** Bold keeps its asterisks on show, like a chat message: I *will* */
+  strong: ({ children }) => (
+    <>
+      *<strong className="font-semibold">{children}</strong>*
+    </>
+  ),
+  ul: ({ children }) => (
+    <div className="flex w-full flex-wrap items-start gap-6">{children}</div>
+  ),
+  li: ({ children }) => <>{children}</>,
+  a: ({ href, children }) => (
+    <a
+      href={href}
+      {...(href?.startsWith("http")
+        ? { target: "_blank", rel: "noreferrer" }
+        : {})}
+      className="font-mono text-caption text-ink-soft transition-colors hover:text-ink"
+    >
+      {children}
+    </a>
+  ),
+  Intro,
+  Section,
+  Memes,
+  LargeMemes,
+  Stickers,
+  Meme: ({ src, alt }: { src: string; alt?: string }) => (
+    <MediaImage
+      src={src}
+      alt={alt}
+      className="aspect-square w-full"
+      sizes="(min-width: 1000px) 360px, (min-width: 481px) 45vw, calc(100vw - 32px)"
+    />
+  ),
+  MemeVideo: ({ src }: { src: string }) => (
+    <MediaVideo src={src} className="aspect-square w-full" />
+  ),
+  Sticker: ({ src, alt }: { src: string; alt?: string }) => (
+    <MediaImage
+      src={src}
+      alt={alt}
+      className="aspect-square min-w-0 flex-1 desktop:w-full desktop:flex-none"
+      sizes="120px"
+    />
+  ),
+  Photos,
+  Photo,
+  Contact,
+};
 
 export function AboutPage() {
   return (
     <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper pt-header">
       <div className="flex w-full max-w-page flex-col items-center">
         <main className="flex w-full max-w-content flex-col items-center gap-20 px-5 py-10 tablet:px-10 desktop:py-20">
-          {/* Intro — portrait + story */}
-          <section
-            className="flex w-full flex-col items-start gap-4 desktop:flex-row desktop:items-center desktop:gap-12"
-            aria-label="About"
-          >
-            <MediaImage
-              src={aboutMeta.portrait.src}
-              alt="Portrait of Ethan Watson"
-              width={aboutMeta.portrait.width}
-              height={aboutMeta.portrait.height}
-              className="aspect-[402/612] w-full max-w-narrow shrink-0 desktop:min-w-0 desktop:flex-1"
-              sizes="(min-width: 1000px) min(480px, 33vw), calc(100vw - 32px)"
-            />
-
-            <div className="flex w-full max-w-headline flex-col items-start gap-2 desktop:min-w-0 desktop:flex-[2]">
-              <h1 className="w-full font-sans text-title text-ink">
-                {aboutMeta.headline}
-              </h1>
-
-              <div className="flex w-full flex-col gap-3">
-                <p className={prose}>{aboutIntro[0]}</p>
-                <p className={prose}>
-                  {aboutIntro[1].before}
-                  <em className="italic">{aboutIntro[1].italics[0]}</em>{" "}
-                  <em className="italic">{aboutIntro[1].italics[1]}</em>
-                  {aboutIntro[1].after}
-                </p>
-                <p className={prose}>
-                  {aboutIntro[2].before}
-                  <em className="italic">{aboutIntro[2].italic}</em>
-                  {aboutIntro[2].after}
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Memes */}
-          <section
-            id="meme"
-            className="flex w-full scroll-mt-8 flex-col items-center gap-4"
-          >
-            <h2 className={`w-full ${heading}`}>
-              {memeSection.titleParts.before}
-              <strong className="font-semibold">
-                {memeSection.titleParts.bold}
-              </strong>
-              {memeSection.titleParts.after}
-            </h2>
-
-            <div className="flex w-full flex-col gap-4 desktop:flex-row desktop:items-start">
-              <div className="grid w-full min-w-0 flex-[3] grid-cols-2 gap-4 max-[480px]:grid-cols-1">
-                <MediaVideo
-                  src={memeSection.featuredVideo}
-                  className="aspect-square w-full"
-                />
-                <MediaImage
-                  src={memeSection.featuredImage.src}
-                  alt=""
-                  width={memeSection.featuredImage.width}
-                  height={memeSection.featuredImage.height}
-                  className="aspect-square w-full"
-                  sizes="(min-width: 1000px) 360px, (min-width: 481px) 45vw, calc(100vw - 32px)"
-                />
-              </div>
-
-              <div className="flex w-full gap-4 desktop:w-[120px] desktop:shrink-0 desktop:flex-col">
-                {memeSection.stickers.map((sticker) => (
-                  <MediaImage
-                    key={sticker.name}
-                    src={sticker.src}
-                    alt=""
-                    width={sticker.width}
-                    height={sticker.height}
-                    className="aspect-square min-w-0 flex-1 desktop:w-full desktop:flex-none"
-                    sizes="120px"
-                  />
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* Life outside work */}
-          <section className="flex w-full flex-col items-center gap-4">
-            <div className="flex w-full flex-col gap-2">
-              <h2 className={heading}>{lifeSection.title}</h2>
-              <p className={prose}>{lifeSection.body}</p>
-            </div>
-
-            <div className="grid w-full grid-cols-1 gap-6 tablet:grid-cols-3 desktop:grid-cols-4">
-              {lifeSection.photos.map((photo) => (
-                <MediaImage
-                  key={photo.src}
-                  src={photo.src}
-                  alt=""
-                  width={photo.width}
-                  height={photo.height}
-                  fill
-                  className={`h-auto w-full ${lifeSpanClass(photo.span)} ${tabletOrderClass[photo.order.tablet]}`}
-                  objectPosition={photo.objectPosition}
-                  sizes="(min-width: 1000px) 220px, (min-width: 810px) 30vw, calc(100vw - 32px)"
-                />
-              ))}
-            </div>
-          </section>
-
-          {/* Contact */}
-          <section className="flex w-full flex-col items-start gap-8 rounded-sm border border-neutral-200 bg-white p-6 tablet:p-6 desktop:flex-row desktop:items-center desktop:gap-16 desktop:p-10">
-            <PixelFriend />
-            <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
-              <h2 className={`w-full ${heading}`}>{contactSection.title}</h2>
-              <div className="flex w-full flex-wrap items-start gap-6">
-                {contactSection.links.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    {...(link.external
-                      ? { target: "_blank", rel: "noreferrer" }
-                      : {})}
-                    className="font-mono text-caption text-ink-soft transition-colors hover:text-ink"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </section>
+          <AboutContent components={components} />
         </main>
       </div>
       <SiteFooter />

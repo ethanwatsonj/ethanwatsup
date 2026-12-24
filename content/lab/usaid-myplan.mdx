@@ -1,0 +1,227 @@
+{/* Images live in public/lab/myplan. The title and the text above this are in lib/lab-data.ts. */}
+
+## Overview
+
+Decision makers in male-dominated industries use the Best Practices Framework (BPF) to foster workplaces that provide equal opportunities to women. **However, they struggle to organize and distribute practices to their employees.** I led strategy and design for MyPlan which gives business leaders a centralized space to share up-to-date practices relevant to their organization. Since 2023, over 20 initiatives were created using MyPlan which helped 68% of Engendering Industries partners promote women at the same rate as men.
+
+<Facts>
+  <Fact label="Team" value="1 Product Owner, 2 Developers" />
+  <Fact label="Role" value="UX Research, Product Design" />
+  <Fact label="Timeline" value="3 months" />
+</Facts>
+
+<Label muted>Empathize</Label>
+
+## Business Problem
+
+The BPF saw less than 400 views last year; a small fraction of the 98 organizations implementing the framework. I started speaking with business leaders and their employees to understand their struggles with adopting the BPF.
+
+<Personas>
+<Persona name="Business Leaders">
+
+Meeting-filled people who **make decisions at a high level and leave the details to the BPF.**
+
+<Traits title="Goals">
+
+- Learn best practices for a more gender equal workplace
+- Help employees on team adoption of gender equality initiatives
+- Provide valuable, research-backed initiatives to leadership to make decisions on company policies
+
+</Traits>
+<Traits title="Needs">
+
+- A resource that has easily shareable information. PDF, email, and website
+- Expects resource to be scannable since some sections will not apply to her group
+- Wants to be able to send links to resources and search for specific content
+
+</Traits>
+</Persona>
+<Persona name="Employees">
+
+Individuals working in low data areas who **have limited access to PDFs and high-res images.**
+
+<Traits title="Goals">
+
+- Contribute to company culture and do their part in providing an inclusive work environment
+- Digest short and easy to read material so it does not impact their job speed
+- Share materials with other coworkers when asked
+
+</Traits>
+<Traits title="Needs">
+
+- Guided material that provides actionable steps to follow
+- Digest short and easy to read material so it does not impact their job speed
+- An always up-to-date reference that they can access in the field (low data environment)
+
+</Traits>
+</Persona>
+</Personas>
+
+## Journey Map
+
+I focused in on how business leaders use the BPF and found that getting practices to employees involved too much heavy lifting.
+
+<Steps>
+  <Step title="Find Best Practices">
+    Managers collaborated with Engendering Industries to identify best practices for their company to implement.
+  </Step>
+  <Step title="Copy-paste or screenshot practices" color="orange">
+    Then, they paste text or images into a document, presentation, or email.
+  </Step>
+  <Step title="Send blurry images or large PDFs to employees" color="orange">
+    And give it to employees via email or in person.
+  </Step>
+</Steps>
+
+On top of that, employees had a hard time receiving PDFs and screenshots since most of their work involved being outdoors.
+
+<Label muted>User Problem</Label>
+
+## Business leaders require resources to help them get selected practices to employees.
+
+<Label muted>Define</Label>
+
+## Competitive Analysis
+
+What shape will this feature take?
+
+<Group>
+
+### Baseline
+
+I first looked at many existing digital frameworks (M3 Playbook) which follow a similar structure to the BPF but offer little in personalization.
+
+<Image src="/lab/myplan/m3-playbook.png" alt="Two pages of the M3 Playbook, a digital framework" />
+
+### Big Picture & Plans
+
+Then, I remembered how I would create "plans" for my college course schedule. This seemed most in-line with the kind of plans being created with Best Practices.
+
+<Image src="/lab/myplan/course-plans.png" alt="Four college course registration screens, with a Plans tab circled" />
+
+### Smaller details
+
+Each phase in the BPF has multiple practices, so I decided to mirror a Product Management tool's stories and issues.
+
+<Image src="/lab/myplan/stories-and-issues.png" alt="Issue lists and boards in a product management tool" />
+
+</Group>
+
+## Suggested User Flow
+
+As a team, we agreed upon an enhanced user flow that helps business leaders get practices to employees with minimal effort.
+
+<Steps>
+  <Step title="View the Best Practices Framework" />
+  <Step title="Add relevant practices to MyPlan" />
+  <Step title="View added practices to MyPlan" />
+  <Step title="Distribute MyPlan to employees by copy-paste or link" color="green">
+    Instead of business leaders compile and send these resources themselves.
+  </Step>
+</Steps>
+
+<Label muted>Objective</Label>
+
+## How might we help business leaders organize and distribute a Best Practices plan?
+
+<Label muted>Iteration</Label>
+
+## Integrating throughout the Best Practices Framework
+
+### Cards vs. Tables
+
+Practices needed to be updated to reflect the addition of MyPlan. I explored a check-boxed table approach and one where you add and remove cards. Although the table allows for sorting, it proved to be too complicated compared to adding and removing.
+
+<Image src="/lab/myplan/cards-vs-table.png" alt="Onboarding practices as removable cards, then as two versions of a check-boxed table" narrow />
+
+## MyPlan Details
+
+Most requests asked for the ability to still export their practices as a PDF, so the MyPlan screen went through multiple revisions to reflect functionality important to those who use the feature. I also added enhancements like "return to phase" and "keep exploring" to help users return to exploring practices while inside MyPlan.
+
+<Image src="/lab/myplan/myplan-iterations.png" alt="Two MyPlan iterations with Keep Exploring, Return to Phase and Save as PDF" />
+
+## Cart Idea
+
+One of the earlier concepts involved a sidebar cart that slid out for MyPlan. We eventually removed the idea as the pattern resembled a shopping cart too much and added confusion.
+
+<Image src="/lab/myplan/cart-idea.png" alt="A practice page beside the same page with a Best Practices Framework Cart sidebar open" />
+
+<Label muted>Testing</Label>
+
+## Onboarding
+
+After prototyping, the proof of concept went through a few rounds of user testing to ensure refined user journeys.
+
+One major flaw stuck out. Users found MyPlan intuitive, but they had difficulty starting from an empty plan. To use MyPlan effectively, we introduced the Rapid Assessment that takes first time users through a series of questions to pre-populate MyPlan for them.
+
+<Gallery>
+  <Image src="/lab/myplan/assessment-wireframes.png" alt="Two versions of an empty My Gender Equality Plan, one with a Take the Assessment Online button" wide />
+  <Image src="/lab/myplan/assessment-start.png" alt="Start page of the Gender Equality Rapid Organizational Assessment" />
+  <Image src="/lab/myplan/assessment-question.png" alt="Assessment page with three Yes or No/Don't Know questions" />
+</Gallery>
+
+## Small Details
+
+### Adding to MyPlan from the Assessment
+
+Early concepts of Onboarding Results had a 'suggested reading' below answers to the assessment. Later, we incorporated the practices into the answers for a more streamlined appearance and added the ability to add all suggestions.
+
+<Image src="/lab/myplan/assessment-suggestions.png" alt="Assessment answers with practices to add, beside the earlier Suggested Reading list" />
+
+<Label muted>Launch</Label>
+
+## My Plan
+
+For developer handoff and product launch, I created a comprehensive and responsive high fidelity prototype.
+
+<Gallery>
+  <Clip src="/lab/myplan/prototype.mp4" poster="/lab/myplan/prototype.jpg" label="MyPlan prototype" wide />
+  <Image src="/lab/myplan/myplan-1.png" alt="My Gender Equality Plan with practices grouped by phase" />
+  <Image src="/lab/myplan/myplan-2.png" alt="My Gender Equality Plan with a shorter list for one phase" />
+</Gallery>
+
+## Assessment
+
+The length and result of the assessment was determined through usability testing where we found a comprehensive quiz and actionable results page made the most sense.
+
+<Clip src="/lab/myplan/assessment.mp4" poster="/lab/myplan/assessment.jpg" label="Taking the assessment" />
+
+<Group>
+
+### Assessment in Progress
+
+<Gallery>
+  <Image src="/lab/myplan/assessment-start.png" alt="Start page of the assessment" />
+  <Image src="/lab/myplan/assessment-question.png" alt="Page 5 of 12 of the assessment" />
+</Gallery>
+
+### Assessment Results
+
+<Gallery>
+  <Image src="/lab/myplan/results-1.png" alt="Completed assessment with a score of 49% and next steps" />
+  <Image src="/lab/myplan/results-2.png" alt="Assessment answers with suggested practices to add to MyPlan" />
+</Gallery>
+
+</Group>
+
+## Practices are easily added and removed throughout the Framework
+
+<Clip src="/lab/myplan/adding-practices.mp4" poster="/lab/myplan/adding-practices.jpg" label="Adding and removing practices" />
+
+## Style Guide
+
+I compiled the BPF into a cohesive style and identity for the Best Practices Framework to be used in desktop, mobile, presentation, and other media.
+
+<Image src="/lab/myplan/style-guide.png" alt="Style guide with typography, colors, icons, buttons and phase cards" />
+
+## Design System
+
+The Best Practices Framework was added to Engendering Industries' existing design system, which I also led. I was responsible for creating the overarching site's comprehensive and responsive design system. It involved 0-to-1 identity, designing styles for all template pages, and delegating tasks to graphic designers.
+
+<Clip src="/lab/myplan/design-system.mp4" poster="/lab/myplan/design-system.jpg" label="Browsing the Engendering Industries design system" />
+
+## Reflection
+
+For my first major product release, I held the majority of responsibility for design. I realized understanding the BPF was crucial for change, and how important simply reading it and meeting with its authors can be. I learned when to be firm and confident while presenting to stakeholders, something that will continue throughout my career. I also learned to trust my coworkers; this MVP would not have been released without collaboration from other designers and members on my team.
+
+In 2024, we transformed the BPF into a product that re-imagines how leaders organize and share practices with employees. I received support and guidance from my Creative Director, CEO, Director of Project Management, and the entirety of the client's team. I took on many unfamiliar challenges in this project and am thankful for all the help I received!

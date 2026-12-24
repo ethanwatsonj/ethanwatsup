@@ -1,24 +1,26 @@
+import type { MDXContent } from "mdx/types";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import type { ComponentType } from "react";
 
-import { FaireCaseStudy } from "@/components/lab/faire-case-study";
+import { LabWriteUp } from "@/components/case-study/layout";
+import { labWriteUpComponents } from "@/components/case-study/mdx";
 import { LabItemPage } from "@/components/lab/lab-item-page";
 import { MusicPlayer } from "@/components/lab/music-player";
-import { MyPlanCaseStudy } from "@/components/lab/myplan-case-study";
-import { PaperPeopleCaseStudy } from "@/components/lab/paper-people-case-study";
-import { PmelCaseStudy } from "@/components/lab/pmel-case-study";
+import Faire from "@/content/lab/faire.mdx";
+import PaperPeople from "@/content/lab/paper-people.mdx";
+import Pmel from "@/content/lab/pmel.mdx";
+import MyPlan from "@/content/lab/usaid-myplan.mdx";
 import {
   getLabItem,
   labPageItems,
 } from "@/lib/lab-data";
 
 /** Lab items with a longer write-up under their image. */
-const caseStudies: Record<string, ComponentType | undefined> = {
-  faire: FaireCaseStudy,
-  "paper-people": PaperPeopleCaseStudy,
-  pmel: PmelCaseStudy,
-  "usaid-myplan": MyPlanCaseStudy,
+const writeUps: Record<string, MDXContent | undefined> = {
+  faire: Faire,
+  "paper-people": PaperPeople,
+  pmel: Pmel,
+  "usaid-myplan": MyPlan,
 };
 
 export function generateStaticParams() {
@@ -54,14 +56,18 @@ export default async function LabItem({
   if (!item) notFound();
   if (item.href) redirect(item.href);
 
-  const CaseStudy = caseStudies[item.id];
+  const WriteUp = writeUps[item.id];
 
   return (
     <LabItemPage
       item={item}
       media={item.id === "music" ? <MusicPlayer /> : undefined}
     >
-      {CaseStudy ? <CaseStudy /> : null}
+      {WriteUp ? (
+        <LabWriteUp>
+          <WriteUp components={labWriteUpComponents} />
+        </LabWriteUp>
+      ) : null}
     </LabItemPage>
   );
 }

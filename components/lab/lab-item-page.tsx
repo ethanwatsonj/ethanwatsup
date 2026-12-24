@@ -149,6 +149,19 @@ function DetailMedia({ item }: { item: LabItem }) {
   );
 }
 
+function LinkButton({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex items-center justify-center rounded-sm bg-paper-muted px-4 py-3 font-sans text-label text-ink transition-colors hover:bg-neutral-200"
+    >
+      {children}
+    </a>
+  );
+}
+
 export function LabItemPage({
   item,
   media,
@@ -175,15 +188,11 @@ export function LabItemPage({
                 </p>
               ) : null}
             </div>
+            {item.siteHref ? (
+              <LinkButton href={item.siteHref}>View live site</LinkButton>
+            ) : null}
             {item.repoHref ? (
-              <a
-                href={item.repoHref}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center rounded-sm bg-paper-muted px-4 py-3 font-sans text-label text-ink transition-colors hover:bg-neutral-200"
-              >
-                View Repo
-              </a>
+              <LinkButton href={item.repoHref}>View Repo</LinkButton>
             ) : null}
           </div>
           {media ?? <DetailMedia item={item} />}
@@ -192,6 +201,18 @@ export function LabItemPage({
               <DetailVideo src={item.pageVideo} poster={item.pageVideoPoster} />
             </MediaFrame>
           ) : null}
+          {item.pageImages?.map((image) => (
+            <MediaFrame key={image.src}>
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                className="h-auto w-full"
+                unoptimized
+              />
+            </MediaFrame>
+          ))}
         </div>
         {children}
       </main>

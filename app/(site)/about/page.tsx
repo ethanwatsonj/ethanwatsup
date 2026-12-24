@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 
 import { AboutPage } from "@/components/about/about-page";
-import { aboutMeta } from "@/lib/about-data";
 
 export const metadata: Metadata = {
-  title: aboutMeta.title,
-  description: aboutMeta.description,
+  title: "About — Ethan Watson",
+  description: "A pragmatic-yet-playful product designer and systems thinker.",
 };
 
 export default function About() {

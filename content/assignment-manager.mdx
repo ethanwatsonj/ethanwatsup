@@ -1,0 +1,209 @@
+{/* Images live in public/assignment-manager. A Section's label shows in the side menu. */}
+
+<Hero logo="/logos/mcgraw-hill.png" role="Product Designer • PM, 4 Developers • Fall 2025">
+
+# SIMnet Assignment Manager
+
+For 40,000+ faculty, customer specialists were the only way to manage 6M+ student assignments. I designed Assignment Manager, from the architecture down to the interactions, so that they can edit and organize on their own.
+
+<Stats>
+  <Stat value="14% to 33%" label="Week 2 retention" />
+  <Stat value="20% to 90%" label="Task completion" />
+  <Stat value="Reduced by 40%" label="Specialist ticket volume" />
+</Stats>
+
+<Button href="https://assignment-manager-vert.vercel.app">Try Live Prototype</Button>
+
+</Hero>
+
+<Video src="/assignment-manager/assignment-manager.mp4" />
+
+<Body>
+
+## Context
+
+SIMnet is McGraw Hill's learning platform for computer software, and assignment management is where instructors live and breathe. Despite being the most-used feature in the product, it consistently ranked last in NPS.
+
+<Section id="define" label="Define">
+
+## Instructors hit two walls: finding features and using them
+
+The customer specialists I talked to all mentioned how instructors often **needed help** with already available features, and the analytics backed them up. When I tasked instructors (n=10), I uncovered the ones they struggled most on.
+
+<Metrics>
+  <Metric>Requested in every 4 out of 10 support tickets</Metric>
+  <Metric>23% avg funnel between edit, organize, or view</Metric>
+  <Metric>Only 20% could bulk-edit and organize on their own</Metric>
+</Metrics>
+
+## Instructors like Pam resorted to tedious workarounds
+
+The 5 instructors I interviewed brought clarity to what was challenging about management. For instructors like Pam, even when she navigated to the right space, she resorted to editing assignments one at a time just to get things done.
+
+<Image src="/assignment-manager/interview-insight.png" alt="Instructor interview insight over the Course Organizer" />
+
+## How might we help instructors find and use assignment management features on their own?
+
+<Journey>
+  <Moment>Discovers one workspace, assumes that's all there is</Moment>
+  <Moment>Hits a task it can't do, *unsure where else to look*</Moment>
+  <Split>
+    <Path>
+      <Moment alert>Calls support for a feature they can't find</Moment>
+    </Path>
+    <Path>
+      <Moment>Eventually navigates to the right workspace</Moment>
+      <Moment>Still can't complete task, *actions are buried and unexpected*</Moment>
+      <Moment alert>Calls support for a feature they can't figure out</Moment>
+    </Path>
+  </Split>
+</Journey>
+
+</Section>
+
+<Section id="design" label="Design">
+
+## One workspace eliminates instructors needing to context switch
+
+I unified everything into a tree grid – the same pattern used in Jira, Canvas, and Google Drive, with folders always visible and every action reachable without switching spaces.
+
+<Image src="/assignment-manager/one-workspace.png" alt="Unified assignment workspace tree grid" />
+
+<Demos>
+  <Demo title="Bulk Actions" src="/assignment-manager/demo-bulk-actions.mp4" />
+  <Demo title="Nested Assignments" src="/assignment-manager/demo-nested-assignments.mp4" />
+  <Demo title="Organizing" src="/assignment-manager/demo-organizing.mp4" />
+</Demos>
+
+## Bulk editing gets placed where instructors look first
+
+In the existing product, bulk editing was hidden under drag selections. Since it's a core action, I iterated on finding the right home for it.
+
+<Compare>
+  <Option src="/assignment-manager/bulk-bottom-bar.mp4" title="Bottom action bar" muted>
+    4 out of 15 instructors expected the actions column to perform a bulk action, not the bar below.
+  </Option>
+  <Option src="/assignment-manager/bulk-top-left.mp4" title="Top left bulk-actions">
+    All instructors successfully identified bulk scheduling and had the right expectations for how to activate it.
+  </Option>
+</Compare>
+
+## Dragging is expected to reorder, not select and take action
+
+Instructors expect drag to reorder, so I used checkboxes for selections and bulk edits instead. I moved bulk actions to the top left, where half of our core actions already lived.
+
+<Image src="/assignment-manager/reorder-table.png" alt="Assignment table with checkboxes for bulk actions, nested folders and drag handles for re-ordering" />
+
+## Nobody at the company could ship accessible drag-and-drop
+
+My PM and team couldn't agree on a solution because accessible references and pre-built grids all had gaps that made them fall short. Across the whole org, teams were cutting features from roadmaps and replacing drag interactions with single-click solutions.
+
+<Image src="/assignment-manager/one-click-menus.png" alt="Accessible drag-and-drop reference gaps" />
+
+## To break the deadlock, I learned both sides
+
+I dove into WCAG 2.2 AA criteria alongside our product requirements, understanding both sides well enough to find where they could meet. Accessibility annotations usually happen near delivery, but I moved them earlier so decisions could be made with both sides at the table.
+
+<Image src="/assignment-manager/accessibility-annotations.png" alt="Accessibility annotations mapped to product requirements" />
+
+## I assumed instructors wanted everything up front, but some still struggled
+
+<Insights>
+  <Insight title="100% of instructors instantly found assignment tools">
+    Bulk-editing, organizing, assigning and viewing were all clear.
+  </Insight>
+  <Insight title="One workspace was easier to understand than three">
+    The unified layout eliminated confusion from context switching.
+  </Insight>
+  <Insight title="Having bulk-editing and organizing together was too much" alert>
+    With checkboxes and drag handles side by side, instructors struggled, assuming checkboxes would re-order.
+  </Insight>
+</Insights>
+
+## Is a separate organize mode still discoverable?
+
+Instructors usually organize their assignments and schedule at the start of a semester, so I pitched putting organize into a separate yet identical mode.
+
+<Compare>
+  <Option src="/assignment-manager/organize-together.png" title="Both actions together" muted>
+    2 out of 5 instructors expected to bulk re-order with checkboxes. The other 3 weren't sure.
+  </Option>
+  <Option src="/assignment-manager/organize-separate.mp4" title="Separate modes">
+    5 out of 5 instructors successfully navigated to organize mode. All had the right expectations for both modes.
+  </Option>
+</Compare>
+
+## The healthiest level of nesting is a compromise
+
+<Compare>
+  <Option src="/assignment-manager/nesting-unlimited.png" title="If I had left nesting alone,">
+    Folders could end up looking like this; a nightmare for anyone using it.
+  </Option>
+  <Option src="/assignment-manager/nesting-canvas.png" title="Assignments also show up in Canvas">
+    Canvas, a parallel platform, has 1 level of nesting, and I wanted to mirror that.
+  </Option>
+</Compare>
+
+<Image src="/assignment-manager/drag-states.png" alt="Nested folder edge cases" />
+
+In reality, nested folders had heavy usage up to 3 levels and are a market differentiator, so I mapped edge cases with developers.
+
+<Image src="/assignment-manager/drag-behavior.png" alt="Final nesting rules with developers" />
+
+## The final solution: two modes, one workspace
+
+Stakeholders agreed, so I moved organize into its own space. An identical layout with drag handles instead of checkboxes made the transition feel familiar rather than learning something new. This removed confusion from them being together.
+
+<Video src="/assignment-manager/assignment-manager.mp4" />
+
+</Section>
+
+<Section id="impact" label="Impact">
+
+<Group>
+
+## Task completion jumped 20% → 90%
+
+The majority of instructors could complete core tasks like bulk-scheduling and organizing.
+
+## Week 2 retention went from 14% (2025) to 33% (2026)
+
+This was YoY in May, and I'm following retention during back-to-school season, and at the end of a semester to see if that number shifts.
+
+## Specialist ticket volume reduced by 40%
+
+Since full commercial release in summer 2026, tickets related to bulk-editing and organizing have effectively dropped to 0, significantly decreasing support time.
+
+</Group>
+
+## What instructors said
+
+<Insights>
+  <Quote color="green">"We all used the course organizer to move and update lessons—very intuitive."</Quote>
+  <Quote color="teal">"First, I really liked the look of it and the ease of making assignments. Changing dates in a group was so much easier."</Quote>
+  <Quote color="yellow">"Scheduling assignments and adjusting scheduling options like due dates was easy and seamless."</Quote>
+</Insights>
+
+## 9 designers & 4 products adopted my patterns
+
+The accessible tree grid interaction patterns solved my team's deadlock, and 9 other designers on 4 different products used it as reference.
+
+<Image src="/assignment-manager/pattern-adoption.png" alt="Designers adopting the tree grid patterns" />
+
+</Section>
+
+<Section id="reflection" label="Reflection">
+
+## Instincts are a starting point, not a conclusion
+
+I was convinced instructors wanted everything in one workspace; it's how I'd want it, and how anyone comfortable with modern software tools would expect it to work.
+
+Testing with instructors, however, told a different story, and I had to stay curious enough to let the data lead. The best solution wasn't the one I started with or the one I validated in the middle. It was the one testing found for us.
+
+<WideHeading>Know your product partners as well as you know your users</WideHeading>
+
+<Image src="/assignment-manager/collaboration.png" alt="Working with product partners" />
+
+</Section>
+
+</Body>

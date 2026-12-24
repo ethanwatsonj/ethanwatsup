@@ -1,240 +1,224 @@
+import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
+import type { ReactNode } from "react";
 
+import { Button } from "@/components/case-study/blocks";
+import { navLinks } from "@/components/case-study/layout";
+import { StickyNav } from "@/components/case-study/sticky-nav";
 import { CaseImage, CaseVideo } from "@/components/grabbit/media";
 import { SplicedCaseVideo } from "@/components/grabbit/spliced-video";
-import { StickyNav } from "@/components/grabbit/sticky-nav";
 import { SiteFooter } from "@/components/site-footer";
-import {
-  etcSection,
-  featureCards,
-  featureSections,
-  fileSuggestionSection,
-  grabbitMeta,
-  iosSection,
-} from "@/lib/grabbit-data";
+import GrabbitContent from "@/content/grabbit.mdx";
+import { imageSize } from "@/lib/image-size";
+
+/** Layout for the Grabbit page. The words and images are in content/grabbit.mdx. */
 
 const prose = "font-sans text-prose font-normal text-pretty text-ink-soft";
-const sectionHeading =
-  "font-sans text-heading text-ink";
-const cardHeading =
-  "font-sans text-subheading text-ink";
-const monthLabel =
-  "font-mono text-caption text-ink-muted";
+const caption = "font-mono text-caption text-ink-muted";
+
+function Hero({ children }: { children: ReactNode }) {
+  return (
+    <section className="flex w-full flex-col items-start desktop:py-10 [&>*+*]:mt-6 [&>h1+p]:mt-tight [&>p]:max-w-narrow">
+      {children}
+    </section>
+  );
+}
+
+function Links({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex w-fit flex-col items-start gap-6 tablet:flex-row tablet:items-center">
+      {children}
+    </div>
+  );
+}
+
+function TextLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex shrink-0 items-center justify-center font-sans text-prose text-blue-500 underline"
+    >
+      {children}
+    </a>
+  );
+}
+
+function Features({ children }: { children: ReactNode }) {
+  return (
+    <section className="flex w-full flex-col items-stretch gap-6 desktop:flex-row desktop:items-start">
+      {children}
+    </section>
+  );
+}
+
+function Feature({
+  title,
+  src,
+  children,
+}: {
+  title: string;
+  src: string;
+  children: ReactNode;
+}) {
+  return (
+    <article className="flex flex-1 flex-col gap-4 rounded-sm border border-neutral-200 bg-paper-soft p-4">
+      <div className="flex flex-col gap-2">
+        <h3 className="font-sans text-subheading text-ink">{title}</h3>
+        <div className={prose}>{children}</div>
+      </div>
+      <CaseImage src={src} alt={title} rounded="rounded-media" />
+    </article>
+  );
+}
+
+/** The months, with the side menu next to them on desktop. */
+function Changelog({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex w-full items-start gap-20">
+      <div className="flex min-w-0 flex-1 flex-col gap-section">{children}</div>
+      <StickyNav
+        items={navLinks(children)}
+        label="Grabbit changelog sections"
+      />
+    </div>
+  );
+}
+
+function Month({
+  id,
+  label,
+  children,
+}: {
+  id: string;
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      className="flex w-full scroll-mt-24 flex-col items-start gap-4"
+    >
+      <p className={caption}>{label}</p>
+      <div className="flex w-full flex-col [&>*+*]:mt-4 [&>*+h2]:mt-9 tablet:[&>*+h2]:mt-14 [&>h2+p]:mt-2 [&>p]:max-w-measure">
+        {children}
+      </div>
+    </section>
+  );
+}
+
+function Framed({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <figure className="flex min-w-0 flex-col gap-2">
+      <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 p-3">
+        {children}
+      </div>
+      <figcaption className={caption}>{label}</figcaption>
+    </figure>
+  );
+}
+
+/** Shows two strips of the recording, cropped to the file name and its button. */
+function After({ src }: { src: string }) {
+  return (
+    <Framed label="After">
+      <SplicedCaseVideo
+        src={src}
+        sourceWidth={3164}
+        y={76}
+        height={138}
+        gap={48}
+        panes={[
+          { x: 652, width: 1184 },
+          { x: 2988, width: 64 },
+        ]}
+        rounded="rounded-md"
+      />
+    </Framed>
+  );
+}
+
+async function Before({ src, alt }: { src: string; alt: string }) {
+  return (
+    <Framed label="Before">
+      <Image
+        src={src}
+        alt={alt}
+        {...(await imageSize(src))}
+        className="h-auto w-full"
+        sizes="(min-width: 1000px) 900px, calc(100vw - 32px)"
+      />
+    </Framed>
+  );
+}
+
+/** Text beside a phone recording. */
+function PhoneCard({ video, children }: { video: string; children: ReactNode }) {
+  return (
+    <div className="flex w-full flex-row items-center gap-4 rounded-sm border border-neutral-200 bg-paper-soft p-6">
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
+        {children}
+      </div>
+      <div className="w-px max-w-[280px] flex-1">
+        <CaseVideo
+          src={video}
+          rounded="rounded-4xl"
+          className="aspect-[230/500]"
+          objectCover
+        />
+      </div>
+    </div>
+  );
+}
+
+function SideBySide({ image, video }: { image: string; video: string }) {
+  return (
+    <div className="grid w-full grid-cols-3 gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
+      <div className="col-span-2">
+        <CaseImage src={image} rounded="rounded-md" />
+      </div>
+      <div className="col-span-1">
+        <CaseVideo src={video} rounded="rounded-md" />
+      </div>
+    </div>
+  );
+}
+
+const components: MDXComponents = {
+  h1: ({ children }) => (
+    <h1 className="w-full font-sans text-title text-ink">{children}</h1>
+  ),
+  h2: ({ children }) => (
+    <h2 className="w-full font-sans text-heading text-ink">{children}</h2>
+  ),
+  p: ({ children }) => <p className={`w-full ${prose}`}>{children}</p>,
+  Hero,
+  Links,
+  Button,
+  TextLink,
+  HeroVideo: ({ src }: { src: string }) => (
+    <CaseVideo src={src} rounded="rounded-sm" />
+  ),
+  Features,
+  Feature,
+  Changelog,
+  Month,
+  After,
+  Before,
+  PhoneCard,
+  SideBySide,
+  Video: ({ src }: { src: string }) => (
+    <CaseVideo src={src} rounded="rounded-md" />
+  ),
+};
 
 export function GrabbitPage() {
   return (
     <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-white pt-header">
       <div className="flex w-full max-w-case flex-col items-center">
         <main className="flex w-full flex-col gap-9 px-5 pb-16 pt-10 tablet:gap-14 tablet:px-10 tablet:py-6 desktop:gap-14 desktop:pb-16 desktop:pt-6">
-          {/* Hero */}
-          <section className="flex w-full flex-col items-start gap-6 p-0 desktop:py-10">
-            <div className="flex w-full flex-col gap-tight">
-              <h1 className="w-full text-start font-sans text-title text-ink">
-                {grabbitMeta.title}
-              </h1>
-
-              <p
-                className={`${prose} w-full max-w-narrow text-start text-ink-muted`}
-              >
-                {grabbitMeta.summary}
-              </p>
-            </div>
-
-            <div className="flex w-fit flex-col items-start gap-6 tablet:flex-row tablet:items-center">
-              <a
-                href={grabbitMeta.downloadHref}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex shrink-0 items-center justify-center rounded-sm bg-paper-muted px-4 py-3 font-sans text-label text-ink transition-colors hover:bg-neutral-200"
-              >
-                {grabbitMeta.downloadLabel}
-              </a>
-              <a
-                href={grabbitMeta.followHref}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex shrink-0 items-center justify-center font-sans text-prose text-blue-500 underline"
-              >
-                {grabbitMeta.followLabel}
-              </a>
-            </div>
-          </section>
-
-          <CaseVideo src={grabbitMeta.heroVideo} rounded="rounded-sm" />
-
-          {/* Feature cards */}
-          <section className="flex w-full flex-col items-stretch gap-6 desktop:flex-row desktop:items-start">
-            {featureCards.map((card) => (
-              <article
-                key={card.title}
-                className="flex flex-1 flex-col gap-4 rounded-sm border border-neutral-200 bg-paper-soft p-4"
-              >
-                <div className="flex flex-col gap-2">
-                  <h3 className={cardHeading}>{card.title}</h3>
-                  <p className={prose}>{card.body}</p>
-                </div>
-                <CaseImage
-                  src={card.src}
-                  alt={card.title}
-                  width={card.width}
-                  height={card.height}
-                  rounded="rounded-media"
-                />
-              </article>
-            ))}
-          </section>
-
-          <div className="flex w-full items-start gap-20">
-            <div className="flex min-w-0 flex-1 flex-col gap-section">
-              {/* December 2026 */}
-              <section
-                id="december-2026"
-                className="flex w-full scroll-mt-24 flex-col items-start gap-4"
-              >
-                <p className={monthLabel}>
-                  December 2026
-                </p>
-
-                <div className="flex w-full flex-col items-start gap-4">
-                  <div className="flex w-full flex-col items-start gap-2">
-                    <h2 className={`${sectionHeading} w-full text-start`}>
-                      {fileSuggestionSection.title}
-                    </h2>
-                    <p
-                      className={`${prose} w-full max-w-measure text-start text-ink-muted`}
-                    >
-                      {fileSuggestionSection.body}
-                    </p>
-                  </div>
-
-                  <div className="flex w-full flex-col gap-4">
-                    <figure className="flex min-w-0 flex-col gap-2">
-                      <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 p-3">
-                        <SplicedCaseVideo
-                          src={fileSuggestionSection.after.src}
-                          sourceWidth={fileSuggestionSection.after.topCrop.sourceWidth}
-                          y={fileSuggestionSection.after.topCrop.y}
-                          height={fileSuggestionSection.after.topCrop.height}
-                          gap={fileSuggestionSection.after.topCrop.gap}
-                          panes={fileSuggestionSection.after.topCrop.panes}
-                          rounded="rounded-md"
-                        />
-                      </div>
-                      <figcaption className={monthLabel}>
-                        {fileSuggestionSection.after.label}
-                      </figcaption>
-                    </figure>
-
-                    <figure className="flex min-w-0 flex-col gap-2">
-                      <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 p-3">
-                        <Image
-                          src={fileSuggestionSection.before.src}
-                          alt={fileSuggestionSection.before.alt}
-                          width={fileSuggestionSection.before.width}
-                          height={fileSuggestionSection.before.height}
-                          className="h-auto w-full"
-                          sizes="(min-width: 1000px) 900px, calc(100vw - 32px)"
-                        />
-                      </div>
-                      <figcaption className={monthLabel}>
-                        {fileSuggestionSection.before.label}
-                      </figcaption>
-                    </figure>
-                  </div>
-                </div>
-              </section>
-
-              {/* October 2026 */}
-              <section
-                id="october-2026"
-                className="flex w-full scroll-mt-24 flex-col items-start gap-4"
-              >
-                <p className={monthLabel}>
-                  October 2026
-                </p>
-
-                {/* iOS */}
-                <div className="flex w-full flex-row items-center gap-4 rounded-sm border border-neutral-200 bg-paper-soft p-6">
-                  <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
-                    <h2 className={`${sectionHeading} w-full text-start`}>
-                      {iosSection.title}
-                    </h2>
-                    <p className={`${prose} w-full text-start`}>
-                      {iosSection.body}
-                    </p>
-                  </div>
-                  <div className="w-px max-w-[280px] flex-1">
-                    <CaseVideo
-                      src={iosSection.video}
-                      rounded="rounded-4xl"
-                      className="aspect-[230/500]"
-                      objectCover
-                    />
-                  </div>
-                </div>
-              </section>
-
-              {/* Summer 2026 */}
-              <section
-                id="summer-2026"
-                className="flex w-full scroll-mt-24 flex-col items-start gap-4"
-              >
-                <p className={monthLabel}>
-                  Summer 2026
-                </p>
-
-                <div className="flex w-full flex-col gap-9 tablet:gap-14">
-                  {/* Feature demos */}
-                  {featureSections.map((section) => (
-                    <div
-                      key={section.title}
-                      className="flex w-full flex-col items-start gap-4"
-                    >
-                      <div className="flex w-full flex-col items-start gap-2">
-                        <h2 className={`${sectionHeading} w-full text-start`}>
-                          {section.title}
-                        </h2>
-                        {section.body ? (
-                          <p
-                            className={`${prose} w-full max-w-measure text-start text-ink-muted`}
-                          >
-                            {section.body}
-                          </p>
-                        ) : null}
-                      </div>
-                      <CaseVideo src={section.media.src} rounded="rounded-md" />
-                    </div>
-                  ))}
-
-                  {/* Etc */}
-                  <div className="flex w-full flex-col items-start gap-4">
-                    <h2 className={`${sectionHeading} w-full text-start`}>
-                      {etcSection.title}
-                    </h2>
-                    <div className="grid w-full grid-cols-3 gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
-                      <div className="col-span-2">
-                        <CaseImage
-                          src={etcSection.image.src}
-                          alt=""
-                          width={etcSection.image.width}
-                          height={etcSection.image.height}
-                          rounded="rounded-md"
-                        />
-                      </div>
-                      <div className="col-span-1">
-                        <CaseVideo
-                          src={etcSection.video}
-                          rounded="rounded-md"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
-            </div>
-
-            <StickyNav />
-          </div>
+          <GrabbitContent components={components} />
         </main>
       </div>
       <SiteFooter />

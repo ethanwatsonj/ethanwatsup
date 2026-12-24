@@ -1,0 +1,150 @@
+{/* Images live in public/knowt-streaks. A Section's label shows in the side menu. */}
+
+<Hero>
+
+# Knowt Streaks
+
+Knowt was growing by 20,000 users each month, but many weren't staying after the first week. I worked directly with the CEO to design Knowt Streaks: a 0-to-1 feature that motivates learners to develop consistent study habits.
+
+<Stats>
+  <Stat value="UX Research, Product Design" label="Role" />
+  <Stat value="1 CEO, Founder" label="Team" />
+  <Stat value="2 weeks" label="Timeline" />
+</Stats>
+
+</Hero>
+
+<Image src="/knowt-streaks/hero.png" alt="Knowt Streaks screens for home, streak progress, and goals" preload />
+
+<Body>
+
+<Section id="overview-1" label="Overview">
+
+<Label>Context</Label>
+
+Knowt is a flashcard app for anything from studying for school exams to practicing language vocabulary.
+
+</Section>
+
+<Section id="empathize" label="Empathize">
+
+## Knowt was growing fast, but 70% of new users never came back after their first week.
+
+I reached out to 3 individuals with different backgrounds to understand their goals, needs, and motivations when it comes to studying with Knowt.
+
+<Cards>
+  <Card title="Aspiring medical student">
+    Studying for the MCAT and needed structure, consistency, and a way to track progress over long study sessions.
+  </Card>
+  <Card title="High school AP student">
+    Balancing multiple exams and motivated by grades, sharing progress with friends, and already emotionally attached to Kai
+  </Card>
+  <Card title="Life-long language learner">
+    Driven by intrinsic motivation but prone to falling off without external nudges
+  </Card>
+</Cards>
+
+## Common goals
+
+<Cards>
+  <Card>Choose whether to participate and receive notifications</Card>
+  <Card>Share their progress with friends for motivation</Card>
+  <Card>Review, analyze, and plan through a simple calendar</Card>
+</Cards>
+
+## Why Streaks?
+
+<Cards layout="rows">
+  <Card title="User needs">Motivation to study consistently for exams and language goals</Card>
+  <Card title="But, currently">Users are limited to simple push notifications and their own will power</Card>
+  <Card title="So, let's">Introduce a streaks feature to keep users accountable and meet study goals</Card>
+</Cards>
+
+</Section>
+
+<Section id="objective" label="Objective">
+
+## What shape will this feature take?
+
+Individuals I interviewed mentioned helpful streak features like Duolingo and Anki that keep them motivated while studying for exams and languages, so I reviewed them and analyzed the features best suited for Knowt.
+
+<Image src="/knowt-streaks/anki-and-duolingo.png" alt="Anki heatmap and Duolingo streak references" />
+
+Passive Streaks like Anki's Heatmap were shareable, but not externally motivating. Active Streaks like Duolingo's Owl were good at motivating people outside the app with their mascot, notifications, and gamification.
+
+<Image src="/knowt-streaks/streaks-compared.png" alt="Comparison of Anki Heatmap, Duolingo Streaks, and Knowt Streaks" />
+
+## Defining the necessary features
+
+Before wire-framing, I laid out the experience at each stage of the streaks feature to make sure wireframes reflected what users expected at each stage of their journey from awareness to logging in 20 days after their last streak day.
+
+<Image src="/knowt-streaks/journey-map.png" alt="Knowt Streaks journey map from awareness to long term use" />
+
+</Section>
+
+<Section id="iteration" label="Iteration">
+
+## Students seek an optional feature for setting goals, staying motivated, and sharing progress.
+
+## Passive vs. Active Streaks
+
+<Compare>
+  <Option src="/knowt-streaks/passive.mp4" title="Passive" phone>
+    For passive, having a long list of streak history allowed users to screen record/capture and promotes share-ability at the cost of additional features below it. It was copy-able, like Anki, to show how many streak days you have. On the upside, there was space for a quick preview at the top.
+  </Option>
+  <Option src="/knowt-streaks/active.mp4" title="Active" phone>
+    With active, a short calendar leaves space for other items like goals. There was also the opportunity to add a more active, informative calendar with exam dates visible.
+  </Option>
+</Compare>
+
+## Goldilocks Streaks – Not too active, not too passive
+
+Students want an easy way to set goals, stay motivated, and share with friends. The feature should be optional, set goals by minutes or cards per day, shoutout Kai (fan favorite), and promote share-ability/flex-ability.
+
+## Integrating throughout Knowt
+
+I explored putting the streaks feature as a modal above quizzes, the primary action, but it hides them. Putting streaks below risks users not ever discovering streaks. Placing streaks on the profile page was also invisible, as most users rarely visited it. For an optional feature, placing streaks in the top bar where it is visible and non-intrusive help learners get to quizzes and other content.
+
+<Image src="/knowt-streaks/placement-experiments.png" alt="Streaks placement experiments on the Knowt home screen" />
+
+After a quiz is taken, it was important to notify the user that they are making progress on their streak. Using Kai to tie everything together allowed the screen to not change but provide additional information.
+
+<Image src="/knowt-streaks/after-a-quiz.png" alt="Streak progress shown after a quiz" />
+
+</Section>
+
+<Section id="features" label="Key Features">
+
+## Key features
+
+<PhoneVideo src="/knowt-streaks/key-features.mp4" framed />
+
+## Streaks – Goal setting, sharing, & motivating
+
+Streaks is a non intrusive feature to motivate learners to study consistently. They can create goals that aim to complete a certain amount of cards or time per day.
+
+The calendar lets users analyze their past results and plan for exam dates.
+
+<Image src="/knowt-streaks/goals-and-calendar.png" alt="Knowt Streaks goal and calendar screens" />
+
+## Integrated throughout Knowt
+
+Streaks are present on the home screen and after the first quiz of the day. The feature needed to be optional and simple so learners could stay focused on studying.
+
+<Image src="/knowt-streaks/quiz-reminder.png" alt="Streak reminder after a quiz compared with the previous screen" />
+
+## Rewarding learners
+
+Streaks reward learners in small ways throughout the site and serve as reminders of the progress they are making towards their learning goals.
+
+</Section>
+
+<Section id="reflect" label="Reflection">
+
+## Reflection
+
+I really enjoyed this passion project as I involved a heavy amount of research to inform decisions I made. I got to practice integrating a feature into an existing app, using their design system, and creating graphics to gain buy-in for this feature!
+
+</Section>
+
+</Body>

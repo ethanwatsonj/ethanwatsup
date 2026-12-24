@@ -1,4 +1,6 @@
-import { AiReaderPage } from "@/components/ai-reader/ai-reader-page";
+import { CaseStudyPage } from "@/components/case-study/layout";
+import { caseStudyComponents } from "@/components/case-study/mdx";
+import Content from "@/content/ai-reader.mdx";
 import { shareMetadata } from "@/lib/share-metadata";
 
 export const metadata = shareMetadata({
@@ -10,5 +12,9 @@ export const metadata = shareMetadata({
 });
 
 export default function AiReader() {
-  return <AiReaderPage />;
+  return (
+    <CaseStudyPage>
+      <Content components={caseStudyComponents} />
+    </CaseStudyPage>
+  );
 }

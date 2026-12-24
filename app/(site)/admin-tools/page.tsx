@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
-import { AdminToolsPage } from "@/components/admin-tools/admin-tools-page";
+import { CaseStudyPage } from "@/components/case-study/layout";
+import { caseStudyComponents } from "@/components/case-study/mdx";
+import Content from "@/content/admin-tools.mdx";
 
 export const metadata: Metadata = {
   title: "Admin tools, pairing and analytics — Ethan Watson",
@@ -8,5 +10,9 @@ export const metadata: Metadata = {
 };
 
 export default function AdminTools() {
-  return <AdminToolsPage />;
+  return (
+    <CaseStudyPage>
+      <Content components={caseStudyComponents} />
+    </CaseStudyPage>
+  );
 }

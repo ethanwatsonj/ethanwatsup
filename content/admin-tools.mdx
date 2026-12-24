@@ -1,0 +1,153 @@
+{/* Images live in public/admin-tools. A Section's label shows in the side menu. */}
+
+<Hero logo="/logos/mcgraw-hill.png" role="Founding Product Designer • PM, 3 Developers • Fall 2026">
+
+# Admin tools, pairing and analytics
+
+In the summer of 2026, McGraw Hill's Higher Education team decided to invest in their first dedicated platform for admins. I joined the team as the lead and sole designer, first focusing on growth and platform-agnostic tools like Multiple Course Pairing.
+
+<Stats>
+  <Stat value="0 to 5 accounts" label="Beta adopters" />
+  <Stat value="~1 week to 32min" label="API workflow completion speed" />
+  <Stat value="32" label="Initial NPS score" />
+</Stats>
+
+<Button href="https://axis-hype.vercel.app">Try Live Prototype</Button>
+
+</Hero>
+
+<Body>
+
+## Context
+
+AXIS brings an institution's McGraw Hill courses, people and reports into one place, across Connect, SIMnet, ALEKS and Sharpen. One of an admin's biggest jobs there is pairing: linking each course in their school's LMS to its McGraw Hill platform.
+
+<Section id="define" label="Define">
+
+## Pairing one course at a time cost many admins a week
+
+Admins had no way to pair courses together, so the work grew with every section they were responsible for, right before a semester started.
+
+<Metrics>
+  <Metric>Only one course could be paired at a time</Metric>
+  <Metric>15 to 80 sections to pair per course, every semester</Metric>
+  <Metric>A full week of work for many admins before classes start</Metric>
+</Metrics>
+
+## When something went wrong, admins had to impersonate the instructor
+
+Assignments might not be linked correctly, or a setting could be off, like an instructor being added as a secondary instructor. To fix it, the admin had to step into that instructor's account.
+
+## Interviews with ~15 admins set the priority
+
+Before I joined, an external team sat down with about 15 admins to map their weekly workload and ask which tools would matter most. I analyzed those interviews and helped set our priorities from them.
+
+</Section>
+
+<Section id="design" label="Design">
+
+## Should pairing be linear or non-linear?
+
+My first rounds in May were linear: select copies, review the pairings, then watch them run. In June I put that stepped workflow next to an in-line version, where admins could pair straight from their course list.
+
+<Pair>
+  <Figure
+    src="/admin-tools/iteration-stepped.png"
+    alt="Select Unpaired Courses to Pair screen with six copies selected and Cancel and Pair buttons"
+    caption="June: a separate workflow for pairing"
+  />
+  <Figure
+    src="/admin-tools/iteration-in-line.png"
+    alt="Course Pairings table with checkboxes and a Pair Course Copies button above it"
+    caption="June: pairing in line with the course list"
+  />
+</Pair>
+
+The question came back in December, when we looked at dropping admins straight into a pairing workflow. It kept them focused, but they had to back out of it to manage the rest of their courses. The course list matched how admins think about their work, and how other McGraw Hill platforms handle courses and assignments. The current design starts from the list.
+
+## How do you design around one parent course at a time?
+
+In August we had to limit each batch to copies of a single parent course. We started with checkboxes that locked every other group once an admin picked a course. In September I tried a single choice per parent course, so the limit was clear before anyone ran into it.
+
+<Pair>
+  <Figure
+    src="/admin-tools/iteration-one-parent-checkbox.png"
+    alt="Course table with locked checkboxes and a tooltip saying you can only select courses from one parent course at a time"
+    caption="Before: other groups lock after the first selection"
+  />
+  <Figure
+    src="/admin-tools/iteration-one-parent-radio.png"
+    alt="Course table with one radio button per parent course and all four copies of the selected parent highlighted"
+    caption="September: pick one parent, get all of its copies"
+  />
+</Pair>
+
+That was clearer, but it was all or nothing. Admins couldn't pair only a few copies, or select everything at once. The current design removes the limit, so one batch can include courses from anywhere in the list.
+
+## Cards or a table?
+
+In November I explored other ways to show parent courses and their copies. Cards gave each parent its own Pair button. A split view let admins move between parents without losing their place, but left less room for the table on a laptop.
+
+<Pair>
+  <Figure
+    src="/admin-tools/iteration-cards.png"
+    alt="Parent courses as expandable cards, each with a count of unpaired copies and a Pair Copies button"
+    caption="November: expandable cards"
+  />
+  <Figure
+    src="/admin-tools/iteration-split-view.png"
+    alt="Parent courses listed on the left with the selected course and its four copies on the right"
+    caption="November: split view"
+  />
+</Pair>
+
+Cards worked well for viewing courses, but not for filtering and acting on many of them. Nesting copies under a parent would also struggle once a course could pair with more than one platform. The current design is one flat table, where admins can filter, compare and select across every course.
+
+<Image src="/admin-tools/pairing-table.jpg" alt="Manage Courses table with 15 accounting courses selected and a Pair Courses action" />
+
+## One by one on a single screen, or one bulk batch?
+
+In May, each copy opened its own setup, where the admin confirmed the platform and picked an instructor. We chose the batch instead. Admins select their courses first, then assign every instructor on one screen. If a course has no instructor in the LMS, they find out before pairing starts.
+
+<Image src="/admin-tools/iteration-assign-instructors.png" alt="Assign Instructors screen listing three course copies, one flagged as missing an LMS instructor" />
+
+## Where should progress live?
+
+The June prototype sent admins to a separate activity log. A later version returned them to the course list with everything collapsed, so it looked like nothing had changed. In the current design, courses move through a queue in the same table, and each row shows its own progress.
+
+<Pair>
+  <Figure
+    src="/admin-tools/iteration-activity-log.jpg"
+    alt="Activity Log page listing four course pairings with a progress bar for each"
+    caption="June: progress in a separate activity log"
+  />
+  <Figure
+    src="/admin-tools/pairing-progress.jpg"
+    alt="Manage Courses table with one course pairing and others waiting in the queue"
+    caption="Current design: progress in each row"
+  />
+</Pair>
+
+## The solution: filter, select, pair
+
+An admin can narrow the list to one program, select every course in it and pair them together. A notification lets them know when the batch is done.
+
+<Video src="/admin-tools/bulk-pairing.mp4" />
+
+</Section>
+
+<Section id="vision" label="Vision">
+
+## Where the vision landed
+
+This film shows where we took AXIS. It was highly successful within the company and at the admin onsite we organized, where we gathered feedback on AXIS as a platform and on the first version of bulk course pairing.
+
+<Film
+  src="/admin-tools/axis-launch-film.mp4"
+  poster="/admin-tools/axis-launch-film-poster.jpg"
+  label="AXIS launch film, with music"
+/>
+
+</Section>
+
+</Body>

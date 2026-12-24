@@ -1,4 +1,6 @@
-import { AssignmentManagerPage } from "@/components/assignment-manager/assignment-manager-page";
+import { CaseStudyPage } from "@/components/case-study/layout";
+import { caseStudyComponents } from "@/components/case-study/mdx";
+import Content from "@/content/assignment-manager.mdx";
 import { shareMetadata } from "@/lib/share-metadata";
 
 export const metadata = shareMetadata({
@@ -10,5 +12,9 @@ export const metadata = shareMetadata({
 });
 
 export default function AssignmentManager() {
-  return <AssignmentManagerPage />;
+  return (
+    <CaseStudyPage>
+      <Content components={caseStudyComponents} />
+    </CaseStudyPage>
+  );
 }

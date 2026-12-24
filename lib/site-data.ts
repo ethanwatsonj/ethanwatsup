@@ -102,7 +102,7 @@ export const featuredProjects: WorkItem[] = [
     blurb: "Boosting student engagement by 2.1x with a gen-AI learning tool during homework",
     href: "/ai-reader",
     image: "/framer/YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
-    video: "/framer/skMxBIxsWj2wCN1Z7xxmTy3eFZQ.mp4",
+    video: "/ai-reader/ai-reader.mp4",
   },
   {
     title: "Kom Browser",

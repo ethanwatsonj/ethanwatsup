@@ -31,6 +31,15 @@ export type LabItem = {
   href?: string;
   /** Public GitHub repository, linked from a button under the text. */
   repoHref?: string;
+  /** Live website, linked from a button under the text. */
+  siteHref?: string;
+  /** Stills shown under the other media on the item's own page, not on the Lab grid. */
+  pageImages?: readonly {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  }[];
 };
 
 export const labItems: LabItem[] = [
@@ -182,8 +191,29 @@ export const labItems: LabItem[] = [
   {
     id: "map-animation",
     title: "Map Animation",
-    body: "Associated with a Drug Data Research Center",
+    body: "I designed the website and identity for the Southern Regional Drug Data Research Center, including this animated map.",
     video: "/framer/xaEDzBR7S0Hci8ERbsPqIV7kgP8.mp4",
+    siteHref: "https://srddrc.com/home",
+    pageImages: [
+      {
+        src: "/lab/ddrc-home.jpg",
+        alt: "Drug Data Research Center home page with the logo, navigation, and map of southern states",
+        width: 2400,
+        height: 1798,
+      },
+      {
+        src: "/lab/ddrc-datasets.jpg",
+        alt: "Dataset Library page with filters and six dataset cards",
+        width: 2400,
+        height: 2000,
+      },
+      {
+        src: "/lab/ddrc-updates.jpg",
+        alt: "Home page sections showing research updates and the groups the center serves",
+        width: 2400,
+        height: 2445,
+      },
+    ],
   },
   {
     id: "kom",
