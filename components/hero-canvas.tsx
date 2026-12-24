@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 /** Pixel backdrop for a page's top band. `start` draws on it and returns its cleanup. */
 export function HeroCanvas({
@@ -10,7 +10,8 @@ export function HeroCanvas({
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
-  useEffect(() => {
+  // Runs before the browser paints, so one page's canvas can pick up from another's
+  useLayoutEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
     return start(canvas);

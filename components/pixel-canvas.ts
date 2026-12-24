@@ -4,7 +4,7 @@ const CELL = 8;
 const STEP = 10;
 const BG = "#ffffff"; // same as the page background
 
-function fade(t: number) {
+export function fade(t: number) {
   return t * t * t * (t * (t * 6 - 15) + 10);
 }
 export function lerp(a: number, b: number, t: number) {
@@ -157,7 +157,11 @@ export function startPixelCanvas(
   if (canvas.parentElement) ro.observe(canvas.parentElement);
   ro.observe(canvas);
   window.addEventListener("resize", resize);
-  if (!still) raf = requestAnimationFrame(loop);
+  // Draw right away, so moving between pages never shows an empty frame
+  if (!still) {
+    paint(0);
+    raf = requestAnimationFrame(loop);
+  }
 
   return () => {
     cancelAnimationFrame(raf);

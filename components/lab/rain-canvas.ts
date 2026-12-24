@@ -1,6 +1,8 @@
 /** Pixel rain for the top of the Lab page, on the same grid as the home page clouds. */
 
+import { cloudsJustLeft, drawClouds } from "@/components/home/cloud-canvas";
 import {
+  fade,
   makePerm,
   noise2,
   paintCell,
@@ -40,6 +42,16 @@ const CLOUD_SHADE = 244;
 const DROP_INSET = 1; // loose drops look bigger than packed cloud squares, so they are 6px, not 8
 const GATHER_ROWS = 6; // drops reach full strength by here, clear of the header links
 
+// Coming from the home page, its clouds evaporate, this page's cloud gathers in
+// their place, and then the rain starts. The steps overlap. In seconds.
+const LEAVE = 3.6;
+const SETTLE_FROM = 1.4;
+const SETTLE_TO = 4;
+const RAIN_FROM = 2.4;
+
+const progress = (time: number, from: number, to: number) =>
+  Math.max(0, Math.min(1, (time - from) / (to - from)));
+
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 const wholeBetween = (min: number, max: number) =>
   Math.floor(between(min, max + 1));
@@ -55,16 +67,19 @@ function makeDrop(layer: Layer, cols: number, y: number): Drop {
   };
 }
 
-function makeDrops(cols: number, rows: number) {
+/** Spread over the page, or, for rain that is about to start, waiting above it. */
+function makeDrops(cols: number, rows: number, waiting: boolean) {
   return LAYERS.flatMap((layer) =>
     Array.from({ length: Math.round(cols * layer.perColumn) }, () =>
-      makeDrop(layer, cols, between(0, rows)),
+      makeDrop(layer, cols, waiting ? between(-rows, 0) : between(0, rows)),
     ),
   );
 }
 
 export function startRainCanvas(canvas: HTMLCanvasElement) {
   const X = makePerm();
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clouds = still ? null : cloudsJustLeft();
   let drops: Drop[] = [];
   let size = "";
 
@@ -73,11 +88,18 @@ export function startRainCanvas(canvas: HTMLCanvasElement) {
     (ctx, { cols, rows, time, delta }) => {
       if (size !== `${cols}x${rows}`) {
         size = `${cols}x${rows}`;
-        drops = makeDrops(cols, rows);
+        drops = makeDrops(cols, rows, clouds !== null && time < RAIN_FROM);
+      }
+      const raining = !clouds || time >= RAIN_FROM;
+      const settled = clouds ? fade(progress(time, SETTLE_FROM, SETTLE_TO)) : 1;
+
+      if (clouds && time < LEAVE) {
+        const scene = { ...clouds, time: clouds.time + time };
+        drawClouds(ctx, scene, cols, progress(time, 0, LEAVE));
       }
 
       drops.forEach((drop, index) => {
-        drop.y += drop.speed * delta;
+        if (raining) drop.y += drop.speed * delta;
         const { layer, col, bar, trail } = drop;
         const bottom = Math.floor(drop.y);
         const top = bottom - bar + 1;
@@ -102,6 +124,7 @@ export function startRainCanvas(canvas: HTMLCanvasElement) {
       });
 
       // The cloud goes over the drops, so they appear to fall out of it
+      ctx.globalAlpha = settled;
       for (let row = 0; row < CLOUD_REACH; row++) {
         for (let col = 0; col < cols; col++) {
           const billow = noise2(X, col * 0.05 + time * 0.08, 4.7) * 8;
@@ -115,7 +138,8 @@ export function startRainCanvas(canvas: HTMLCanvasElement) {
           paintCell(ctx, col, row, `rgba(${shade}, ${shade}, ${shade}, ${soft(depth)})`);
         }
       }
+      ctx.globalAlpha = 1;
     },
-    { still: window.matchMedia("(prefers-reduced-motion: reduce)").matches },
+    { still },
   );
 }
