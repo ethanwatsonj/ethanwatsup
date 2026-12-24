@@ -161,9 +161,8 @@ export function AssignmentManagerPage() {
               <SectionBlock title="Context">
                 <p className={`${prose} ${measure}`}>
                   SIMnet is McGraw Hill&apos;s learning platform for computer
-                  software, and assignment management is where instructors live
-                  and breathe. Despite being the most-used feature in the
-                  product, it consistently ranked last in NPS.
+                  software. Assignment management is its most-used feature, yet
+                  it consistently ranked last in NPS.
                 </p>
               </SectionBlock>
 
@@ -174,14 +173,11 @@ export function AssignmentManagerPage() {
               >
                 <SectionBlock title="Instructors hit two walls: finding features and using them">
                   <p className={`${prose} ${measure}`}>
-                    Customer specialists I spoke with shared similar stories
-                    about instructors most often{" "}
-                    <strong className="font-semibold text-ink-soft">
-                      needing help
-                    </strong>{" "}
-                    on already available features, and the analytics backed them
-                    up. When I tasked instructors (n=10), I uncovered the ones
-                    they struggled most on.
+                    The customer specialists I talked to all mentioned how
+                    instructors often needed help with already available
+                    features, and the analytics backed them up. When I tasked
+                    instructors (n=10), I uncovered the ones they struggled most
+                    on.
                   </p>
 
                   <div className="flex w-full flex-col gap-2 rounded-md bg-neutral-100 p-4 tablet:flex-row">
@@ -198,10 +194,9 @@ export function AssignmentManagerPage() {
 
                 <SectionBlock title="Instructors like Pam resorted to tedious workarounds">
                   <p className={`${prose} ${measure}`}>
-                    The 5 instructors I interviewed brought clarity to what was
-                    challenging about management. For instructors like Pam, even
-                    when she navigated to the right space, she resorted to
-                    editing assignments one at a time just to get things done.
+                    I interviewed 5 instructors. Even when Pam found the right
+                    space, she edited assignments one at a time just to get
+                    things done.
                   </p>
                   <CaseImage
                     src="/framer/xZFFonnLG2i7YLrh5tvjgPS7BWE.png"
@@ -258,9 +253,9 @@ export function AssignmentManagerPage() {
               >
                 <SectionBlock title="One workspace eliminates instructors needing to context switch">
                   <p className={`${prose} ${measure}`}>
-                    I unified everything into a tree grid – the same pattern
-                    used in Jira, Canvas, and Google Drive, with folders always
-                    visible and every action reachable without switching spaces.
+                    I unified everything into a tree grid, the same pattern used
+                    in Jira, Canvas, and Google Drive. Folders are always
+                    visible and every action is reachable.
                   </p>
                   <CaseImage
                     src="/framer/M3xp4XdcJgGy2Tubyye7NNXJ74E.png"
@@ -280,18 +275,17 @@ export function AssignmentManagerPage() {
 
                 <SectionBlock title="Bulk editing gets placed where instructors look first">
                   <p className={`${prose} ${measure}`}>
-                    In the existing product, bulk editing was hidden under drag
-                    selections. Since it&apos;s a core action, I iterated on
-                    finding the right home for it.
+                    Bulk editing is a core action, but it was hidden under drag
+                    selections. I iterated to find its right home.
                   </p>
                   <ComparePair items={bulkPlacement} />
                 </SectionBlock>
 
                 <SectionBlock title="Dragging is expected to reorder, not select and take action">
                   <p className={`${prose} ${measure}`}>
-                    Instructors expect drag to reorder, so I used checkboxes for
-                    selections and bulk edits instead. I moved bulk actions to
-                    the top left, where half of our core actions already lived.
+                    I used checkboxes for selections and bulk edits instead, and
+                    moved bulk actions to the top left, where half of our core
+                    actions already lived.
                   </p>
                   <CaseImage
                     src="/assignment-manager/reorder-table.png"
@@ -301,11 +295,10 @@ export function AssignmentManagerPage() {
 
                 <SectionBlock title="Nobody at the company could ship accessible drag-and-drop">
                   <p className={`${prose} ${measure}`}>
-                    My PM and team couldn&apos;t agree on a solution because
-                    accessible references and pre-built grids all had gaps that
-                    made them fall short. Across the whole org, teams were
-                    cutting features from roadmaps and replacing drag
-                    interactions with single-click solutions.
+                    Accessible references and pre-built grids all had gaps, so
+                    my PM and team couldn&apos;t agree on a solution. Across the
+                    org, teams were cutting features or replacing drag with
+                    single-click solutions.
                   </p>
                   <CaseImage
                     src="/assignment-manager/one-click-menus.png"
@@ -315,11 +308,10 @@ export function AssignmentManagerPage() {
 
                 <SectionBlock title="To break the deadlock, I learned both sides">
                   <p className={`${prose} ${measure}`}>
-                    I dove into WCAG 2.2 AA criteria alongside our product
-                    requirements, understanding both sides well enough to find
-                    where they could meet. Accessibility annotations usually
-                    happen near delivery, but I moved them earlier so decisions
-                    could be made with both sides at the table.
+                    I studied WCAG 2.2 AA alongside our product requirements to
+                    find where they could meet. I also moved accessibility
+                    annotations earlier, so decisions could be made with both
+                    sides at the table.
                   </p>
                   <CaseImage
                     src="/assignment-manager/accessibility-annotations.png"
@@ -363,9 +355,8 @@ export function AssignmentManagerPage() {
 
                 <SectionBlock title="Is a separate organize mode still discoverable?">
                   <p className={`${prose} ${measure}`}>
-                    Instructors usually organize their assignments and schedule
-                    at the start of a semester, so I pitched putting organize
-                    into a separate yet identical mode.
+                    Instructors usually organize at the start of a semester, so
+                    I pitched a separate yet identical mode for it.
                   </p>
                   <ComparePair items={organizeModes} />
                 </SectionBlock>
@@ -392,8 +383,8 @@ export function AssignmentManagerPage() {
                     alt="Nested folder edge cases"
                   />
                   <p className={`${prose} ${measure}`}>
-                    In reality, nested folders had heavy usage up to 3 levels
-                    and are a market differentiator, so I mapped edge cases with
+                    In reality, nested folders were heavily used up to 3 levels and
+                    are a market differentiator, so I mapped edge cases with
                     developers.
                   </p>
                   <CaseImage
@@ -404,11 +395,9 @@ export function AssignmentManagerPage() {
 
                 <SectionBlock title="The final solution: two modes, one workspace">
                   <p className={`${prose} ${measure}`}>
-                    Stakeholders agreed, so I moved organize into its own space.
-                    An identical layout with drag handles instead of checkboxes
-                    made the transition feel familiar rather than learning
-                    something new. This removed confusion from them being
-                    together.
+                    Stakeholders agreed, so I moved organize into its own mode.
+                    The layout is identical, with drag handles instead of
+                    checkboxes, so the switch feels familiar.
                   </p>
                   <CaseVideo src={assignmentManagerMeta.heroVideo} />
                 </SectionBlock>
@@ -442,9 +431,8 @@ export function AssignmentManagerPage() {
 
                 <SectionBlock title="9 designers & 4 products adopted my patterns">
                   <p className={`${prose} ${measure}`}>
-                    The accessible tree grid interaction patterns solved my
-                    team&apos;s deadlock, and 9 other designers on 4 different
-                    products used it as reference.
+                    The accessible tree grid solved my team&apos;s deadlock,
+                    then became a reference for other teams.
                   </p>
                   <CaseImage
                     src="/assignment-manager/pattern-adoption.png"
@@ -462,16 +450,12 @@ export function AssignmentManagerPage() {
                   <div className={`flex flex-col gap-4 ${measure}`}>
                     <p className={prose}>
                       I was convinced instructors wanted everything in one
-                      workspace; it&apos;s how I&apos;d want it, and how anyone
-                      comfortable with modern software tools would expect it to
-                      work.
+                      workspace; it&apos;s how I&apos;d want it.
                     </p>
                     <p className={prose}>
-                      Testing with instructors, however, told a different story,
-                      and I had to stay curious enough to let the data lead. The
-                      best solution wasn&apos;t the one I started with or the
-                      one I validated in the middle. It was the one testing
-                      found for us.
+                      Testing told a different story. The best solution
+                      wasn&apos;t the one I started with or the one I validated
+                      in the middle. It was the one testing found for us.
                     </p>
                   </div>
                 </SectionBlock>

@@ -3,7 +3,7 @@ export const assignmentManagerMeta = {
   role: "Product Designer • PM, 4 Developers • Fall 2025",
   logo: "/framer/734Lrh7K4miVgm5nTGrwJSGY40.png",
   summary:
-    "For 40,000+ faculty each semester, customer specialists were the only way to manage 6M+ student assignments. I led the Assignment Manager redesign, from the architecture down to the interactions, so that they can edit and organize on their own.",
+    "For 40,000+ faculty, customer specialists were the only way to manage 6M+ student assignments. I designed Assignment Manager, from the architecture down to the interactions, so that they can edit and organize on their own.",
   prototypeHref: "https://assignment-manager-vert.vercel.app",
   heroVideo: "/framer/yaexSGAntoPom2rO3JZHRQSgCnc.mp4",
 };
@@ -67,14 +67,14 @@ export const bulkPlacement = [
     kind: "video" as const,
     title: "Bottom action bar",
     titleMuted: true,
-    body: "4 out of 15 instructors expected the actions column to perform a bulk action, not the bar below.",
+    body: "4 out of 15 instructors looked for bulk actions in the actions column, not the bar below.",
   },
   {
     src: "/framer/aGL2iOkUYr7ZUbZTt7FRwCQieAE.mp4",
     kind: "video" as const,
     title: "Top left bulk-actions",
     titleMuted: false,
-    body: "All instructors successfully identified bulk scheduling and had the right expectations for how to activate it.",
+    body: "All instructors found bulk scheduling and knew how to activate it.",
   },
 ] as const;
 
@@ -93,7 +93,7 @@ export const organizeModes = [
     kind: "video" as const,
     title: "Separate modes",
     titleMuted: false,
-    body: "5 out of 5 instructors successfully navigated to organize mode. All had the right expectations for both modes.",
+    body: "5 out of 5 instructors found organize mode and knew what each mode does.",
   },
 ] as const;
 
@@ -101,14 +101,14 @@ export const nestingCompare = [
   {
     src: "/framer/93hccBG9ObZJISeoQN6UNRpoUc.png",
     title: "If I had left nesting alone,",
-    body: "Folders could end up looking like this; a nightmare for anyone using it.",
+    body: "Folders could end up looking like this.",
     width: 1652,
     height: 1540,
   },
   {
     src: "/framer/x3913U73isXXyWWd9LaYKXHGWPs.png",
     title: "Assignments also show up in Canvas",
-    body: "Canvas, a parallel platform, has 1 level of nesting, and I wanted to mirror that.",
+    body: "Canvas has 1 level of nesting, and I wanted to mirror that.",
     width: 1654,
     height: 1540,
   },
@@ -127,7 +127,7 @@ export const insightCards = [
   },
   {
     title: "Having bulk-editing and organizing together was too much",
-    body: "With checkboxes and drag handles side by side, instructors struggled, assuming checkboxes would re-order.",
+    body: "Instructors assumed checkboxes would re-order.",
     tone: "alert" as const,
   },
 ] as const;
@@ -150,14 +150,14 @@ export const quotes = [
 export const impactStats = [
   {
     title: "Task completion jumped 20% → 90%",
-    body: "The majority of instructors could complete core tasks like bulk-scheduling and organizing.",
+    body: "Most instructors could complete core tasks like bulk-scheduling and organizing.",
   },
   {
     title: "Week 2 retention went from 14% (2025) to 33% (2026)",
-    body: "This was YoY in May, and I'm following retention during back-to-school season, and at the end of a semester to see if that number shifts.",
+    body: "This was YoY in May. I'm following it through back-to-school season and the end of a semester.",
   },
   {
     title: "Specialist ticket volume reduced by 40%",
-    body: "Since full commercial release in summer 2026, tickets related to bulk-editing and organizing have effectively dropped to 0, significantly decreasing support time.",
+    body: "Since full commercial release in summer 2026, tickets about bulk-editing and organizing have effectively dropped to 0.",
   },
 ] as const;
