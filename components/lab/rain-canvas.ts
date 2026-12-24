@@ -27,16 +27,16 @@ type Drop = {
   trail: number;
 };
 
-// Grays stay close to the home page clouds, which run from 240 to 247
+// Never darker than the home page clouds, whose grays run from 240 to 247
 const LAYERS: Layer[] = [
-  { perColumn: 0.14, shade: 240, alpha: 0.9, speed: 4.5, bar: [1, 1], trail: [0, 2] },
-  { perColumn: 0.09, shade: 234, alpha: 0.9, speed: 7, bar: [2, 3], trail: [1, 3] },
-  { perColumn: 0.035, shade: 224, alpha: 0.9, speed: 10, bar: [2, 4], trail: [2, 4] },
+  { perColumn: 0.14, shade: 247, alpha: 0.9, speed: 4.5, bar: [1, 1], trail: [0, 2] },
+  { perColumn: 0.09, shade: 244, alpha: 0.9, speed: 7, bar: [2, 3], trail: [1, 3] },
+  { perColumn: 0.035, shade: 240, alpha: 0.9, speed: 10, bar: [2, 4], trail: [2, 4] },
 ];
 
 const CLOUD_ROWS = 3; // how far the cloud hangs down, on average; it breaks into patches
 const CLOUD_REACH = 9; // the lowest row it can touch
-const CLOUD_SHADE = 240;
+const CLOUD_SHADE = 244;
 const DROP_INSET = 1; // loose drops look bigger than packed cloud squares, so they are 6px, not 8
 const GATHER_ROWS = 6; // drops reach full strength by here, clear of the header links
 
@@ -109,8 +109,8 @@ export function startRainCanvas(canvas: HTMLCanvasElement) {
           const depth = (CLOUD_ROWS + billow + ragged - row) / CLOUD_ROWS;
           if (depth <= 0) continue;
           const shade = Math.round(
-            CLOUD_SHADE + 7 * (1 - Math.min(1, depth)) +
-              noise2(X, col * 0.35 + time * 0.15, row * 0.35) * 4,
+            CLOUD_SHADE + 4 * (1 - Math.min(1, depth)) +
+              noise2(X, col * 0.35 + time * 0.15, row * 0.35) * 3,
           );
           paintCell(ctx, col, row, `rgba(${shade}, ${shade}, ${shade}, ${soft(depth)})`);
         }
