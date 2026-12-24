@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import type { ComponentType } from "react";
 
+import { FaireCaseStudy } from "@/components/lab/faire-case-study";
 import { LabItemPage } from "@/components/lab/lab-item-page";
 import { MyPlanCaseStudy } from "@/components/lab/myplan-case-study";
+import { PaperPeopleCaseStudy } from "@/components/lab/paper-people-case-study";
 import { PmelCaseStudy } from "@/components/lab/pmel-case-study";
 import {
   getLabItem,
@@ -12,6 +14,8 @@ import {
 
 /** Lab items with a longer write-up under their image. */
 const caseStudies: Record<string, ComponentType | undefined> = {
+  faire: FaireCaseStudy,
+  "paper-people": PaperPeopleCaseStudy,
   pmel: PmelCaseStudy,
   "usaid-myplan": MyPlanCaseStudy,
 };

@@ -15,7 +15,8 @@ export function CaseImage({
   width = 3840,
   height = 2160,
   bordered = true,
-}: MediaProps & { bordered?: boolean }) {
+  sizes = "(min-width: 1000px) 1100px, (min-width: 810px) calc(100vw - 48px), calc(100vw - 32px)",
+}: MediaProps & { bordered?: boolean; sizes?: string }) {
   return (
     <div
       className={`w-full ${bordered ? "overflow-hidden rounded-sm border border-neutral-200" : ""} ${className}`}
@@ -26,7 +27,7 @@ export function CaseImage({
         width={width}
         height={height}
         className="h-auto w-full"
-        sizes="(min-width: 1000px) 1100px, (min-width: 810px) calc(100vw - 48px), calc(100vw - 32px)"
+        sizes={sizes}
       />
     </div>
   );
