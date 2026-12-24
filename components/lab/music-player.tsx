@@ -1,7 +1,7 @@
 "use client";
 
 import { PauseIcon, PlayIcon } from "@radix-ui/react-icons";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 
 import { tracks, type Track } from "@/lib/music-data";
 
@@ -10,40 +10,69 @@ function formatTime(seconds: number) {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
 }
 
+/** One path holding every bar, in a box one unit wide per bar and 100 high. */
+function barsPath(levels: readonly number[]) {
+  return levels
+    .map((level, index) => {
+      // Squared to make the quiet and loud parts stand apart.
+      const height = Math.max(2, level ** 2 / 100);
+      const top = (100 - height) / 2;
+      return `M${index + 0.3} ${top.toFixed(1)}h0.4v${height.toFixed(1)}h-0.4z`;
+    })
+    .join("");
+}
+
 function Waveform({
   track,
   time,
+  playing,
+  audioRef,
   onSeek,
 }: {
   track: Track;
   time: number;
+  playing: boolean;
+  audioRef: RefObject<HTMLAudioElement | null>;
   onSeek: (seconds: number) => void;
 }) {
-  const { peaks, duration } = track;
-  const playedBars = (time / duration) * peaks.length;
+  const { levels, duration } = track;
+  const playedRef = useRef<SVGSVGElement>(null);
+  const bars = barsPath(levels);
+
+  // The browser reports the time only about four times a second, so while playing
+  // this reads it every frame to fill the bars smoothly from left to right.
+  useEffect(() => {
+    let frame = 0;
+    const draw = () => {
+      const seconds = audioRef.current?.currentTime ?? 0;
+      const left = 100 - Math.min(100, (seconds / duration) * 100);
+      if (playedRef.current) {
+        playedRef.current.style.clipPath = `inset(0 ${left}% 0 0)`;
+      }
+      if (playing) frame = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => cancelAnimationFrame(frame);
+  }, [audioRef, duration, playing, time]);
 
   return (
     <div className="relative h-10 min-w-0 flex-1 rounded-xs has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-link">
       <svg
         aria-hidden
-        viewBox={`0 0 ${peaks.length} 100`}
+        viewBox={`0 0 ${levels.length} 100`}
         preserveAspectRatio="none"
-        className="h-full w-full"
+        className="absolute inset-0 h-full w-full fill-neutral-400"
       >
-        {peaks.map((peak, index) => {
-          // Squared so quiet and loud parts look different: most beats sit near the top.
-          const height = Math.max(2, peak ** 2 / 100);
-          return (
-            <rect
-              key={index}
-              x={index + 0.3}
-              y={(100 - height) / 2}
-              width={0.4}
-              height={height}
-              className={index < playedBars ? "fill-ink" : "fill-neutral-400"}
-            />
-          );
-        })}
+        <path d={bars} />
+      </svg>
+      <svg
+        ref={playedRef}
+        aria-hidden
+        viewBox={`0 0 ${levels.length} 100`}
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full fill-ink [clip-path:inset(0_100%_0_0)]"
+      >
+        <path d={bars} />
       </svg>
       <input
         type="range"
@@ -123,11 +152,17 @@ export function MusicPlayer() {
           type="button"
           aria-label={playing ? "Pause" : "Play"}
           onClick={toggle}
-          className="flex size-11 shrink-0 items-center justify-center rounded-sm bg-ink text-paper-soft transition-colors hover:bg-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-sm bg-ink text-paper-soft transition-colors hover:bg-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
         >
           {playing ? <PauseIcon /> : <PlayIcon />}
         </button>
-        <Waveform track={track} time={time} onSeek={seek} />
+        <Waveform
+          track={track}
+          time={time}
+          playing={playing}
+          audioRef={audioRef}
+          onSeek={seek}
+        />
         <p className="shrink-0 font-mono text-caption text-ink-muted tabular-nums">
           {formatTime(time)}
         </p>
@@ -148,7 +183,7 @@ export function MusicPlayer() {
                 type="button"
                 aria-current={selected || undefined}
                 onClick={() => (selected ? toggle() : playTrack(index))}
-                className={`flex w-full items-center gap-4 py-2 text-start transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-link ${
+                className={`flex w-full cursor-pointer items-center gap-4 py-2 text-start transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-link ${
                   selected ? "text-ink" : "text-ink-muted"
                 }`}
               >
