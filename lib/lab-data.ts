@@ -70,8 +70,8 @@ export const labItems: LabItem[] = [
   },
   {
     id: "shorts-blocker",
-    title: "Shorts Blocker",
-    body: "Hide YouTube Shorts in Safari. Regular videos keep playing.",
+    title: "Shorts Blocker, a Safari iOS extension",
+    body: "I was watching WAY too many shorts and didn't want to mess with a bunch of 3 star rated apps with paywalls.",
     images: [
       "/lab/shorts-blocker-settings.jpg",
       "/lab/shorts-blocker-blocked.jpg",
