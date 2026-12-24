@@ -107,16 +107,8 @@ export function FaireCaseStudy() {
       <SectionBlock title="Trusted Run Plans">
         <Copy>
           <p>
-            Having pre-made plans and suggested workouts makes the barrier of
-            entry much lower for runners making a schedule. This gives new
-            users a place to start, and expert runners a quicker way to create
-            a run.
-          </p>
-          <p>
-            Some popular running plans are locked behind pay walls or need to
-            be copied from within a Youtube video. By having Running Plans
-            created by people you trust from within the app, runners have a way
-            to begin their plan within the app.
+            Having suggested run plans makes the barrier of entry much lower
+            and gives new runners a place to start.
           </p>
         </Copy>
         <CaseImage
