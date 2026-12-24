@@ -49,7 +49,11 @@ function PreviewVideo({
 function TextPreview({ title, body }: { title: string; body?: string }) {
   return (
     <div className="flex h-full flex-col items-start gap-2 overflow-hidden p-5">
-      <p className="font-sans text-sm font-medium leading-[1.35] text-ink">
+      <p
+        className={`font-sans text-ink ${
+          body ? "text-sm font-medium leading-[1.35]" : "text-subheading"
+        }`}
+      >
         {title}
       </p>
       {body ? (
