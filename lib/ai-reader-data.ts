@@ -7,7 +7,7 @@ export const aiReaderMeta = {
   summaryAfter: "in McGraw Hill products.",
   heroVideo: "/framer/skMxBIxsWj2wCN1Z7xxmTy3eFZQ.mp4",
   context:
-    "AI Reader is a gen-AI tool: select any text, get simplified explanations and study tools. Smartbook is an adaptive assignment that points students toward concepts they aren't yet confident on.",
+    "AI Reader is a gen-AI tool: select any text, get simplified explanations, and check your knowledge with generated questions.",
 } as const;
 
 export const heroStats = [
