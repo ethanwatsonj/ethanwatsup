@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 
 import { FaireCaseStudy } from "@/components/lab/faire-case-study";
 import { LabItemPage } from "@/components/lab/lab-item-page";
+import { MusicPlayer } from "@/components/lab/music-player";
 import { MyPlanCaseStudy } from "@/components/lab/myplan-case-study";
 import { PaperPeopleCaseStudy } from "@/components/lab/paper-people-case-study";
 import { PmelCaseStudy } from "@/components/lab/pmel-case-study";
@@ -56,6 +57,11 @@ export default async function LabItem({
   const CaseStudy = caseStudies[item.id];
 
   return (
-    <LabItemPage item={item}>{CaseStudy ? <CaseStudy /> : null}</LabItemPage>
+    <LabItemPage
+      item={item}
+      media={item.id === "music" ? <MusicPlayer /> : undefined}
+    >
+      {CaseStudy ? <CaseStudy /> : null}
+    </LabItemPage>
   );
 }
