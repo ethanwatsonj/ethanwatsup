@@ -8,6 +8,7 @@ export type LabItem = {
   body?: string;
   video?: string;
   videos?: readonly string[];
+  /** A still for the video. When set, the Lab grid shows it instead of the other media. */
   poster?: string;
   /** Set to false for videos that should wait for the visitor to press play. */
   autoPlay?: boolean;
@@ -121,6 +122,15 @@ export const labItems: LabItem[] = [
     previewBackground: "#eef0f2",
   },
   {
+    id: "faire",
+    title: "Faire",
+    body: "Remixing Workouts for Distance Runners",
+    image: "/lab/faire/cover.png",
+    imageAlt: "The Faire logo on a blue gradient, with the line A Running Calendar",
+    imageWidth: 2880,
+    imageHeight: 1340,
+  },
+  {
     id: "safety-spotlight",
     title: "Safety Spotlight",
     body: "Providing parents with school security details",
@@ -152,6 +162,16 @@ export const labItems: LabItem[] = [
     video: "/lab/artle.mp4",
     previewFit: "contain",
     previewBackground: "#f7f7f7",
+  },
+  {
+    id: "paper-people",
+    title: "Paper People",
+    body: "Making an Interactive Learning Experience and Identity About Experimental Typography",
+    image: "/lab/paper-people/banner.png",
+    imageAlt: "The Paper logo in colored blocks beside outlines of three typographic marks",
+    imageWidth: 2560,
+    imageHeight: 800,
+    poster: "/lab/paper-people/card.jpg",
   },
   {
     id: "map-animation",
@@ -229,6 +249,11 @@ export const labItems: LabItem[] = [
     previewFit: "contain",
     previewBackground: "#000000",
     repoHref: "https://github.com/ethanwatsonj/Mic-Up",
+  },
+  {
+    id: "music",
+    title: "I like to make music, too 🫢",
+    card: "text",
   },
 ];
 
