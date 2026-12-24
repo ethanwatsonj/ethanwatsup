@@ -101,7 +101,10 @@ function BlockPreview({ item }: { item: LabItem }) {
 
   if (images.length) {
     return (
-      <div className="absolute inset-0 flex items-stretch justify-center gap-2 bg-neutral-100 p-3 tablet:gap-3 tablet:p-4">
+      <div
+        className="absolute inset-0 flex items-stretch justify-center gap-2 bg-neutral-100 p-3 tablet:gap-3 tablet:p-4"
+        style={{ backgroundColor: item.previewBackground }}
+      >
         {images.map((src) => (
           <div key={src} className="relative h-full min-w-0 flex-1">
             <Image
@@ -136,7 +139,11 @@ export function LabGrid() {
 
         return (
           <li key={item.id}>
-            <Link href={labItemHref(item)} className={`${blockClass} block`}>
+            <Link
+              href={labItemHref(item)}
+              className={`${blockClass} block`}
+              style={{ backgroundColor: item.previewBackground }}
+            >
               <BlockPreview item={item} />
               <div
                 aria-hidden

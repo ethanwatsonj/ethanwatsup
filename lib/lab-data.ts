@@ -18,6 +18,8 @@ export type LabItem = {
   imageWidth?: number;
   imageHeight?: number;
   previewFit?: "cover" | "contain";
+  /** Color around a "contain" preview. Match it to the edge of the image or video. */
+  previewBackground?: string;
   /** Set to "text" to show only the title on the Lab grid, even when there is media. */
   card?: "text";
   href?: string;
@@ -111,6 +113,7 @@ export const labItems: LabItem[] = [
     body: "Re-thinking how an app I use daily (Garmin Connect) could be more useful to me",
     video: "/framer/3jns1Efa8swU9s91o0nYhh7o.mp4",
     previewFit: "contain",
+    previewBackground: "#eef0f2",
   },
   {
     id: "safety-spotlight",
@@ -121,13 +124,15 @@ export const labItems: LabItem[] = [
     imageWidth: 1336,
     imageHeight: 1748,
     previewFit: "contain",
+    previewBackground: "#f6f8ff",
   },
   {
     id: "trackback",
     title: "Trackback",
     body: "Experiencing concerts, Protothon 2024",
-    video: "/framer/K1EHDP9xNKUfbWAstRUrj02ZAlE.mp4",
+    video: "/lab/trackback.mp4",
     previewFit: "contain",
+    previewBackground: "#fafafe",
   },
   {
     id: "telehealth",
@@ -139,8 +144,9 @@ export const labItems: LabItem[] = [
     id: "artle",
     title: "Artle",
     body: "Bite-size art history lessons",
-    video: "/framer/MSPwZXvlzirAQkvF3rRIht3ls2o.mp4",
+    video: "/lab/artle.mp4",
     previewFit: "contain",
+    previewBackground: "#f7f7f7",
   },
   {
     id: "map-animation",

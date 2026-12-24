@@ -80,6 +80,7 @@ function DetailMedia({ item }: { item: LabItem }) {
         className={`w-full overflow-hidden rounded-sm border border-neutral-200 ${
           item.previewFit === "contain" ? "bg-neutral-100 p-6 tablet:p-10" : ""
         }`}
+        style={{ backgroundColor: item.previewBackground }}
       >
         <Image
           src={images[0]}
