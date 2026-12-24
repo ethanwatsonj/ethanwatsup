@@ -115,9 +115,12 @@ function DetailMedia({ item }: { item: LabItem }) {
 
 export function LabItemPage({
   item,
+  media,
   children,
 }: {
   item: LabItem;
+  /** Shown in place of the item's images or video. */
+  media?: ReactNode;
   /** A longer write-up, shown under the item's text and media. */
   children?: ReactNode;
 }) {
@@ -147,7 +150,7 @@ export function LabItemPage({
               </a>
             ) : null}
           </div>
-          <DetailMedia item={item} />
+          {media ?? <DetailMedia item={item} />}
           {item.pageVideo ? (
             <div className="w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100">
               <DetailVideo src={item.pageVideo} poster={item.pageVideoPoster} />
