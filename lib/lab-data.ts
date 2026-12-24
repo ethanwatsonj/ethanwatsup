@@ -225,6 +225,9 @@ export const labItems: LabItem[] = [
     id: "mic-up",
     title: "Mic-Up",
     body: "Import a video of a presentation and get AI-powered speaking feedback.",
+    video: "/lab/mic-up.mp4",
+    previewFit: "contain",
+    previewBackground: "#000000",
     repoHref: "https://github.com/ethanwatsonj/Mic-Up",
   },
 ];
