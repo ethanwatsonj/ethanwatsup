@@ -37,7 +37,7 @@ export const quote = {
       before: "Ethan has been ",
       emphasis: "the",
       after:
-        " secret weapon for me to getting projects off the ground/unstuck etc. He's on our Design team and brings the forward-thinking design we desperately need, and has navigated a lot of red tape to get us great mockups.",
+        " secret weapon for me to getting projects off the ground. He [...] brings the forward-thinking design we desperately need, and has navigated a lot of red tape to get us great mockups.",
     },
     {
       before: "In addition, Ethan just rocks so he's a good guy to know",
