@@ -1,25 +1,13 @@
 "use client";
 
-import {
-  PauseIcon,
-  PlayIcon,
-  TrackNextIcon,
-  TrackPreviousIcon,
-} from "@radix-ui/react-icons";
+import { PauseIcon, PlayIcon } from "@radix-ui/react-icons";
 import { useRef, useState } from "react";
 
 import { tracks, type Track } from "@/lib/music-data";
 
-const buttonClass =
-  "flex h-14 w-14 items-center justify-center border-r border-neutral-200 text-ink transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-link";
-
 function formatTime(seconds: number) {
   const whole = Math.floor(seconds);
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
-}
-
-function trackNumber(index: number) {
-  return String(index + 1).padStart(2, "0");
 }
 
 function Waveform({
@@ -35,7 +23,7 @@ function Waveform({
   const playedBars = (time / duration) * peaks.length;
 
   return (
-    <div className="relative h-28 w-full rounded-xs has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-link tablet:h-40">
+    <div className="relative h-10 min-w-0 flex-1 rounded-xs has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-link">
       <svg
         aria-hidden
         viewBox={`0 0 ${peaks.length} 100`}
@@ -48,9 +36,9 @@ function Waveform({
           return (
             <rect
               key={index}
-              x={index + 0.2}
+              x={index + 0.3}
               y={(100 - height) / 2}
-              width={0.6}
+              width={0.4}
               height={height}
               className={index < playedBars ? "fill-ink" : "fill-neutral-400"}
             />
@@ -111,13 +99,10 @@ export function MusicPlayer() {
     else seek(0);
   }
 
-  const step = (by: number) =>
-    playTrack((current + by + tracks.length) % tracks.length);
-
   return (
     <section
       aria-label="Music player"
-      className="w-full overflow-hidden rounded-sm border border-neutral-200 bg-white"
+      className="flex w-full max-w-measure flex-col gap-6"
     >
       <audio
         ref={audioRef}
@@ -133,52 +118,28 @@ export function MusicPlayer() {
         }}
       />
 
-      <div className="flex flex-col gap-visual p-5 tablet:p-10">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-sans text-heading text-ink">{track.title}</h2>
-          <p className="shrink-0 font-mono text-caption text-ink-muted">
-            {trackNumber(current)} / {tracks.length}
-          </p>
-        </div>
-        <Waveform track={track} time={time} onSeek={seek} />
-      </div>
-
-      <div className="flex items-center border-y border-neutral-200">
-        <button
-          type="button"
-          aria-label="Previous beat"
-          onClick={() => step(-1)}
-          className={buttonClass}
-        >
-          <TrackPreviousIcon />
-        </button>
+      <div className="flex w-full items-center gap-4 tablet:gap-6">
         <button
           type="button"
           aria-label={playing ? "Pause" : "Play"}
           onClick={toggle}
-          className={buttonClass}
+          className="flex size-11 shrink-0 items-center justify-center rounded-sm bg-ink text-paper-soft transition-colors hover:bg-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
         >
           {playing ? <PauseIcon /> : <PlayIcon />}
         </button>
-        <button
-          type="button"
-          aria-label="Next beat"
-          onClick={() => step(1)}
-          className={buttonClass}
-        >
-          <TrackNextIcon />
-        </button>
-        <p
-          role={failed ? "alert" : undefined}
-          className="ml-auto px-5 font-mono text-caption text-ink-muted tabular-nums tablet:px-10"
-        >
-          {failed
-            ? "Couldn't load this beat"
-            : `${formatTime(time)} / ${formatTime(track.duration)}`}
+        <Waveform track={track} time={time} onSeek={seek} />
+        <p className="shrink-0 font-mono text-caption text-ink-muted tabular-nums">
+          {formatTime(time)}
         </p>
       </div>
 
-      <ol className="divide-y divide-neutral-200">
+      {failed ? (
+        <p role="alert" className="font-sans text-body text-ink-soft">
+          Couldn&apos;t load this beat
+        </p>
+      ) : null}
+
+      <ol className="flex flex-col">
         {tracks.map((item, index) => {
           const selected = index === current;
           return (
@@ -187,19 +148,12 @@ export function MusicPlayer() {
                 type="button"
                 aria-current={selected || undefined}
                 onClick={() => (selected ? toggle() : playTrack(index))}
-                className={`flex w-full items-center gap-5 px-5 py-4 text-start transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-link tablet:px-10 ${
-                  selected ? "bg-neutral-50 text-ink" : "text-ink-soft"
+                className={`flex w-full items-center gap-4 py-2 text-start transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-link ${
+                  selected ? "text-ink" : "text-ink-muted"
                 }`}
               >
-                <span className="w-5 font-mono text-caption text-ink-muted">
-                  {selected && playing ? (
-                    <PauseIcon aria-hidden />
-                  ) : (
-                    trackNumber(index)
-                  )}
-                </span>
                 <span className="flex-1 font-sans text-body">{item.title}</span>
-                <span className="font-mono text-caption text-ink-muted tabular-nums">
+                <span className="font-mono text-caption tabular-nums">
                   {formatTime(item.duration)}
                 </span>
               </button>
