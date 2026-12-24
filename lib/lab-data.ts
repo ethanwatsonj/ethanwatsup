@@ -27,6 +27,12 @@ export type LabItem = {
 
 export const labItems: LabItem[] = [
   {
+    id: "axis-admin",
+    title: "AXIS, the Admin Platform",
+    body: "Coming soon",
+    video: "/framer/4UNX0r9MYKw0eEs89ycm0vN4b0.mp4",
+  },
+  {
     id: "figma-code-layers",
     title: "Figma Code Layers",
     body: "Introducing my design team to a new tool in Figma – Take an html page in a dev environment, bring that code into Figma, and we can now edit it from inside Figma.",
@@ -43,12 +49,6 @@ export const labItems: LabItem[] = [
       "/lab/cred-anim-2.mp4",
       "/lab/cred-anim-3.mp4",
     ],
-  },
-  {
-    id: "axis-admin",
-    title: "AXIS, the Admin Platform",
-    body: "Coming soon",
-    video: "/framer/4UNX0r9MYKw0eEs89ycm0vN4b0.mp4",
   },
   {
     id: "weight-up",
