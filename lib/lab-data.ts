@@ -18,6 +18,10 @@ export type LabItem = {
   imageWidth?: number;
   imageHeight?: number;
   previewFit?: "cover" | "contain";
+  /** Color around a "contain" preview. Match it to the edge of the image or video. */
+  previewBackground?: string;
+  /** Set to "text" to show only the title on the Lab grid, even when there is media. */
+  card?: "text";
   href?: string;
   /** Public GitHub repository, linked from a button under the text. */
   repoHref?: string;
@@ -25,12 +29,19 @@ export type LabItem = {
 
 export const labItems: LabItem[] = [
   {
+    id: "axis-admin",
+    title: "AXIS, the Admin Platform",
+    body: "Coming soon",
+    video: "/framer/4UNX0r9MYKw0eEs89ycm0vN4b0.mp4",
+  },
+  {
     id: "figma-code-layers",
     title: "Figma Code Layers",
     body: "Introducing my design team to a new tool in Figma – Take an html page in a dev environment, bring that code into Figma, and we can now edit it from inside Figma.",
     video: "/lab/figma-code-layers-demo.mp4",
     poster: "/lab/figma-code-layers-preview.png",
     autoPlay: false,
+    card: "text",
   },
   {
     id: "excitement-generator",
@@ -40,12 +51,6 @@ export const labItems: LabItem[] = [
       "/lab/cred-anim-2.mp4",
       "/lab/cred-anim-3.mp4",
     ],
-  },
-  {
-    id: "axis-admin",
-    title: "AXIS, the Admin Platform",
-    body: "Coming soon",
-    video: "/framer/4UNX0r9MYKw0eEs89ycm0vN4b0.mp4",
   },
   {
     id: "weight-up",
@@ -108,6 +113,7 @@ export const labItems: LabItem[] = [
     body: "Re-thinking how an app I use daily (Garmin Connect) could be more useful to me",
     video: "/framer/3jns1Efa8swU9s91o0nYhh7o.mp4",
     previewFit: "contain",
+    previewBackground: "#eef0f2",
   },
   {
     id: "safety-spotlight",
@@ -118,13 +124,15 @@ export const labItems: LabItem[] = [
     imageWidth: 1336,
     imageHeight: 1748,
     previewFit: "contain",
+    previewBackground: "#f6f8ff",
   },
   {
     id: "trackback",
     title: "Trackback",
     body: "Experiencing concerts, Protothon 2024",
-    video: "/framer/K1EHDP9xNKUfbWAstRUrj02ZAlE.mp4",
+    video: "/lab/trackback.mp4",
     previewFit: "contain",
+    previewBackground: "#fafafe",
   },
   {
     id: "telehealth",
@@ -136,8 +144,9 @@ export const labItems: LabItem[] = [
     id: "artle",
     title: "Artle",
     body: "Bite-size art history lessons",
-    video: "/framer/MSPwZXvlzirAQkvF3rRIht3ls2o.mp4",
+    video: "/lab/artle.mp4",
     previewFit: "contain",
+    previewBackground: "#f7f7f7",
   },
   {
     id: "map-animation",

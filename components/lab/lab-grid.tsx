@@ -46,7 +46,24 @@ function PreviewVideo({
   );
 }
 
+function TextPreview({ title, body }: { title: string; body?: string }) {
+  return (
+    <div className="flex h-full flex-col items-start gap-2 overflow-hidden p-5">
+      <p className="font-sans text-sm font-medium leading-[1.35] text-ink">
+        {title}
+      </p>
+      {body ? (
+        <p className="line-clamp-6 font-sans text-sm leading-[1.45] text-ink-muted">
+          {body}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 function BlockPreview({ item }: { item: LabItem }) {
+  if (item.card === "text") return <TextPreview title={item.title} />;
+
   if (item.poster) {
     return (
       <Image
@@ -84,7 +101,10 @@ function BlockPreview({ item }: { item: LabItem }) {
 
   if (images.length) {
     return (
-      <div className="absolute inset-0 flex items-stretch justify-center gap-2 bg-neutral-100 p-3 tablet:gap-3 tablet:p-4">
+      <div
+        className="absolute inset-0 flex items-stretch justify-center gap-2 bg-neutral-100 p-3 tablet:gap-3 tablet:p-4"
+        style={{ backgroundColor: item.previewBackground }}
+      >
         {images.map((src) => (
           <div key={src} className="relative h-full min-w-0 flex-1">
             <Image
@@ -101,40 +121,37 @@ function BlockPreview({ item }: { item: LabItem }) {
     );
   }
 
-  return (
-    <div className="flex h-full flex-col items-start gap-2 overflow-hidden p-5">
-      <p className="font-sans text-sm font-medium leading-[1.35] text-ink">
-        {item.title}
-      </p>
-      {item.body ? (
-        <p className="line-clamp-6 font-sans text-sm leading-[1.45] text-ink-muted">
-          {item.body}
-        </p>
-      ) : null}
-    </div>
-  );
+  return <TextPreview title={item.title} body={item.body} />;
 }
 
 export function LabGrid() {
   return (
     <ul className="grid w-full grid-cols-1 gap-3.5 tablet:grid-cols-2 tablet:gap-5 desktop:grid-cols-3 desktop:gap-5">
       {labItems.map((item) => {
-        const hasMedia = Boolean(
-          item.video || item.videos?.length || labItemImages(item).length,
-        );
+        const hasMedia =
+          item.card !== "text" &&
+          Boolean(
+            item.video || item.videos?.length || labItemImages(item).length,
+          );
         const blockClass = `group relative aspect-[3/2] w-full overflow-hidden rounded-xs border border-neutral-200 bg-white cursor-pointer ${
           hasMedia ? "bg-neutral-100" : ""
         }`;
 
         return (
           <li key={item.id}>
-            <Link href={labItemHref(item)} className={`${blockClass} block`}>
+            <Link
+              href={labItemHref(item)}
+              className={`${blockClass} block`}
+              style={{ backgroundColor: item.previewBackground }}
+            >
               <BlockPreview item={item} />
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-0 bg-black/[0.04] opacity-0 transition-opacity group-hover:opacity-100"
               />
-              <span className="sr-only">{item.title}</span>
+              {hasMedia ? (
+                <span className="sr-only">{item.title}</span>
+              ) : null}
             </Link>
           </li>
         );
