@@ -231,7 +231,7 @@ export const labItems: LabItem[] = [
   {
     id: "waddle",
     title: "Waddle",
-    body: "Find a bathroom near you, with its distance, hours, and how likely it is to be free.",
+    body: "The Got2Go Google Maps Shared List is a lifesaver in NYC, so I built a wrapper that loads places dynamically (Shared Lists load 1000+ entries all at once).",
     video: "/lab/waddle.mp4",
     poster: "/lab/waddle.jpg",
   },
