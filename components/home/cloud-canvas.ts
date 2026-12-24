@@ -1,5 +1,14 @@
 /** Pixel-cloud hero canvas — ported from gold page module (exact params). */
 
+import {
+  lerp,
+  makePerm,
+  noise2,
+  paintCell,
+  soft,
+  startPixelCanvas,
+} from "@/components/pixel-canvas";
+
 type Puff = { cx: number; cy: number; rx: number; ry: number; seed: number };
 type Cloud = {
   offset: number;
@@ -10,12 +19,9 @@ type Cloud = {
   puffs: Puff[];
 };
 
-const CELL = 8;
-const STEP = 10;
 const SPEED = 1.35;
 const ROW_BIAS = 0.42;
 const FADE_ROWS = 14;
-const BG = "#ffffff"; // same as the page background
 const PERIOD = 288;
 const SHADES = [94, 95, 97].map((v) => {
   const c = Math.round((v / 100) * 255);
@@ -66,52 +72,6 @@ const CLOUDS: Cloud[] = [
     ],
   },
 ];
-
-function fade(t: number) {
-  return t * t * t * (t * (t * 6 - 15) + 10);
-}
-function lerp(a: number, b: number, t: number) {
-  return a + t * (b - a);
-}
-function grad(hash: number, x: number, y: number) {
-  const h = hash & 3;
-  const u = h < 2 ? x : y;
-  const v = h < 2 ? y : x;
-  return (h & 1 ? -u : u) + (h & 2 ? -v : v);
-}
-function soft(v: number) {
-  return Math.max(0, Math.min(1, v)) ** 0.55;
-}
-
-function makePerm() {
-  const p = new Uint8Array(256);
-  for (let i = 0; i < 256; i++) p[i] = i;
-  for (let i = 255; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [p[i], p[j]] = [p[j], p[i]];
-  }
-  const X = new Uint8Array(512);
-  for (let i = 0; i < 512; i++) X[i] = p[i & 255];
-  return X;
-}
-
-function noise2(X: Uint8Array, x: number, y: number) {
-  const xi = Math.floor(x) & 255;
-  const yi = Math.floor(y) & 255;
-  const xf = x - Math.floor(x);
-  const yf = y - Math.floor(y);
-  const u = fade(xf);
-  const v = fade(yf);
-  const aa = X[xi] + yi;
-  const ab = X[xi] + yi + 1;
-  const ba = X[xi + 1] + yi;
-  const bb = X[xi + 1] + yi + 1;
-  return lerp(
-    lerp(grad(X[aa], xf, yf), grad(X[ba], xf - 1, yf), u),
-    lerp(grad(X[ab], xf, yf - 1), grad(X[bb], xf - 1, yf - 1), u),
-    v,
-  );
-}
 
 function puffCoverage(X: Uint8Array, x: number, y: number, puff: Puff) {
   const nx = x / puff.rx;
@@ -201,82 +161,13 @@ function sample(
 }
 
 export function startCloudCanvas(canvas: HTMLCanvasElement) {
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return () => {};
   const X = makePerm();
-  let raf = 0;
-  let last = 0;
-  let time = 0;
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-
-  const measureTarget = () => {
-    const parent = canvas.parentElement;
-    if (parent) {
-      const rect = parent.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) return rect;
-    }
-    // Fall back to the hero band if the direct parent hasn't laid out yet.
-    const band = canvas.closest("[data-hero-band]") ?? canvas.parentElement;
-    return (band ?? canvas).getBoundingClientRect();
-  };
-
-  const resize = () => {
-    const rect = measureTarget();
-    const nextW = Math.max(0, rect.width);
-    const nextH = Math.max(0, rect.height);
-    const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (nextW === width && nextH === height && nextDpr === dpr) return;
-    width = nextW;
-    height = nextH;
-    dpr = nextDpr;
-    if (width <= 0 || height <= 0) return;
-    canvas.width = Math.max(1, Math.floor(width * dpr));
-    canvas.height = Math.max(1, Math.floor(height * dpr));
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-
-  const draw = () => {
-    if (width <= 0 || height <= 0) return;
-    const cols = Math.ceil(width / STEP);
-    const rows = Math.ceil(height / STEP);
-    ctx.fillStyle = BG;
-    ctx.fillRect(0, 0, width, height);
+  return startPixelCanvas(canvas, (ctx, { cols, rows, time }) => {
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
         const color = sample(X, col, row, time, rows, cols);
-        if (!color) continue;
-        ctx.fillStyle = color;
-        ctx.fillRect(col * STEP, row * STEP, CELL, CELL);
+        if (color) paintCell(ctx, col, row, color);
       }
     }
-  };
-
-  const loop = (stamp: number) => {
-    if (last) {
-      const delta = stamp - last;
-      if (delta > 0 && delta < 250) time += delta / 1000;
-    }
-    last = stamp;
-    // Re-measure until we have a real box (covers first paint / font shifts).
-    if (width <= 0 || height <= 0) resize();
-    draw();
-    raf = requestAnimationFrame(loop);
-  };
-
-  resize();
-  const ro = new ResizeObserver(() => resize());
-  if (canvas.parentElement) ro.observe(canvas.parentElement);
-  ro.observe(canvas);
-  window.addEventListener("resize", resize);
-  raf = requestAnimationFrame(loop);
-
-  return () => {
-    cancelAnimationFrame(raf);
-    ro.disconnect();
-    window.removeEventListener("resize", resize);
-  };
+  });
 }
