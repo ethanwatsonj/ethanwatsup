@@ -188,11 +188,10 @@ export function KnowtStreaksPage() {
                     height={1800}
                   />
                   <p className={`${prose} ${measure}`}>
-                    Passive Streaks like Anki&apos;s Heatmap were shareable with
-                    friends, but not very useful for motivation. Active Streaks
-                    like Duolingo&apos;s Streaks were very good at motivating
-                    people to study, especially with the cute owl, notifications,
-                    and gamification.
+                    Passive Streaks like Anki&apos;s Heatmap were shareable, but not
+                    externally motivating. Active Streaks like Duolingo&apos;s Owl
+                    were good at motivating people outside the app with their
+                    mascot, notifications, and gamification.
                   </p>
                   <CaseImage
                     src="/framer/uG6fe18NgSkh7WuUTL65MEwxk.png"

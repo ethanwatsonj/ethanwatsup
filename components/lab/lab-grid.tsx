@@ -137,7 +137,7 @@ export function LabGrid() {
           Boolean(
             item.video || item.videos?.length || labItemImages(item).length,
           );
-        const blockClass = `group relative aspect-[3/2] w-full overflow-hidden rounded-xs border border-neutral-200 bg-white cursor-pointer ${
+        const blockClass = `group relative aspect-[3/2] w-full overflow-hidden rounded-xs bg-white cursor-pointer after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-edge ${
           hasMedia ? "bg-neutral-100" : ""
         }`;
 

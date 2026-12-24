@@ -1,7 +1,7 @@
 export const knowtStreaksMeta = {
   title: "Knowt Streaks",
   summary:
-    "Knowt was growing by 20,000 users each month, but many weren't sticking around after the first week. In a 2-week design challenge, I worked directly with the CEO to design Knowt Streaks: a 0-to-1 feature built to motivate consistent study habits and keep learners coming back.",
+    "Knowt was growing by 20,000 users each month, but many weren't staying after the first week. I worked directly with the CEO to design Knowt Streaks: a 0-to-1 feature that motivates learners to develop consistent study habits.",
   heroImage: "/framer/3PAnngtYzBgi3ns5XV1mQabE.png",
   heroAlt: "Knowt Streaks screens for home, streak progress, and goals",
   context:
