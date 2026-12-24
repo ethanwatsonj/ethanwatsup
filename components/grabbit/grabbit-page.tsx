@@ -107,13 +107,8 @@ export function GrabbitPage() {
                     </p>
                   </div>
 
-                  <div className="grid w-full grid-cols-1 gap-4 tablet:grid-cols-2">
+                  <div className="flex w-full flex-col gap-4">
                     <figure className="flex min-w-0 flex-col gap-2">
-                      <CaseVideo
-                        src={fileSuggestionSection.after.src}
-                        rounded="rounded-md"
-                        className="border border-neutral-200 bg-black"
-                      />
                       <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 p-3">
                         <SplicedCaseVideo
                           src={fileSuggestionSection.after.src}
@@ -131,14 +126,14 @@ export function GrabbitPage() {
                     </figure>
 
                     <figure className="flex min-w-0 flex-col gap-2">
-                      <div className="flex min-h-[140px] flex-1 items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 p-3">
+                      <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 p-3">
                         <Image
                           src={fileSuggestionSection.before.src}
                           alt={fileSuggestionSection.before.alt}
                           width={fileSuggestionSection.before.width}
                           height={fileSuggestionSection.before.height}
                           className="h-auto w-full"
-                          sizes="(min-width: 810px) 50vw, calc(100vw - 32px)"
+                          sizes="(min-width: 1000px) 900px, calc(100vw - 32px)"
                         />
                       </div>
                       <figcaption className={monthLabel}>
