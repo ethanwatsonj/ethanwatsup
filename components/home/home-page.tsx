@@ -3,8 +3,9 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 
+import { HeroCanvas } from "@/components/hero-canvas";
+import { startCloudCanvas } from "@/components/home/cloud-canvas";
 import { FlickerHeading } from "@/components/home/flicker-heading";
-import { HeroCanvas } from "@/components/home/hero-canvas";
 import { MemeTooltip } from "@/components/home/meme-tooltip";
 import { WorkGrid } from "@/components/home/work-grid";
 import { SiteFooter } from "@/components/site-footer";
@@ -25,7 +26,7 @@ export function HomePage() {
       {/* Hero band — full-bleed canvas behind header + intro (Framer ~366px desktop) */}
       <div data-hero-band className="relative -mt-[3.9rem] w-full pt-[3.9rem]">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <HeroCanvas />
+          <HeroCanvas start={startCloudCanvas} />
         </div>
 
         <div className="relative z-[1] flex w-full flex-col items-center">

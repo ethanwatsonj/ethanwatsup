@@ -1,19 +1,19 @@
 export const aiReaderMeta = {
   title: "AI Reader in Smartbook",
-  role: "Product Designer • AI PM, 2 Developers • 2026",
+  role: "Product Designer • AI PM, 2 Developers • Fall 2025",
   logo: "/framer/734Lrh7K4miVgm5nTGrwJSGY40.png",
-  summaryBefore: "At the start of 2026, I led design for a gen-AI study tool to give underserved students personalized learning. Today, it accounts for",
+  summaryBefore: "I led design for a gen-AI study tool to give underserved students personalized learning. Today, it accounts for",
   summaryEmphasis: "91% of AI Reader's usage",
   summaryAfter: "in McGraw Hill products.",
   heroVideo: "/framer/skMxBIxsWj2wCN1Z7xxmTy3eFZQ.mp4",
   context:
-    "AI Reader is a gen-AI tool: select any text, get simplified explanations and study tools. Smartbook is an adaptive assignment that points students toward concepts they aren't yet confident on.",
+    "AI Reader is a gen-AI tool: select any text, get simplified explanations, and check your knowledge with generated questions. Smartbook is an adaptive assignment that points students toward concepts they aren't yet confident on.",
 } as const;
 
 export const heroStats = [
   {
     value: "52M interactions from 2.3M+ students since launch",
-    label: "Feature Adoption",
+    label: "Feature adoption",
   },
   {
     value: "Spend 2.12x more time on their assignments",
@@ -37,7 +37,7 @@ export const quote = {
       before: "Ethan has been ",
       emphasis: "the",
       after:
-        " secret weapon for me to getting projects off the ground/unstuck etc. He's on our Design team and brings the forward-thinking design we desperately need, and has navigated a lot of red tape to get us great mockups.",
+        " secret weapon for me to getting projects off the ground. He [...] brings the forward-thinking design we desperately need, and has navigated a lot of red tape to get us great mockups.",
     },
     {
       before: "In addition, Ethan just rocks so he's a good guy to know",

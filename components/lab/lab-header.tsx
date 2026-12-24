@@ -19,7 +19,7 @@ export function LabHeader() {
     item && !item.href ? { title: item.title, href: `/lab/${item.id}` } : null;
 
   return (
-    <header className="flex w-full items-center p-5">
+    <header className="relative z-10 flex w-full items-center p-5">
       <HeaderTrail trail={trail} />
     </header>
   );
