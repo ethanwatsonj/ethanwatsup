@@ -1,6 +1,7 @@
 /** Pixel-cloud hero canvas — ported from gold page module (exact params). */
 
 import {
+  fade,
   lerp,
   makePerm,
   noise2,
@@ -175,27 +176,40 @@ export function cloudsJustLeft() {
     : null;
 }
 
+const RISE_ROWS = 7; // how far leaving clouds float up, on average
+
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
 /**
- * Draws the clouds, raised by `lift` rows. Raised clouds carry their soft bottom
- * edge with them, in place of the page's fade that they rise out of.
+ * Draws the clouds. As `leaving` goes from 0 to 1 they float up a little and
+ * evaporate: some parts lift further than others, and squares thin out in soft
+ * patches, the undersides first.
  */
 export function drawClouds(
   ctx: CanvasRenderingContext2D,
   { X, time, rows }: CloudScene,
   cols: number,
-  lift = 0,
+  leaving = 0,
 ) {
-  const alpha = ctx.globalAlpha;
-  for (let row = 0; row < rows - lift; row++) {
-    if (lift > 0) {
-      ctx.globalAlpha = alpha * Math.min(1, (rows - row - lift) / (rows * 0.2));
-    }
-    for (let col = 0; col < cols; col++) {
-      const color = sample(X, col, row + lift, time, rows, cols);
-      if (color) paintCell(ctx, col, row, color);
+  // Eases off from rest, then slows for a long time
+  const rise = RISE_ROWS * (1 - (1 - leaving ** 1.6) ** 2.6);
+  for (let col = 0; col < cols; col++) {
+    const lift = rise * (1 + noise2(X, col * 0.06 + 40.5, 3.3) * 0.9);
+    for (let row = 0; row < rows; row++) {
+      const from = row + lift;
+      const color = sample(X, col, from, time, rows, cols);
+      if (!color) continue;
+      if (leaving > 0) {
+        const patch = 0.5 + noise2(X, col * 0.11 + 8.2, from * 0.13) * 0.7;
+        const wait = clamp01(patch * 0.45 + (1 - from / rows) * 0.55) * 0.5;
+        const underside = clamp01((rows - from) / (rows * 0.2));
+        ctx.globalAlpha =
+          (1 - fade(clamp01((leaving - wait) / 0.5))) * underside;
+      }
+      paintCell(ctx, col, row, color);
     }
   }
-  ctx.globalAlpha = alpha;
+  ctx.globalAlpha = 1;
 }
 
 export function startCloudCanvas(canvas: HTMLCanvasElement) {

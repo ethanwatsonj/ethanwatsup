@@ -4,7 +4,7 @@ const CELL = 8;
 const STEP = 10;
 const BG = "#ffffff"; // same as the page background
 
-function fade(t: number) {
+export function fade(t: number) {
   return t * t * t * (t * (t * 6 - 15) + 10);
 }
 export function lerp(a: number, b: number, t: number) {

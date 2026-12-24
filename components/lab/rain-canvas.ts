@@ -2,6 +2,7 @@
 
 import { cloudsJustLeft, drawClouds } from "@/components/home/cloud-canvas";
 import {
+  fade,
   makePerm,
   noise2,
   paintCell,
@@ -41,15 +42,15 @@ const CLOUD_SHADE = 244;
 const DROP_INSET = 1; // loose drops look bigger than packed cloud squares, so they are 6px, not 8
 const GATHER_ROWS = 6; // drops reach full strength by here, clear of the header links
 
-// Coming from the home page, its clouds rise away, this page's cloud settles in
-// behind them, and only then does the rain start. In seconds.
-const RISE = 2;
-const SETTLE_FROM = 0.9;
-const RAIN_FROM = 1.7;
+// Coming from the home page, its clouds evaporate, this page's cloud gathers in
+// their place, and then the rain starts. The steps overlap. In seconds.
+const LEAVE = 3.6;
+const SETTLE_FROM = 1.4;
+const SETTLE_TO = 4;
+const RAIN_FROM = 2.4;
 
 const progress = (time: number, from: number, to: number) =>
   Math.max(0, Math.min(1, (time - from) / (to - from)));
-const easeInOut = (t: number) => t * t * (3 - 2 * t);
 
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 const wholeBetween = (min: number, max: number) =>
@@ -90,14 +91,11 @@ export function startRainCanvas(canvas: HTMLCanvasElement) {
         drops = makeDrops(cols, rows, clouds !== null && time < RAIN_FROM);
       }
       const raining = !clouds || time >= RAIN_FROM;
-      const settled = clouds ? easeInOut(progress(time, SETTLE_FROM, RISE)) : 1;
+      const settled = clouds ? fade(progress(time, SETTLE_FROM, SETTLE_TO)) : 1;
 
-      if (clouds && time < RISE) {
-        const rise = easeInOut(progress(time, 0, RISE));
-        ctx.globalAlpha = 1 - easeInOut(progress(time, RISE / 2, RISE));
+      if (clouds && time < LEAVE) {
         const scene = { ...clouds, time: clouds.time + time };
-        drawClouds(ctx, scene, cols, rise * clouds.rows);
-        ctx.globalAlpha = 1;
+        drawClouds(ctx, scene, cols, progress(time, 0, LEAVE));
       }
 
       drops.forEach((drop, index) => {
