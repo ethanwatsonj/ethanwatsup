@@ -5,7 +5,7 @@ const linkClass =
 
 export function SiteFooter() {
   return (
-    <footer className="flex w-full justify-center bg-neutral-100">
+    <footer className="relative flex w-full justify-center">
       <nav
         aria-label="Footer"
         className="flex w-full flex-col items-start justify-start gap-3 p-5 tablet:flex-row tablet:flex-wrap tablet:items-center tablet:gap-6"

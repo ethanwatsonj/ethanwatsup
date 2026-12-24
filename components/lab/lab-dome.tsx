@@ -23,37 +23,42 @@ const latitudes = Array.from({ length: LATITUDES }, (_, index) => {
 
 export function LabDome() {
   return (
+    // The negative margin runs the dome down behind the footer, beside the links
     <div
       aria-hidden
-      className="relative flex w-full justify-end overflow-hidden px-5 text-ink [content-visibility:auto] tablet:px-10"
+      className="pointer-events-none -mb-44 flex w-full justify-end px-5 text-ink tablet:-mb-15 tablet:px-10"
     >
-      <svg
-        viewBox={`${-RADIUS - EDGE} ${-HEIGHT - EDGE} ${(RADIUS + EDGE) * 2} ${HEIGHT + EDGE}`}
-        className="dome -mb-[10%] block h-auto w-full tablet:-mb-[6%] tablet:w-3/5"
-        fill="none"
-        stroke="currentColor"
+      {/* Skipped while off screen; the aspect ratio holds its place */}
+      <div
+        className="w-3/4 mask-b-from-55% mask-b-to-100% [content-visibility:auto] tablet:w-1/2 desktop:w-3/5"
+        style={{ aspectRatio: `${(RADIUS + EDGE) * 2} / ${HEIGHT + EDGE}` }}
       >
-        <clipPath id="lab-dome-shell">
+        <svg
+          viewBox={`${-RADIUS - EDGE} ${-HEIGHT - EDGE} ${(RADIUS + EDGE) * 2} ${HEIGHT + EDGE}`}
+          className="dome block h-full w-full"
+          fill="none"
+          stroke="currentColor"
+        >
+          <clipPath id="lab-dome-shell">
+            <path d={shell} />
+          </clipPath>
+          <g clipPath="url(#lab-dome-shell)">
+            <path d={latitudes} />
+            {Array.from({ length: MERIDIANS }, (_, index) => (
+              <path
+                key={index}
+                className="dome-meridian"
+                d={`M0-${HEIGHT}A${RADIUS} ${HEIGHT} 0 0 1 ${RADIUS} 0`}
+                style={{
+                  animationDuration: `${HALF_TURN_SECONDS}s`,
+                  animationDelay: `${(-(index + 0.5) * HALF_TURN_SECONDS) / MERIDIANS}s`,
+                }}
+              />
+            ))}
+          </g>
           <path d={shell} />
-        </clipPath>
-        <g clipPath="url(#lab-dome-shell)">
-          <path d={latitudes} />
-          {Array.from({ length: MERIDIANS }, (_, index) => (
-            <path
-              key={index}
-              className="dome-meridian"
-              d={`M0-${HEIGHT}A${RADIUS} ${HEIGHT} 0 0 1 ${RADIUS} 0`}
-              style={{
-                animationDuration: `${HALF_TURN_SECONDS}s`,
-                animationDelay: `${(-(index + 0.5) * HALF_TURN_SECONDS) / MERIDIANS}s`,
-              }}
-            />
-          ))}
-        </g>
-        <path d={shell} />
-      </svg>
-      {/* The base is cut off at the footer, and the lines fade out on the way there */}
-      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-background to-transparent" />
+        </svg>
+      </div>
     </div>
   );
 }
