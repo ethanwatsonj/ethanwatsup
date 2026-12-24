@@ -74,15 +74,15 @@ export const labItems: LabItem[] = [
     title: "Shorts Blocker, a Safari iOS extension",
     body: "I was watching WAY too many shorts and didn't want to mess with a bunch of 3 star rated apps with paywalls.",
     images: [
-      "/lab/shorts-blocker-settings.jpg",
-      "/lab/shorts-blocker-blocked.jpg",
+      "/lab/shorts-blocker-setup-full.png",
+      "/lab/shorts-blocker-blocked-full.png",
     ],
     imageAlts: [
       "Shorts Blocker setup screen in Safari",
       "YouTube Shorts blocked screen in Safari",
     ],
-    imageWidth: 281,
-    imageHeight: 612,
+    imageWidth: 1206,
+    imageHeight: 2622,
     repoHref: "https://github.com/ethanwatsonj/shorts-blocker",
   },
   {
