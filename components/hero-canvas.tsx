@@ -2,16 +2,19 @@
 
 import { useEffect, useRef } from "react";
 
-import { startCloudCanvas } from "@/components/home/cloud-canvas";
-
-export function HeroCanvas() {
+/** Pixel backdrop for a page's top band. `start` draws on it and returns its cleanup. */
+export function HeroCanvas({
+  start,
+}: {
+  start: (canvas: HTMLCanvasElement) => () => void;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    return startCloudCanvas(canvas);
-  }, []);
+    return start(canvas);
+  }, [start]);
 
   return (
     <canvas
