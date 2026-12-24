@@ -123,7 +123,7 @@ export function LabItemPage({ item }: { item: LabItem }) {
               {item.title}
             </h1>
             {item.body ? (
-              <p className="font-sans text-base leading-[1.45] text-ink-soft">
+              <p className="max-w-measure font-sans text-body text-pretty text-ink-soft">
                 {item.body}
               </p>
             ) : null}
@@ -140,6 +140,11 @@ export function LabItemPage({ item }: { item: LabItem }) {
           ) : null}
         </div>
         <DetailMedia item={item} />
+        {item.pageVideo ? (
+          <div className="w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100">
+            <DetailVideo src={item.pageVideo} poster={item.pageVideoPoster} />
+          </div>
+        ) : null}
       </main>
     </div>
   );
