@@ -18,6 +18,8 @@ export type LabItem = {
   imageWidth?: number;
   imageHeight?: number;
   previewFit?: "cover" | "contain";
+  /** Set to "text" to show only the title on the Lab grid, even when there is media. */
+  card?: "text";
   href?: string;
   /** Public GitHub repository, linked from a button under the text. */
   repoHref?: string;
@@ -31,6 +33,7 @@ export const labItems: LabItem[] = [
     video: "/lab/figma-code-layers-demo.mp4",
     poster: "/lab/figma-code-layers-preview.png",
     autoPlay: false,
+    card: "text",
   },
   {
     id: "excitement-generator",
