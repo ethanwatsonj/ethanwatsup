@@ -12,6 +12,8 @@ export type LabItem = {
   poster?: string;
   /** Set to false for videos that should wait for the visitor to press play. */
   autoPlay?: boolean;
+  /** A 3:2 version for the Lab grid, with the background part of the video so it fills the card. */
+  cardVideo?: string;
   /** Width divided by height. Set it for phone recordings, so the whole video fits on a desktop screen. */
   phoneVideoRatio?: number;
   /** Shown under the other media on the item's own page, not on the Lab grid. */
@@ -130,8 +132,8 @@ export const labItems: LabItem[] = [
     title: "Garmin Connect",
     body: "Re-thinking how an app I use daily (Garmin Connect) could be more useful to me",
     video: "/framer/3jns1Efa8swU9s91o0nYhh7o.mp4",
+    cardVideo: "/lab/garmin-connect-card.mp4",
     phoneVideoRatio: 2320 / 1652,
-    previewFit: "contain",
     previewBackground: "#eef0f2",
   },
   {
@@ -159,9 +161,9 @@ export const labItems: LabItem[] = [
     title: "Trackback",
     body: "Experiencing concerts, Protothon 2024",
     video: "/lab/trackback.mp4",
+    cardVideo: "/lab/trackback-card.mp4",
     phoneVideoRatio: 1036 / 1730,
-    previewFit: "contain",
-    previewBackground: "#fafafe",
+    previewBackground: "#fafaff",
   },
   {
     id: "telehealth",
@@ -174,8 +176,8 @@ export const labItems: LabItem[] = [
     title: "Artle",
     body: "Bite-size art history lessons",
     video: "/lab/artle.mp4",
+    cardVideo: "/lab/artle-card.mp4",
     phoneVideoRatio: 1374 / 1656,
-    previewFit: "contain",
     previewBackground: "#f7f7f7",
   },
   {
