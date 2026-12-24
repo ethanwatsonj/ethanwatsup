@@ -130,7 +130,7 @@ function BlockPreview({ item }: { item: LabItem }) {
 
 export function LabGrid() {
   return (
-    <ul className="grid w-full grid-cols-1 gap-3.5 tablet:grid-cols-2 tablet:gap-5 desktop:grid-cols-3 desktop:gap-5">
+    <ul className="grid w-full grid-cols-1 gap-2 tablet:grid-cols-2 desktop:grid-cols-3">
       {labItems.map((item) => {
         const hasMedia =
           item.card !== "text" &&
