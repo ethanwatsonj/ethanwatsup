@@ -225,7 +225,8 @@ export const labItems: LabItem[] = [
     id: "telehealth",
     title: "Telehealth Appointments",
     body: "Connecting patients and providers through virtual appointments",
-    video: "/framer/SiIge40dXXjy9aADjnhLEehfUY.mp4",
+    video: "/lab/telehealth.mp4",
+    videoControls: false,
   },
   {
     id: "artle",
