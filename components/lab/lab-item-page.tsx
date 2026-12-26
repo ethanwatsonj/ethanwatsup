@@ -247,43 +247,52 @@ export function LabItemPage({
   const mainMedia = media ?? <DetailMedia item={item} />;
 
   return (
-    <div className="flex w-full flex-col items-center">
-      <main className="flex w-full flex-col gap-section pb-16 pt-6 tablet:pt-8 desktop:pb-20 desktop:pt-10">
+    <div className="flex w-full max-w-case flex-col items-center">
+      <main className="flex w-full flex-col gap-section px-5 pb-16 pt-6 tablet:px-10 tablet:pt-8 desktop:pb-20 desktop:pt-10">
         <div className="flex w-full flex-col gap-8 tablet:gap-10">
-          <div className="mx-auto flex w-full max-w-case flex-col gap-8 px-5 tablet:gap-10 tablet:px-10">
-            <div className="flex w-full flex-col items-start gap-6">
-              <div className="flex w-full flex-col items-start gap-2">
-                <h1 className="w-full text-start font-sans text-title text-ink">
-                  {item.title}
-                </h1>
-                {item.body ? (
-                  <p
-                    className={`max-w-measure font-sans text-pretty text-ink-soft ${
-                      children ? "text-prose" : "text-body"
-                    }`}
-                  >
-                    {item.body}
-                  </p>
-                ) : null}
-              </div>
-              {item.siteHref ? (
-                <LinkButton href={item.siteHref}>View live site</LinkButton>
-              ) : null}
-              {item.repoHref ? (
-                <LinkButton href={item.repoHref}>View Repo</LinkButton>
+          <div className="flex w-full flex-col items-start gap-6">
+            <div className="flex w-full flex-col items-start gap-2">
+              <h1 className="w-full text-start font-sans text-title text-ink">
+                {item.title}
+              </h1>
+              {item.body ? (
+                <p
+                  className={`max-w-measure font-sans text-pretty text-ink-soft ${
+                    children ? "text-prose" : "text-body"
+                  }`}
+                >
+                  {item.body}
+                </p>
               ) : null}
             </div>
-            {item.widgets ? (
-              <div className="flex w-full flex-col gap-8 tablet:gap-10 desktop:grid desktop:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] desktop:items-start">
-                {mainMedia}
-                <WidgetGrid widgets={item.widgets} />
-              </div>
-            ) : (
-              mainMedia
-            )}
+            {item.siteHref ? (
+              <LinkButton href={item.siteHref}>View live site</LinkButton>
+            ) : null}
+            {item.repoHref ? (
+              <LinkButton href={item.repoHref}>View Repo</LinkButton>
+            ) : null}
           </div>
+          {item.widgets ? (
+            <div className="flex w-full flex-col gap-8 tablet:gap-10 desktop:grid desktop:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] desktop:items-start">
+              {mainMedia}
+              <WidgetGrid widgets={item.widgets} />
+            </div>
+          ) : (
+            mainMedia
+          )}
           {item.pageVideo ? (
-            <div className="relative w-full overflow-hidden rounded-xs bg-paper after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-edge">
+            <div
+              className={`w-full overflow-hidden rounded-sm border border-neutral-200 bg-paper ${
+                item.phoneVideoRatio ? "tablet:max-w-(--phone-video-width)" : ""
+              }`}
+              style={
+                {
+                  "--phone-video-width": item.phoneVideoRatio
+                    ? `calc(65svh * ${item.phoneVideoRatio})`
+                    : undefined,
+                } as CSSProperties
+              }
+            >
               <DetailVideo
                 src={item.pageVideo}
                 poster={item.pageVideoPoster}
@@ -297,28 +306,20 @@ export function LabItemPage({
               />
             </div>
           ) : null}
-          {item.pageImages?.length ? (
-            <div className="mx-auto flex w-full max-w-case flex-col gap-8 px-5 tablet:gap-10 tablet:px-10">
-              {item.pageImages.map((image) => (
-                <MediaFrame key={image.src}>
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    width={image.width}
-                    height={image.height}
-                    className="h-auto w-full"
-                    unoptimized
-                  />
-                </MediaFrame>
-              ))}
-            </div>
-          ) : null}
+          {item.pageImages?.map((image) => (
+            <MediaFrame key={image.src}>
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                className="h-auto w-full"
+                unoptimized
+              />
+            </MediaFrame>
+          ))}
         </div>
-        {children ? (
-          <div className="mx-auto w-full max-w-case px-5 tablet:px-10">
-            {children}
-          </div>
-        ) : null}
+        {children}
       </main>
     </div>
   );
