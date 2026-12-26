@@ -282,7 +282,7 @@ export function LabItemPage({
           )}
           {item.pageVideo ? (
             <div
-              className={`relative w-full overflow-hidden rounded-xs bg-neutral-100 after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-edge ${
+              className={`relative w-full overflow-hidden rounded-xs bg-paper after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-edge ${
                 item.phoneVideoRatio ? "tablet:max-w-(--phone-video-width)" : ""
               }`}
               style={
@@ -300,8 +300,8 @@ export function LabItemPage({
                 className={
                   item.videoControls === false
                     ? // Runs 1px past the frame, where browsers can draw a dark line along a video's edge.
-                      "-m-px h-auto w-[calc(100%+2px)] max-w-none bg-neutral-100"
-                    : undefined
+                      "-m-px h-auto w-[calc(100%+2px)] max-w-none bg-paper"
+                    : "h-auto w-full bg-paper"
                 }
               />
             </div>
