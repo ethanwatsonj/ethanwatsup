@@ -5,12 +5,16 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 import { labItemImages, type LabItem } from "@/lib/lab-data";
 
+/** Plays as a silent loop. Player controls are only for longer videos, so they are off by default. */
 function DetailVideo({
   src,
   poster,
   autoPlay = true,
-  controls = true,
-  className = "h-auto w-full bg-neutral-100",
+  controls = false,
+  className = controls
+    ? "h-auto w-full bg-neutral-100"
+    : // Runs 1px past the frame, where browsers can draw a dark line along a video's edge.
+      "-m-px h-auto w-[calc(100%+2px)] max-w-none bg-neutral-100",
   style,
 }: {
   src: string;
@@ -97,7 +101,6 @@ function CutoutVideo({
   return (
     <DetailVideo
       src={src}
-      controls={false}
       className={`h-auto w-full self-start bg-neutral-100 tablet:h-[65svh] tablet:w-auto ${
         fillColumn ? "desktop:h-auto desktop:w-full" : ""
       }`}
@@ -155,7 +158,7 @@ function DetailMedia({ item }: { item: LabItem }) {
             key={src}
             className="w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100"
           >
-            <DetailVideo src={src} controls={false} />
+            <DetailVideo src={src} />
           </div>
         ))}
       </div>
@@ -180,12 +183,6 @@ function DetailMedia({ item }: { item: LabItem }) {
           poster={item.poster}
           autoPlay={item.autoPlay}
           controls={item.videoControls}
-          className={
-            item.videoControls === false
-              ? // Runs 1px past the frame, where browsers can draw a dark line along a video's edge.
-                "-m-px h-auto w-[calc(100%+2px)] max-w-none bg-neutral-100"
-              : undefined
-          }
         />
       </MediaFrame>
     );
@@ -340,12 +337,6 @@ export function LabItemPage({
                 src={item.pageVideo}
                 poster={item.pageVideoPoster}
                 controls={item.videoControls}
-                className={
-                  item.videoControls === false
-                    ? // Runs 1px past the frame, where browsers can draw a dark line along a video's edge.
-                      "-m-px h-auto w-[calc(100%+2px)] max-w-none bg-neutral-100"
-                    : "h-auto w-full bg-neutral-100"
-                }
               />
             </div>
           ) : null}

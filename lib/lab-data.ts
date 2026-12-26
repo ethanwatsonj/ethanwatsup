@@ -14,7 +14,7 @@ export type LabItem = {
   poster?: string;
   /** Set to false for videos that should wait for the visitor to press play. */
   autoPlay?: boolean;
-  /** Set to false to hide the player controls on the item's own page. */
+  /** Set to true for longer videos, to show the player controls on the item's own page. */
   videoControls?: boolean;
   /** A 3:2 version for the Lab grid, with the background part of the video so it fills the card. */
   cardVideo?: string;
@@ -73,7 +73,6 @@ export const labItems: LabItem[] = [
     pageVideoPhone: { width: 592, height: 1292, cornerRadius: 70 },
     phoneVideoRatio: 2160 / 1440,
     pageVideoPoster: "/lab/weight-up-phone.jpg",
-    videoControls: false,
     repoHref: "https://github.com/ethanwatsonj/up-lifting",
   },
   {
@@ -92,6 +91,7 @@ export const labItems: LabItem[] = [
     video: "/lab/figma-code-layers-demo.mp4",
     poster: "/lab/figma-code-layers-preview.png",
     autoPlay: false,
+    videoControls: true,
     card: "text",
   },
   {
@@ -204,7 +204,6 @@ export const labItems: LabItem[] = [
     title: "Safety Spotlight",
     body: "Providing parents with school security details",
     video: "/lab/safety-spotlight.mp4",
-    videoControls: false,
     cardVideo: "/lab/safety-spotlight-card.mp4",
     phoneVideoRatio: 1336 / 1748,
     previewBackground: "#f6f8ff",
@@ -214,7 +213,6 @@ export const labItems: LabItem[] = [
     title: "Trackback",
     body: "Experiencing concerts, Protothon 2024",
     video: "/lab/trackback.mp4",
-    videoControls: false,
     cardVideo: "/lab/trackback-card.mp4",
     phoneVideoRatio: 1036 / 1730,
     previewBackground: "#fafaff",
@@ -224,14 +222,12 @@ export const labItems: LabItem[] = [
     title: "Telehealth Appointments",
     body: "Connecting patients and providers through virtual appointments",
     video: "/lab/telehealth.mp4",
-    videoControls: false,
   },
   {
     id: "artle",
     title: "Artle",
     body: "Bite-size art history lessons. Designed the first concept of National Gallery of Art's Artle game.",
     video: "/lab/artle.mp4",
-    videoControls: false,
     cardVideo: "/lab/artle-card.mp4",
     phoneVideoRatio: 1374 / 1656,
     previewBackground: "#f7f7f7",
@@ -317,7 +313,6 @@ export const labItems: LabItem[] = [
     body: "Track daily habits, month long goals, and compete with friends. This one felt particularly good. I introduced Claude to my dad and helped him put this together for him and his workout group. Using Claude, xCode, and Supabase",
     video: "/lab/habit-master.mp4",
     phoneVideoRatio: 2160 / 1440,
-    videoControls: false,
     poster: "/lab/habit-master.jpg",
   },
   {
