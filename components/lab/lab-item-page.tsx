@@ -281,9 +281,30 @@ export function LabItemPage({
             mainMedia
           )}
           {item.pageVideo ? (
-            <MediaFrame phoneRatio={item.phoneVideoRatio}>
-              <DetailVideo src={item.pageVideo} poster={item.pageVideoPoster} />
-            </MediaFrame>
+            <div
+              className={`relative w-full overflow-hidden rounded-xs bg-neutral-100 after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-edge ${
+                item.phoneVideoRatio ? "tablet:max-w-(--phone-video-width)" : ""
+              }`}
+              style={
+                {
+                  "--phone-video-width": item.phoneVideoRatio
+                    ? `calc(65svh * ${item.phoneVideoRatio})`
+                    : undefined,
+                } as CSSProperties
+              }
+            >
+              <DetailVideo
+                src={item.pageVideo}
+                poster={item.pageVideoPoster}
+                controls={item.videoControls}
+                className={
+                  item.videoControls === false
+                    ? // Runs 1px past the frame, where browsers can draw a dark line along a video's edge.
+                      "-m-px h-auto w-[calc(100%+2px)] max-w-none bg-neutral-100"
+                    : undefined
+                }
+              />
+            </div>
           ) : null}
           {item.pageImages?.map((image) => (
             <MediaFrame key={image.src}>

@@ -70,6 +70,7 @@ export const labItems: LabItem[] = [
     pageVideo: "/lab/weight-up.mp4",
     phoneVideoRatio: 2160 / 1440,
     pageVideoPoster: "/lab/weight-up-video.jpg",
+    videoControls: false,
     repoHref: "https://github.com/ethanwatsonj/up-lifting",
   },
   {
