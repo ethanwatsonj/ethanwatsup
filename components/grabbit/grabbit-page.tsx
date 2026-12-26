@@ -15,6 +15,7 @@ import { imageSize } from "@/lib/image-size";
 
 const prose = "font-sans text-prose font-normal text-pretty text-ink-soft";
 const caption = "font-mono text-caption text-ink-muted";
+const bodyLabel = "font-sans text-body text-ink-muted";
 
 function Hero({ children }: { children: ReactNode }) {
   return (
@@ -114,7 +115,7 @@ function Framed({ label, children }: { label: string; children: ReactNode }) {
       <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 p-3">
         {children}
       </div>
-      <figcaption className={caption}>{label}</figcaption>
+      <figcaption className={bodyLabel}>{label}</figcaption>
     </figure>
   );
 }
@@ -156,14 +157,14 @@ async function Before({ src, alt }: { src: string; alt: string }) {
 /** Text beside a phone recording. */
 function PhoneCard({ video, children }: { video: string; children: ReactNode }) {
   return (
-    <div className="flex w-full flex-row items-center gap-4 rounded-sm border border-neutral-200 bg-paper-soft p-6">
+    <div className="flex w-full flex-col items-stretch gap-4 rounded-sm border border-neutral-200 bg-paper-soft p-6 tablet:flex-row tablet:items-center">
       <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
         {children}
       </div>
-      <div className="w-px max-w-[280px] flex-1">
+      <div className="w-full tablet:w-px tablet:max-w-[280px] tablet:flex-1">
         <CaseVideo
           src={video}
-          rounded="rounded-4xl"
+          rounded="rounded-xl tablet:rounded-4xl"
           className="aspect-[230/500]"
           objectCover
         />
