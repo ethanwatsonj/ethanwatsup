@@ -14,6 +14,8 @@ export type LabItem = {
   poster?: string;
   /** Set to false for videos that should wait for the visitor to press play. */
   autoPlay?: boolean;
+  /** Set to false to hide the player controls on the item's own page. */
+  videoControls?: boolean;
   /** A 3:2 version for the Lab grid, with the background part of the video so it fills the card. */
   cardVideo?: string;
   /** A 3:2 still for the Lab grid only. The item's own page keeps its other media. */
@@ -229,6 +231,7 @@ export const labItems: LabItem[] = [
     title: "Artle",
     body: "Bite-size art history lessons",
     video: "/lab/artle.mp4",
+    videoControls: false,
     cardVideo: "/lab/artle-card.mp4",
     phoneVideoRatio: 1374 / 1656,
     previewBackground: "#f7f7f7",

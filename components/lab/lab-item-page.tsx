@@ -143,6 +143,13 @@ function DetailMedia({ item }: { item: LabItem }) {
           src={item.video}
           poster={item.poster}
           autoPlay={item.autoPlay}
+          controls={item.videoControls}
+          className={
+            item.videoControls === false
+              ? // Runs 1px past the frame, where browsers can draw a dark line along a video's edge.
+                "-m-px h-auto w-[calc(100%+2px)] max-w-none bg-neutral-100"
+              : undefined
+          }
         />
       </MediaFrame>
     );
