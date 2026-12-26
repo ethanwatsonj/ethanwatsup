@@ -251,7 +251,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "map-animation",
-    title: "Map Animation",
+    title: "SR-DDRC",
     body: "I designed the website and identity for the Southern Regional Drug Data Research Center, including this animated map.",
     video: "/framer/xaEDzBR7S0Hci8ERbsPqIV7kgP8.mp4",
     siteHref: "https://srddrc.com/home",
