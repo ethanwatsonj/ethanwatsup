@@ -157,11 +157,11 @@ async function Before({ src, alt }: { src: string; alt: string }) {
 /** Text beside a phone recording. */
 function PhoneCard({ video, children }: { video: string; children: ReactNode }) {
   return (
-    <div className="flex w-full flex-row items-center gap-4 rounded-sm border border-neutral-200 bg-paper-soft p-6">
+    <div className="flex w-full flex-col items-stretch gap-4 rounded-sm border border-neutral-200 bg-paper-soft p-6 tablet:flex-row tablet:items-center">
       <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
         {children}
       </div>
-      <div className="w-px max-w-[280px] flex-1">
+      <div className="mx-auto w-full max-w-[280px] tablet:mx-0 tablet:w-px tablet:flex-1">
         <CaseVideo
           src={video}
           rounded="rounded-xl tablet:rounded-4xl"
