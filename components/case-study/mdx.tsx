@@ -27,12 +27,12 @@ export const caseStudyComponents: MDXComponents = {
     <h1 className="font-sans text-title text-ink">{children}</h1>
   ),
   h2: ({ children }) => (
-    <h2 className="w-full max-w-headline font-sans text-heading text-balance text-ink">
+    <h2 className="w-full max-w-headline font-sans text-heading text-ink">
       {children}
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="w-full max-w-headline font-sans text-subheading text-balance text-ink">
+    <h3 className="w-full max-w-headline font-sans text-subheading text-ink">
       {children}
     </h3>
   ),
