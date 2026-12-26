@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  allowedDevOrigins: ["127.0.0.1"],
+  allowedDevOrigins: ["127.0.0.1", "192.168.1.*"],
   async redirects() {
     return [
       { source: "/lab/andy", destination: "/lab/suro", permanent: true },
