@@ -10,11 +10,15 @@ function DetailVideo({
   poster,
   autoPlay = true,
   controls = true,
+  className = "h-auto w-full bg-neutral-100",
+  style,
 }: {
   src: string;
   poster?: string;
   autoPlay?: boolean;
   controls?: boolean;
+  className?: string;
+  style?: CSSProperties;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
 
@@ -32,7 +36,8 @@ function DetailVideo({
       ref={ref}
       src={src}
       poster={poster}
-      className="h-auto w-full bg-neutral-100"
+      className={className}
+      style={style}
       autoPlay={autoPlay}
       muted
       loop
@@ -74,6 +79,37 @@ function MediaFrame({
   );
 }
 
+/**
+ * Fills the width on small screens. From tablet up it hugs the phone at 65% of the screen height.
+ * With fillColumn it goes back to filling its column on desktop.
+ */
+function CutoutVideo({
+  src,
+  cutout,
+  fillColumn = false,
+}: {
+  src: string;
+  cutout: NonNullable<LabItem["videoCutout"]>;
+  fillColumn?: boolean;
+}) {
+  const mask = `url(${cutout.mask}) center / 100% 100% no-repeat`;
+
+  return (
+    <DetailVideo
+      src={src}
+      controls={false}
+      className={`h-auto w-full self-start bg-neutral-100 tablet:h-[65svh] tablet:w-auto ${
+        fillColumn ? "desktop:h-auto desktop:w-full" : ""
+      }`}
+      style={{
+        aspectRatio: `${cutout.width} / ${cutout.height}`,
+        mask,
+        WebkitMask: mask,
+      }}
+    />
+  );
+}
+
 function DetailMedia({ item }: { item: LabItem }) {
   if (item.videos?.length) {
     return (
@@ -87,6 +123,16 @@ function DetailMedia({ item }: { item: LabItem }) {
           </div>
         ))}
       </div>
+    );
+  }
+
+  if (item.video && item.videoCutout) {
+    return (
+      <CutoutVideo
+        src={item.video}
+        cutout={item.videoCutout}
+        fillColumn={Boolean(item.widgets)}
+      />
     );
   }
 
@@ -149,6 +195,24 @@ function DetailMedia({ item }: { item: LabItem }) {
   );
 }
 
+function WidgetGrid({ widgets }: { widgets: NonNullable<LabItem["widgets"]> }) {
+  return (
+    <div className="grid w-full min-w-0 grid-cols-1 gap-4 rounded-sm border border-neutral-200 bg-paper-soft p-4 tablet:grid-cols-2 tablet:gap-5 tablet:p-5">
+      {widgets.map((widget) => (
+        <Image
+          key={widget.src}
+          src={widget.src}
+          alt={widget.alt}
+          width={widget.width}
+          height={widget.height}
+          className="h-auto w-full rounded-media shadow-[0_4px_12px_rgb(175_175_175/0.25)]"
+          unoptimized
+        />
+      ))}
+    </div>
+  );
+}
+
 function LinkButton({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
@@ -173,6 +237,8 @@ export function LabItemPage({
   /** A longer write-up, shown under the item's text and media. */
   children?: ReactNode;
 }) {
+  const mainMedia = media ?? <DetailMedia item={item} />;
+
   return (
     <div className="flex w-full max-w-case flex-col items-center">
       <main className="flex w-full flex-col gap-section px-5 pb-16 pt-6 tablet:px-10 tablet:pt-8 desktop:pb-20 desktop:pt-10">
@@ -195,7 +261,14 @@ export function LabItemPage({
               <LinkButton href={item.repoHref}>View Repo</LinkButton>
             ) : null}
           </div>
-          {media ?? <DetailMedia item={item} />}
+          {item.widgets ? (
+            <div className="flex w-full flex-col gap-8 tablet:gap-10 desktop:grid desktop:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] desktop:items-start">
+              {mainMedia}
+              <WidgetGrid widgets={item.widgets} />
+            </div>
+          ) : (
+            mainMedia
+          )}
           {item.pageVideo ? (
             <MediaFrame phoneRatio={item.phoneVideoRatio}>
               <DetailVideo src={item.pageVideo} poster={item.pageVideoPoster} />

@@ -7,6 +7,8 @@ export type LabItem = {
   title: string;
   body?: string;
   video?: string;
+  /** Shows only the device in the video, with no background or controls. The mask is an image of its outline. */
+  videoCutout?: { mask: string; width: number; height: number };
   videos?: readonly string[];
   /** A still for the video. When set, the Lab grid shows it instead of the other media. */
   poster?: string;
@@ -14,6 +16,8 @@ export type LabItem = {
   autoPlay?: boolean;
   /** A 3:2 version for the Lab grid, with the background part of the video so it fills the card. */
   cardVideo?: string;
+  /** A 3:2 still for the Lab grid only. The item's own page keeps its other media. */
+  cardImage?: string;
   /** Width divided by height. Set it for phone recordings, so the whole video fits on a desktop screen. */
   phoneVideoRatio?: number;
   /** Shown under the other media on the item's own page, not on the Lab grid. */
@@ -37,6 +41,13 @@ export type LabItem = {
   siteHref?: string;
   /** Stills shown under the other media on the item's own page, not on the Lab grid. */
   pageImages?: readonly {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  }[];
+  /** Cards on a light background on the item's own page. On desktop they sit to the right of the other media. */
+  widgets?: readonly {
     src: string;
     alt: string;
     width: number;
@@ -130,11 +141,53 @@ export const labItems: LabItem[] = [
   {
     id: "garmin-connect",
     title: "Garmin Connect",
-    body: "Re-thinking how an app I use daily (Garmin Connect) could be more useful to me",
-    video: "/framer/3jns1Efa8swU9s91o0nYhh7o.mp4",
-    cardVideo: "/lab/garmin-connect-card.mp4",
-    phoneVideoRatio: 2320 / 1652,
-    previewBackground: "#eef0f2",
+    body: "Re-thinking how an app I use daily could be more useful.",
+    video: "/lab/garmin-connect-phone.mp4",
+    videoCutout: {
+      mask: "/lab/garmin-connect-phone-mask.png",
+      width: 766,
+      height: 1574,
+    },
+    cardImage: "/lab/garmin-connect-card-photo-2.jpg",
+    widgets: [
+      {
+        src: "/lab/garmin-connect-pace.png",
+        alt: "Line chart of pace during a run, with one point marked 9:51 min/mi",
+        width: 1332,
+        height: 1137,
+      },
+      {
+        src: "/lab/garmin-connect-heart-rate.png",
+        alt: "Bar chart of heart rate ranges during a run",
+        width: 1332,
+        height: 1137,
+      },
+      {
+        src: "/lab/garmin-connect-elevation-2.png",
+        alt: "Dashed line chart of elevation during a run",
+        width: 1332,
+        height: 1137,
+      },
+      {
+        src: "/lab/garmin-connect-elevation-selected-2.png",
+        alt: "Line chart of elevation during a run, with one point marked 110M",
+        width: 1332,
+        height: 1137,
+      },
+      {
+        src: "/lab/garmin-connect-run-summary.png",
+        alt: "Summary of a 5 mile run at Duke Campus with time, pace, average heart rate and score",
+        width: 1332,
+        height: 609,
+      },
+      {
+        src: "/lab/garmin-connect-map.jpg",
+        alt: "Map of the run's route, colored by pace",
+        width: 1170,
+        height: 535,
+      },
+    ],
+    previewBackground: "#a0ac9e",
   },
   {
     id: "faire",

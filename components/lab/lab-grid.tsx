@@ -75,10 +75,11 @@ function TextPreview({ title, body }: { title: string; body?: string }) {
 function BlockPreview({ item }: { item: LabItem }) {
   if (item.card === "text") return <TextPreview title={item.title} />;
 
-  if (item.poster) {
+  const still = item.cardImage ?? item.poster;
+  if (still) {
     return (
       <Image
-        src={item.poster}
+        src={still}
         alt=""
         fill
         className="object-cover"
