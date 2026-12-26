@@ -279,6 +279,7 @@ export const labItems: LabItem[] = [
     id: "kom",
     title: "Kom",
     body: "The browser centered around the people, interests, and passions you care about.",
+    cardImage: "/lab/kom-card.jpg",
     image: "/lab/kom.jpg",
     imageAlt: "Kom browser showing a board of saved links called My Communities",
     imageWidth: 2400,
