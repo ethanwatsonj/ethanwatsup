@@ -25,6 +25,8 @@ export type LabItem = {
   /** Shown under the other media on the item's own page, not on the Lab grid. */
   pageVideo?: string;
   pageVideoPoster?: string;
+  /** For a pageVideo cropped to the phone's screen: no card, only the card line around the screen. In video pixels. */
+  pageVideoPhone?: { width: number; height: number; cornerRadius: number };
   image?: string;
   images?: readonly string[];
   imageAlt?: string;
@@ -67,9 +69,10 @@ export const labItems: LabItem[] = [
     imageWidth: 1024,
     imageHeight: 997,
     previewFit: "contain",
-    pageVideo: "/lab/weight-up.mp4",
+    pageVideo: "/lab/weight-up-phone.mp4",
+    pageVideoPhone: { width: 592, height: 1292, cornerRadius: 70 },
     phoneVideoRatio: 2160 / 1440,
-    pageVideoPoster: "/lab/weight-up-video.jpg",
+    pageVideoPoster: "/lab/weight-up-phone.jpg",
     videoControls: false,
     repoHref: "https://github.com/ethanwatsonj/up-lifting",
   },

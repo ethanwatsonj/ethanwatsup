@@ -110,6 +110,42 @@ function CutoutVideo({
   );
 }
 
+/**
+ * A phone screen straight on the page, with the Lab cards' edge line following its corners.
+ * Fills the width on small screens. From tablet up it stops at 65% of the screen height.
+ */
+function PhoneVideo({
+  src,
+  poster,
+  phone,
+  controls,
+}: {
+  src: string;
+  poster?: string;
+  phone: NonNullable<LabItem["pageVideoPhone"]>;
+  controls?: boolean;
+}) {
+  const { width, height, cornerRadius } = phone;
+
+  return (
+    <div
+      className="relative w-full self-start overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-edge tablet:h-[65svh] tablet:w-auto"
+      style={{
+        aspectRatio: `${width} / ${height}`,
+        borderRadius: `${(cornerRadius / width) * 100}% / ${(cornerRadius / height) * 100}%`,
+      }}
+    >
+      <DetailVideo
+        src={src}
+        poster={poster}
+        controls={controls}
+        // Runs 1px past the frame, where browsers can draw a dark line along a video's edge.
+        className="absolute -inset-px h-[calc(100%+2px)] w-[calc(100%+2px)] max-w-none object-cover"
+      />
+    </div>
+  );
+}
+
 function DetailMedia({ item }: { item: LabItem }) {
   if (item.videos?.length) {
     return (
@@ -280,7 +316,14 @@ export function LabItemPage({
           ) : (
             mainMedia
           )}
-          {item.pageVideo ? (
+          {item.pageVideo && item.pageVideoPhone ? (
+            <PhoneVideo
+              src={item.pageVideo}
+              poster={item.pageVideoPoster}
+              phone={item.pageVideoPhone}
+              controls={item.videoControls}
+            />
+          ) : item.pageVideo ? (
             <div
               className={`w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100 ${
                 item.phoneVideoRatio ? "tablet:max-w-(--phone-video-width)" : ""
