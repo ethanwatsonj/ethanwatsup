@@ -43,9 +43,11 @@ export const caseStudyComponents: MDXComponents = {
   strong: ({ children }) => (
     <strong className="font-semibold">{children}</strong>
   ),
-  /** A heading that's too long for the usual width. */
-  WideHeading: ({ children }) => (
-    <h2 className="w-full font-sans text-heading text-balance text-ink">
+  /** A heading that's too long for the usual width. With fill, lines run full before they wrap. */
+  WideHeading: ({ fill = false, children }) => (
+    <h2
+      className={`w-full font-sans text-heading text-ink ${fill ? "text-pretty" : "text-balance"}`}
+    >
       {children}
     </h2>
   ),

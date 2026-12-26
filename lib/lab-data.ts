@@ -116,6 +116,7 @@ export const labItems: LabItem[] = [
     id: "knowt-streaks",
     title: "Knowt Streaks",
     body: "Motivating learners to maintain consistent study habits",
+    cardImage: "/lab/knowt-streaks-card.jpg",
     image: "/framer/3PAnngtYzBgi3ns5XV1mQabE.png",
     imageAlt: "Knowt Streaks screens for home, streak progress, and goals",
     imageWidth: 2400,
@@ -316,6 +317,7 @@ export const labItems: LabItem[] = [
     body: "Track daily habits, month long goals, and compete with friends. This one felt particularly good. I introduced Claude to my dad and helped him put this together for him and his workout group. Using Claude, xCode, and Supabase",
     video: "/lab/habit-master.mp4",
     phoneVideoRatio: 2160 / 1440,
+    videoControls: false,
     poster: "/lab/habit-master.jpg",
   },
   {

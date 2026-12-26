@@ -124,6 +124,7 @@ export function Metric({ children }: { children: ReactNode }) {
 
 const cardLayouts = {
   columns: "grid grid-cols-1 gap-4 desktop:grid-cols-3",
+  pairs: "grid grid-cols-1 gap-4 tablet:grid-cols-2",
   rows: "flex flex-col gap-3",
   tight: "flex flex-col gap-2",
 };
@@ -140,13 +141,20 @@ export function Cards({
 
 export function Card({
   title,
+  grey = false,
   children,
 }: {
   title?: string;
+  /** Subtle grey fill instead of white, like Grabbit's cards. */
+  grey?: boolean;
   children: ReactNode;
 }) {
   return (
-    <div className="flex w-full flex-col gap-tight rounded-sm border border-neutral-200 bg-white p-4">
+    <div
+      className={`flex w-full flex-col gap-tight rounded-sm border border-neutral-200 p-4 ${
+        grey ? "bg-paper-soft" : "bg-white"
+      }`}
+    >
       {title ? <p className="font-sans text-label text-ink">{title}</p> : null}
       <div className={`${prose} ${inBlock}`}>{children}</div>
     </div>

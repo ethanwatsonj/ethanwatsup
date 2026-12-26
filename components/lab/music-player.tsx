@@ -1,7 +1,14 @@
 "use client";
 
-import { PauseIcon, PlayIcon } from "@radix-ui/react-icons";
-import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { PauseIcon, PlayIcon, ShuffleIcon } from "@radix-ui/react-icons";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 
 import { tracks, type Track } from "@/lib/music-data";
 
@@ -14,6 +21,40 @@ function formatTime(seconds: number) {
 const BAR_WIDTH = 4;
 const BAR_GAP = 2;
 
+/*
+  Switching beats works like the header's breadcrumb: a solid black block types
+  the new bars over the old ones, with the uneven rhythm of a person typing.
+  The block is two bars wide, about the size of a letter.
+*/
+const BARS_PER_KEY = 2;
+/** Aim for the total. Phones have fewer bars, so they go slower per key. */
+const SWEEP_MS = 1000;
+const MAX_KEY_MS = 60;
+/** Beat before the first bars change, so the eye gets there first. */
+const LEAD_MS = 120;
+/** How long the block rests on the last bars. */
+const REST_MS = 240;
+
+const between = (min: number, max: number) => min + Math.random() * (max - min);
+
+/** When the block lands on each key: short quick runs with small pauses. */
+function keyTimes(count: number) {
+  let run = Math.round(between(2, 5));
+  const waits = Array.from({ length: count - 1 }, () => {
+    if (--run > 0) return between(0.3, 0.9);
+    run = Math.round(between(2, 5));
+    return between(1.8, 3);
+  });
+  const total = waits.reduce((sum, wait) => sum + wait, 0) || 1;
+  const scale = Math.min(SWEEP_MS, count * MAX_KEY_MS) / total;
+  const times = [LEAD_MS];
+  for (const wait of waits) times.push(times[times.length - 1]! + wait * scale);
+  return times;
+}
+
+// Squared to make the quiet and loud parts stand apart.
+const barHeight = (level: number) => `${level ** 2 / 100}%`;
+
 /** Averages the levels down to one per bar, so bars keep their size at any width. */
 function levelsFor(levels: readonly number[], count: number) {
   return Array.from({ length: count }, (_, index) => {
@@ -25,13 +66,22 @@ function levelsFor(levels: readonly number[], count: number) {
   });
 }
 
+/** Every beat except one, in random order. */
+function shuffledWithout(skipped: number) {
+  const order = tracks.map((_, index) => index);
+  for (let last = order.length - 1; last > 0; last--) {
+    const pick = Math.floor(Math.random() * (last + 1));
+    [order[last], order[pick]] = [order[pick], order[last]];
+  }
+  return order.filter((index) => index !== skipped);
+}
+
 function Bars({ levels, color }: { levels: readonly number[]; color: string }) {
   return levels.map((level, index) => (
     <span
       key={index}
       className={`min-h-1 w-1 shrink-0 rounded-xs ${color}`}
-      // Squared to make the quiet and loud parts stand apart.
-      style={{ height: `${level ** 2 / 100}%` }}
+      style={{ height: barHeight(level) }}
     />
   ));
 }
@@ -51,7 +101,16 @@ function Waveform({
 }) {
   const { levels, duration } = track;
   const boxRef = useRef<HTMLDivElement>(null);
+  const barsRef = useRef<HTMLDivElement>(null);
   const playedRef = useRef<HTMLDivElement>(null);
+  const blockRef = useRef<HTMLSpanElement>(null);
+  /** How much of the beat on screen has played, from 0 to 1. */
+  const playedShareRef = useRef(0);
+  /** What the bars look like now, which mid-change is part old and part new. */
+  const shownRef = useRef<{
+    track: Track;
+    bars: { height: string; color: string }[];
+  }>(null);
   const [barCount, setBarCount] = useState(0);
   const bars = useMemo(() => levelsFor(levels, barCount), [levels, barCount]);
 
@@ -66,13 +125,81 @@ function Waveform({
     return () => observer.disconnect();
   }, []);
 
+  // Runs before the new bars paint, so the old ones stay until the block passes.
+  useLayoutEffect(() => {
+    const block = blockRef.current;
+    if (!barsRef.current || !block) return;
+    const spans = [...barsRef.current.children] as HTMLElement[];
+    const before = shownRef.current;
+    const show = (index: number, bar: { height: string; color: string }) => {
+      spans[index].style.height = bar.height;
+      spans[index].style.backgroundColor = bar.color;
+      return bar;
+    };
+    const next = bars.map((level) => ({ height: barHeight(level), color: "" }));
+
+    if (
+      !before ||
+      before.track === track ||
+      before.bars.length !== bars.length ||
+      bars.length === 0 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      shownRef.current = { track, bars: next.map((bar, i) => show(i, bar)) };
+      return;
+    }
+
+    // Bars that had played stay dark until the block reaches them.
+    const playedBars = playedShareRef.current * bars.length;
+    const shown = before.bars.map((bar, index) =>
+      show(
+        index,
+        index < playedBars ? { ...bar, color: "var(--color-ink)" } : bar,
+      ),
+    );
+    shownRef.current = { track, bars: shown };
+
+    const times = keyTimes(Math.ceil(bars.length / BARS_PER_KEY));
+    const end = times[times.length - 1]! + REST_MS;
+    let frame = 0;
+    let start: number | undefined;
+    let typed = 0;
+    const tick = (now: number) => {
+      start ??= now;
+      const elapsed = now - start;
+      while (typed < times.length && elapsed >= times[typed]!) {
+        const first = typed * BARS_PER_KEY;
+        for (
+          let i = first;
+          i < Math.min(first + BARS_PER_KEY, next.length);
+          i++
+        ) {
+          shown[i] = show(i, next[i]);
+        }
+        block.style.left = `${first * (BAR_WIDTH + BAR_GAP)}px`;
+        block.style.visibility = "visible";
+        typed++;
+      }
+      if (elapsed < end) frame = requestAnimationFrame(tick);
+      else block.style.visibility = "";
+    };
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      block.style.visibility = "";
+    };
+  }, [bars, track]);
+
   // The browser reports the time only about four times a second, so while playing
   // this reads it every frame to fill the bars smoothly from left to right.
   useEffect(() => {
     let frame = 0;
     const draw = () => {
-      const seconds = audioRef.current?.currentTime ?? 0;
-      const left = 100 - Math.min(100, (seconds / duration) * 100);
+      // Between beats the audio is already on the next one. Wait for its bars.
+      if (!audioRef.current?.src.endsWith(track.src)) return;
+      const share = Math.min(1, audioRef.current.currentTime / duration);
+      playedShareRef.current = share;
+      const left = 100 - share * 100;
       if (playedRef.current) {
         playedRef.current.style.clipPath = `inset(0 ${left}% 0 0)`;
       }
@@ -80,7 +207,7 @@ function Waveform({
     };
     draw();
     return () => cancelAnimationFrame(frame);
-  }, [audioRef, duration, playing, time]);
+  }, [audioRef, duration, playing, time, track]);
 
   return (
     <div
@@ -88,6 +215,7 @@ function Waveform({
       className="relative h-10 min-w-0 flex-1 rounded-xs has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-link"
     >
       <div
+        ref={barsRef}
         aria-hidden
         className="absolute inset-y-0 left-0 flex items-center gap-0.5"
       >
@@ -100,6 +228,11 @@ function Waveform({
       >
         <Bars levels={bars} color="bg-ink" />
       </div>
+      <span
+        ref={blockRef}
+        aria-hidden
+        className="invisible absolute inset-y-0 w-2.5 rounded-xs bg-black"
+      />
       <input
         type="range"
         aria-label={`Position in ${track.title}`}
@@ -121,7 +254,17 @@ export function MusicPlayer() {
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [shuffle, setShuffle] = useState(false);
+  // The beats still to come while shuffling, so none repeats until all have played.
+  const upcomingRef = useRef<number[]>([]);
   const track = tracks[current];
+
+  // Next.js keeps a page you leave hidden instead of removing it, so the music
+  // would play on. Hiding the page runs this cleanup.
+  useLayoutEffect(() => {
+    const audio = audioRef.current;
+    return () => audio?.pause();
+  }, []);
 
   // Safari only allows sound started directly by a tap, so this plays from the
   // click handler instead of waiting for a render.
@@ -129,6 +272,7 @@ export function MusicPlayer() {
     const audio = audioRef.current;
     if (!audio) return;
     audio.src = tracks[index].src;
+    upcomingRef.current = upcomingRef.current.filter((item) => item !== index);
     setCurrent(index);
     setTime(0);
     setFailed(false);
@@ -149,9 +293,24 @@ export function MusicPlayer() {
     setTime(seconds);
   }
 
+  function toggleShuffle() {
+    setShuffle(!shuffle);
+    if (shuffle) return;
+    upcomingRef.current = shuffledWithout(current);
+    // Before anything has played, shuffle also starts the music.
+    if (audioRef.current?.paused && time === 0) {
+      playTrack(upcomingRef.current[0]);
+    }
+  }
+
   function handleEnded() {
-    if (current < tracks.length - 1) playTrack(current + 1);
-    else seek(0);
+    const next = shuffle ? upcomingRef.current[0] : current + 1;
+    if (next !== undefined && next < tracks.length) {
+      playTrack(next);
+      return;
+    }
+    if (shuffle) upcomingRef.current = shuffledWithout(current);
+    seek(0);
   }
 
   return (
@@ -192,6 +351,18 @@ export function MusicPlayer() {
         <p className="shrink-0 font-mono text-caption text-ink-muted tabular-nums">
           {formatTime(time)}
         </p>
+        <button
+          type="button"
+          aria-label="Shuffle"
+          aria-pressed={shuffle}
+          title="Shuffle"
+          onClick={toggleShuffle}
+          className={`flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-sm transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link ${
+            shuffle ? "bg-paper-muted text-ink" : "text-ink-muted"
+          }`}
+        >
+          <ShuffleIcon />
+        </button>
       </div>
 
       {failed ? (
