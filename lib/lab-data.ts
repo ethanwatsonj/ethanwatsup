@@ -229,7 +229,7 @@ export const labItems: LabItem[] = [
   {
     id: "artle",
     title: "Artle",
-    body: "Bite-size art history lessons",
+    body: "Bite-size art history lessons. Designed the first concept of National Gallery of Art's Artle game.",
     video: "/lab/artle.mp4",
     videoControls: false,
     cardVideo: "/lab/artle-card.mp4",
