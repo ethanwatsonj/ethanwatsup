@@ -210,6 +210,7 @@ export const labItems: LabItem[] = [
     title: "Trackback",
     body: "Experiencing concerts, Protothon 2024",
     video: "/lab/trackback.mp4",
+    videoControls: false,
     cardVideo: "/lab/trackback-card.mp4",
     phoneVideoRatio: 1036 / 1730,
     previewBackground: "#fafaff",
