@@ -15,6 +15,7 @@ import { imageSize } from "@/lib/image-size";
 
 const prose = "font-sans text-prose font-normal text-pretty text-ink-soft";
 const caption = "font-mono text-caption text-ink-muted";
+const bodyLabel = "font-sans text-body text-ink-muted";
 
 function Hero({ children }: { children: ReactNode }) {
   return (
@@ -114,7 +115,7 @@ function Framed({ label, children }: { label: string; children: ReactNode }) {
       <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 p-3">
         {children}
       </div>
-      <figcaption className={caption}>{label}</figcaption>
+      <figcaption className={bodyLabel}>{label}</figcaption>
     </figure>
   );
 }
@@ -163,7 +164,7 @@ function PhoneCard({ video, children }: { video: string; children: ReactNode }) 
       <div className="w-px max-w-[280px] flex-1">
         <CaseVideo
           src={video}
-          rounded="rounded-4xl"
+          rounded="rounded-xl tablet:rounded-4xl"
           className="aspect-[230/500]"
           objectCover
         />
