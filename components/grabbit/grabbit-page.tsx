@@ -128,7 +128,7 @@ function After({ src }: { src: string }) {
         src={src}
         sourceWidth={3164}
         y={76}
-        height={175}
+        height={417}
         gap={48}
         panes={[
           { x: 652, width: 1184 },
