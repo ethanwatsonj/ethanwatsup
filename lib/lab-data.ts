@@ -59,30 +59,6 @@ export type LabItem = {
 
 export const labItems: LabItem[] = [
   {
-    id: "axis-admin",
-    title: "AXIS, the Admin Platform",
-    body: "Coming soon",
-    video: "/framer/4UNX0r9MYKw0eEs89ycm0vN4b0.mp4",
-  },
-  {
-    id: "figma-code-layers",
-    title: "Figma Code Layers",
-    body: "Introducing my design team to a new tool in Figma – take an html page in a dev environment, bring that code into Figma, and we can now edit it from inside Figma.",
-    video: "/lab/figma-code-layers-demo.mp4",
-    poster: "/lab/figma-code-layers-preview.png",
-    autoPlay: false,
-    card: "text",
-  },
-  {
-    id: "excitement-generator",
-    title: "Introducing new badges and new onboarding",
-    videos: [
-      "/lab/cred-anim-1.mp4",
-      "/lab/cred-anim-2.mp4",
-      "/lab/cred-anim-3.mp4",
-    ],
-  },
-  {
     id: "weight-up",
     title: "Weight Up",
     body: "Work out with a friend over Messages",
@@ -97,20 +73,22 @@ export const labItems: LabItem[] = [
     repoHref: "https://github.com/ethanwatsonj/up-lifting",
   },
   {
-    id: "shorts-blocker",
-    title: "Shorts Blocker, a Safari iOS extension",
-    body: "I was watching WAY too many shorts and didn't want to mess with a bunch of 3 star rated apps with paywalls.",
-    images: [
-      "/lab/shorts-blocker-setup-full.png",
-      "/lab/shorts-blocker-blocked-full.png",
+    id: "excitement-generator",
+    title: "Introducing new badges and new onboarding",
+    videos: [
+      "/lab/cred-anim-1.mp4",
+      "/lab/cred-anim-2.mp4",
+      "/lab/cred-anim-3.mp4",
     ],
-    imageAlts: [
-      "Shorts Blocker setup screen in Safari",
-      "YouTube Shorts blocked screen in Safari",
-    ],
-    imageWidth: 1206,
-    imageHeight: 2622,
-    repoHref: "https://github.com/ethanwatsonj/shorts-blocker",
+  },
+  {
+    id: "figma-code-layers",
+    title: "Figma Code Layers",
+    body: "Introducing my design team to a new tool in Figma – take an html page in a dev environment, bring that code into Figma, and we can now edit it from inside Figma.",
+    video: "/lab/figma-code-layers-demo.mp4",
+    poster: "/lab/figma-code-layers-preview.png",
+    autoPlay: false,
+    card: "text",
   },
   {
     id: "knowt-streaks",
@@ -122,24 +100,6 @@ export const labItems: LabItem[] = [
     imageWidth: 2400,
     imageHeight: 1350,
     href: "/knowt-streaks",
-  },
-  {
-    id: "usaid-myplan",
-    title: "USAID MyPlan",
-    body: "Connecting employees to their organization's gender equality initiatives",
-    image: "/framer/86s96dHaw2h14vyCiC7sfshn0Q.png",
-    imageAlt: "USAID MyPlan Best Practices Framework on desktop and mobile",
-    imageWidth: 1920,
-    imageHeight: 1080,
-  },
-  {
-    id: "pmel",
-    title: "Pacific Marine Environmental Laboratory",
-    body: "A refresh focused on how users view, navigate, and interact with PMEL.",
-    image: "/framer/S64op2zh0pxlBnAktkQmwVADZLA.png",
-    imageAlt: "Pacific Marine Environmental Laboratory homepage redesign",
-    imageWidth: 2880,
-    imageHeight: 2048,
   },
   {
     id: "garmin-connect",
@@ -191,6 +151,40 @@ export const labItems: LabItem[] = [
       },
     ],
     previewBackground: "#a0ac9e",
+  },
+  {
+    id: "shorts-blocker",
+    title: "Shorts Blocker, a Safari iOS extension",
+    body: "I was watching WAY too many shorts and didn't want to mess with a bunch of 3 star rated apps with paywalls.",
+    images: [
+      "/lab/shorts-blocker-setup-full.png",
+      "/lab/shorts-blocker-blocked-full.png",
+    ],
+    imageAlts: [
+      "Shorts Blocker setup screen in Safari",
+      "YouTube Shorts blocked screen in Safari",
+    ],
+    imageWidth: 1206,
+    imageHeight: 2622,
+    repoHref: "https://github.com/ethanwatsonj/shorts-blocker",
+  },
+  {
+    id: "usaid-myplan",
+    title: "USAID MyPlan",
+    body: "Connecting employees to their organization's gender equality initiatives",
+    image: "/framer/86s96dHaw2h14vyCiC7sfshn0Q.png",
+    imageAlt: "USAID MyPlan Best Practices Framework on desktop and mobile",
+    imageWidth: 1920,
+    imageHeight: 1080,
+  },
+  {
+    id: "pmel",
+    title: "Pacific Marine Environmental Laboratory",
+    body: "A refresh focused on how users view, navigate, and interact with PMEL.",
+    image: "/framer/S64op2zh0pxlBnAktkQmwVADZLA.png",
+    imageAlt: "Pacific Marine Environmental Laboratory homepage redesign",
+    imageWidth: 2880,
+    imageHeight: 2048,
   },
   {
     id: "faire",
