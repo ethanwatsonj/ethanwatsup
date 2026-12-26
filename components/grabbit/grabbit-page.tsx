@@ -161,7 +161,7 @@ function PhoneCard({ video, children }: { video: string; children: ReactNode }) 
       <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
         {children}
       </div>
-      <div className="mx-auto w-full max-w-[280px] tablet:mx-0 tablet:w-px tablet:flex-1">
+      <div className="w-full tablet:w-px tablet:max-w-[280px] tablet:flex-1">
         <CaseVideo
           src={video}
           rounded="rounded-xl tablet:rounded-4xl"
