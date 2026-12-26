@@ -92,7 +92,7 @@ export const featuredProjects: WorkItem[] = [
   {
     title: "Grabbit",
     blurb:
-      "Raising the bar on how designers and developers organize their projects' creative files",
+      "Raising the bar on how product builders organize their projects' screen captures",
     href: "/grabbit",
     image: "/framer/WyC28dnxig37xmkmvIZpER0qws.png",
     video: "/framer/iS5FqmrUEv2C7Lem19kl3ztEcQ.mp4",
