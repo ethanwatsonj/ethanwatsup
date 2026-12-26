@@ -119,7 +119,7 @@
   /* Backdrops matched to the footage or images they sit with */
   --color-backdrop-blue: #f2f6fd; /* same as the Assignment Manager boards */
   --color-backdrop-mint: #f3f9f8;
-  --color-backdrop-light: #e4e4e4; /* same as the light file-suggestion recording */
+  --color-backdrop-light: #ffffff; /* same as the light file-suggestion recording */
 
   /* ——— Typography (Google Fonts via next/font) ——— */
   --font-sans: var(--font-onest), "Onest", system-ui, sans-serif;
