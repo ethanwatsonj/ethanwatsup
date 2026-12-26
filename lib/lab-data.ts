@@ -235,6 +235,7 @@ export const labItems: LabItem[] = [
     cardVideo: "/lab/artle-card.mp4",
     phoneVideoRatio: 1374 / 1656,
     previewBackground: "#f7f7f7",
+    siteHref: "https://www.nga.gov/artle/january-11-2026",
   },
   {
     id: "paper-people",
