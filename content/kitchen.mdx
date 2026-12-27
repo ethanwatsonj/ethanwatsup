@@ -1,0 +1,343 @@
+{/* The hidden /kitchen page. To show a new component, add a Sample with its name and file. */}
+
+<Hero>
+
+# Kitchen sink
+
+Every token and shared component on the site. Click a swatch or type a value, and the whole page changes with it.
+
+</Hero>
+
+<Body>
+
+<Section id="colors" label="Colors">
+
+## Colors
+
+Named for what they do. Components use these before the scales below.
+
+<SemanticColors />
+
+### Scales
+
+<ColorScales />
+
+### Everything else
+
+<OtherColors />
+
+</Section>
+
+<Section id="type" label="Type">
+
+## Type
+
+<Fonts />
+
+### Text styles
+
+<TextStyles />
+
+</Section>
+
+<Section id="spacing" label="Spacing">
+
+## Spacing
+
+<Spacing />
+
+</Section>
+
+<Section id="corners" label="Corners">
+
+## Corners
+
+<Corners />
+
+</Section>
+
+<Section id="widths" label="Widths">
+
+## Widths
+
+<Widths />
+
+</Section>
+
+<Section id="writing" label="Writing">
+
+## Writing
+
+<Sample name="Hero" file="case-study/layout">
+  <Hero logo="/logos/mcgraw-hill.png" role="Product Designer • AI PM, 2 Developers • Fall 2025">
+
+  # AI Reader in Smartbook
+
+  I led design for a gen-AI study tool to give underserved students personalized learning. Today, it accounts for **91% of AI Reader's usage** in McGraw Hill products.
+
+  </Hero>
+</Sample>
+
+<Sample name="Label, heading and paragraph" file="case-study/mdx">
+  <Group>
+    <Label>Context</Label>
+
+    ## Today's reality: ChatGPT doesn't cover learning science
+
+    Over 60% of students use AI to look up the answer. They might achieve basic recall for what they learn, but these same students show less ability at understanding, analyzing or applying those concepts.
+
+    ### Two additional, hidden gems
+
+    - Openable beside every concept
+    - The question stem stays in view
+  </Group>
+</Sample>
+
+<Sample name="Label muted" file="case-study/blocks">
+  <Label muted>Context</Label>
+</Sample>
+
+<Sample name="Button" file="case-study/blocks">
+  <div className="flex">
+    <Button href="https://github.com/ethanwatsonj/ethanwatsup">View Repo</Button>
+  </div>
+</Sample>
+
+</Section>
+
+<Section id="numbers" label="Numbers">
+
+## Numbers
+
+<Sample name="Stats" file="case-study/blocks">
+  <Stats>
+    <Stat value="52M" label="Interactions since launch" />
+    <Stat value="2.12x" label="More time on assignments" />
+  </Stats>
+</Sample>
+
+<Sample name="WideStats" file="case-study/blocks">
+  <WideStats>
+    <Stat value="52M interactions from 2.3M+ students since launch" label="Feature adoption" />
+    <Stat value="Spend 2.12x more time on their assignments" label="Students using AI Reader" />
+  </WideStats>
+</Sample>
+
+<Sample name="Facts" file="case-study/blocks">
+  <Facts>
+    <Fact label="Role" value="Product Designer" />
+    <Fact label="Team" value="AI PM, 2 Developers" />
+    <Fact label="Timeline" value="Fall 2025" />
+  </Facts>
+</Sample>
+
+<Sample name="Metrics" file="case-study/blocks">
+  <Metrics>
+    <Metric>Only one course could be paired at a time</Metric>
+    <Metric>15 to 80 sections to pair per course, every semester</Metric>
+  </Metrics>
+</Sample>
+
+</Section>
+
+<Section id="cards" label="Cards">
+
+## Cards
+
+<Sample name="Card, plain, with a title and grey" file="case-study/blocks">
+  <Cards>
+    <Card>52M interactions from 2.3M+ unique users, 91% using Smartbook</Card>
+    <Card title="With a title">Students with usage spend 112% more time on the platform than non-AI users</Card>
+    <Card title="Grey" grey>No signs of systematic cheating. (-5.1pp first-tries correct)</Card>
+  </Cards>
+</Sample>
+
+<Sample name="Insight and Insight alert" file="case-study/blocks">
+  <Insights>
+    <Insight title="Insight">The finding, on the light blue of the Assignment Manager boards.</Insight>
+    <Insight title="Insight">Three fit in a row, and stack on phones.</Insight>
+    <Insight title="Insight alert" alert>For the finding that went against the design.</Insight>
+  </Insights>
+</Sample>
+
+<Sample name="Quote, in green, teal and yellow" file="case-study/blocks">
+  <Cards layout="rows">
+    <Quote color="green">"We all used the course organizer to move and update lessons—very intuitive."</Quote>
+    <Quote color="teal">"First, I really liked the look of it and the ease of making assignments. Changing dates in a group was so much easier."</Quote>
+    <Quote color="yellow">"Scheduling assignments and adjusting scheduling options like due dates was easy and seamless."</Quote>
+  </Cards>
+</Sample>
+
+<Sample name="Testimonial" file="case-study/layout">
+  <Testimonial name="Louis Nejame – AI PM" photo="/ai-reader/louis-nejame.png">
+
+  In addition, Ethan just rocks so he's a good guy to know
+
+  </Testimonial>
+</Sample>
+
+<Sample name="Persona and Traits" file="case-study/blocks">
+  <Persona name="Persona">
+
+  Who they are, in a sentence or two.
+
+  <Traits title="Traits">
+
+  - A first trait
+  - A second trait
+  - A third trait
+
+  </Traits>
+
+  </Persona>
+</Sample>
+
+</Section>
+
+<Section id="flows" label="Flows">
+
+## Flows
+
+<Sample name="Journey, Moment and Moment alert" file="case-study/blocks">
+  <Journey>
+    <Moment>Discovers one workspace, assumes that's all there is</Moment>
+    <Moment>Hits a task it can't do, *unsure where else to look*</Moment>
+    <Split>
+      <Path>
+        <Moment alert>Calls support for a feature they can't find</Moment>
+      </Path>
+      <Path>
+        <Moment>Eventually navigates to the right workspace</Moment>
+        <Moment alert>Calls support for a feature they can't figure out</Moment>
+      </Path>
+    </Split>
+  </Journey>
+</Sample>
+
+<Sample name="Steps, in neutral, orange and green" file="case-study/blocks">
+  <Steps>
+    <Step title="Neutral">What happens first.</Step>
+    <Step title="Orange" color="orange">Where it goes wrong.</Step>
+    <Step title="Green" color="green">Where it goes right.</Step>
+  </Steps>
+</Sample>
+
+</Section>
+
+<Section id="media" label="Media">
+
+## Images and video
+
+<Sample name="Image" file="case-study/media">
+  <Image src="/ai-reader/question-stem.png" alt="Question stem visible beside AI Reader" />
+</Sample>
+
+<Sample name="Image borderless" file="case-study/media">
+  <Image src="/ai-reader/smartbook-flow.png" alt="Smartbook flow with AI Reader after wrong answers" borderless />
+</Sample>
+
+<Sample name="Compare, with an Option and an Option muted" file="case-study/blocks">
+  <Compare>
+    <Option src="/ai-reader/embedded-in-questions.png" title="Embedded directly in questions" muted crop>
+      The option that wasn't picked, with its title in grey.
+    </Option>
+    <Option src="/ai-reader/second-to-ebook.png" title="Secondary to eBook content" crop>
+      The option that was.
+    </Option>
+  </Compare>
+</Sample>
+
+<Sample name="Pair of Figures" file="case-study/blocks">
+  <Pair>
+    <Figure src="/ai-reader/placement-a.png" alt="AI Reader placement concept A" caption="Concept A" />
+    <Figure src="/ai-reader/placement-b.png" alt="AI Reader placement concept B" caption="Concept B" />
+  </Pair>
+</Sample>
+
+<Sample name="Video" file="case-study/media">
+  <Reveal label="Show the video">
+    <Video src="/ai-reader/beside-every-concept.mp4" />
+  </Reveal>
+</Sample>
+
+<Sample name="PhoneVideo framed" file="case-study/media">
+  <Reveal label="Show the phone recording">
+    <PhoneVideo src="/knowt-streaks/key-features-trimmed.mp4" framed />
+  </Reveal>
+</Sample>
+
+</Section>
+
+<Section id="navigation" label="Navigation">
+
+## Navigation
+
+<Sample name="HeaderTrail" file="header-trail">
+  <HeaderSample />
+</Sample>
+
+<Sample name="SiteFooter" file="site-footer">
+  <div className="rounded-sm border border-border">
+    <SiteFooter />
+  </div>
+</Sample>
+
+The case study side menu is the one beside this page on a wide screen.
+
+</Section>
+
+<Section id="home" label="Home">
+
+## Home
+
+<Sample name="FlickerHeading" file="home/flicker-heading">
+  <HeadlineSample />
+</Sample>
+
+<Sample name="HeroCanvas with clouds" file="home/cloud-canvas">
+  <CanvasSample kind="clouds" />
+</Sample>
+
+<Sample name="WorkGrid" file="home/work-grid">
+  <WorkCard />
+</Sample>
+
+<Sample name="MemeTooltip" file="home/meme-tooltip">
+  <p className="font-mono text-nav text-muted-foreground"><MemeTooltip>Hover for the stickers</MemeTooltip></p>
+</Sample>
+
+<Sample name="PixelFriend" file="about/pixel-friend">
+  <PixelFriend />
+</Sample>
+
+</Section>
+
+<Section id="lab" label="Lab">
+
+## Lab
+
+<Sample name="HeroCanvas with rain" file="lab/rain-canvas">
+  <CanvasSample kind="rain" />
+</Sample>
+
+<Sample name="LabGrid" file="lab/lab-grid">
+  <Reveal label="Show every Lab card">
+    <LabGrid />
+  </Reveal>
+</Sample>
+
+<Sample name="LabDome" file="lab/lab-dome">
+  <div className="overflow-hidden pb-46 tablet:pb-15">
+    <LabDome />
+  </div>
+</Sample>
+
+<Sample name="MusicPlayer" file="lab/music-player">
+  <div className="max-h-96 overflow-y-auto">
+    <MusicPlayer />
+  </div>
+</Sample>
+
+</Section>
+
+</Body>
