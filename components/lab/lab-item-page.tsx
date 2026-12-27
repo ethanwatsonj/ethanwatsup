@@ -115,7 +115,8 @@ function CutoutVideo({
 
 /**
  * A phone screen straight on the page, with the Lab cards' edge line following its corners.
- * Fills the width on small screens. From tablet up it stops at 65% of the screen height.
+ * Fills the width on small screens. On tablets it stops at 65% of the screen height.
+ * On desktop it fills its column beside the image.
  */
 function PhoneVideo({
   src,
@@ -132,7 +133,7 @@ function PhoneVideo({
 
   return (
     <div
-      className="relative w-full self-start overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-edge tablet:h-[65svh] tablet:w-auto"
+      className="relative w-full self-start overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-edge tablet:h-[65svh] tablet:w-auto desktop:h-auto desktop:w-full"
       style={{
         aspectRatio: `${width} / ${height}`,
         borderRadius: `${(cornerRadius / width) * 100}% / ${(cornerRadius / height) * 100}%`,
@@ -195,9 +196,9 @@ function DetailMedia({ item }: { item: LabItem }) {
     return (
       <MediaFrame
         phoneRatio={item.phoneVideoRatio}
-        className={
+        className={`${
           item.previewFit === "contain" ? "bg-neutral-100 p-6 tablet:p-10" : ""
-        }
+        } ${item.pageVideoPhone ? "desktop:max-w-none" : ""}`}
         backgroundColor={item.previewBackground}
       >
         <Image
@@ -209,7 +210,7 @@ function DetailMedia({ item }: { item: LabItem }) {
             item.phoneVideoRatio
               ? "tablet:max-h-[calc(65svh-5rem)] tablet:object-contain"
               : ""
-          }`}
+          } ${item.pageVideoPhone ? "desktop:h-full desktop:max-h-none" : ""}`}
           unoptimized
           priority
         />
@@ -305,7 +306,18 @@ export function LabItemPage({
               <LinkButton href={item.repoHref}>View Repo</LinkButton>
             ) : null}
           </div>
-          {item.widgets ? (
+          {item.pageVideo && item.pageVideoPhone ? (
+            // On desktop the phone takes a third of the width, and the image card matches its height.
+            <div className="flex w-full flex-col gap-8 tablet:gap-10 desktop:grid desktop:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+              {mainMedia}
+              <PhoneVideo
+                src={item.pageVideo}
+                poster={item.pageVideoPoster}
+                phone={item.pageVideoPhone}
+                controls={item.videoControls}
+              />
+            </div>
+          ) : item.widgets ? (
             <div className="flex w-full flex-col gap-8 tablet:gap-10 desktop:grid desktop:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] desktop:items-start">
               {mainMedia}
               <WidgetGrid widgets={item.widgets} />
@@ -313,14 +325,7 @@ export function LabItemPage({
           ) : (
             mainMedia
           )}
-          {item.pageVideo && item.pageVideoPhone ? (
-            <PhoneVideo
-              src={item.pageVideo}
-              poster={item.pageVideoPoster}
-              phone={item.pageVideoPhone}
-              controls={item.videoControls}
-            />
-          ) : item.pageVideo ? (
+          {item.pageVideo && !item.pageVideoPhone ? (
             <div
               className={`w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100 ${
                 item.phoneVideoRatio ? "tablet:max-w-(--phone-video-width)" : ""
