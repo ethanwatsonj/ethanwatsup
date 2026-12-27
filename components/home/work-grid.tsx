@@ -17,7 +17,7 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
       {items.map((item) => {
         const media = (
           <div
-            className="relative w-full overflow-hidden rounded-sm bg-neutral-300"
+            className="relative w-full overflow-hidden rounded-sm bg-neutral-300 after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-edge"
             style={{ aspectRatio: "1.57143 / 1" }}
           >
             {item.video ? (
