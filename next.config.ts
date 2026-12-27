@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/lab/andy", destination: "/lab/suro", permanent: true },
+      { source: "/lab/mic-up", destination: "/lab/poised", permanent: true },
     ];
   },
   turbopack: {

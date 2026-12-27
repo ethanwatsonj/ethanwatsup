@@ -349,8 +349,8 @@ export const labItems: LabItem[] = [
     repoHref: "https://github.com/ethanwatsonj/writer",
   },
   {
-    id: "mic-up",
-    title: "Mic-Up",
+    id: "poised",
+    title: "Poised",
     body: "Import a video of a presentation and get AI-powered speaking feedback.",
     video: "/lab/mic-up.mp4",
     previewFit: "contain",
