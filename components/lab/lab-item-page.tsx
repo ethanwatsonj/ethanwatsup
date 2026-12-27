@@ -300,7 +300,9 @@ export function LabItemPage({
               ) : null}
             </div>
             {item.siteHref ? (
-              <LinkButton href={item.siteHref}>View live site</LinkButton>
+              <LinkButton href={item.siteHref}>
+                {item.siteLabel ?? "View live site"}
+              </LinkButton>
             ) : null}
             {item.repoHref ? (
               <LinkButton href={item.repoHref}>View Repo</LinkButton>

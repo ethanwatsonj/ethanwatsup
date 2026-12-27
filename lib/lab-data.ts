@@ -43,6 +43,8 @@ export type LabItem = {
   repoHref?: string;
   /** Live website, linked from a button under the text. */
   siteHref?: string;
+  /** Text of the live website button, when "View live site" doesn't fit. */
+  siteLabel?: string;
   /** Stills shown under the other media on the item's own page, not on the Lab grid. */
   pageImages?: readonly {
     src: string;
@@ -289,7 +291,8 @@ export const labItems: LabItem[] = [
     imageAlt: "Suro design system page showing button, input and checkbox components",
     imageWidth: 2160,
     imageHeight: 1440,
-    repoHref: "https://github.com/ethanwatsonj/suro",
+    siteHref: "https://suro-ten.vercel.app",
+    siteLabel: "View System",
   },
   {
     id: "agenda-inbox",
