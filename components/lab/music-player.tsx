@@ -154,7 +154,7 @@ function Waveform({
     const shown = before.bars.map((bar, index) =>
       show(
         index,
-        index < playedBars ? { ...bar, color: "var(--color-ink)" } : bar,
+        index < playedBars ? { ...bar, color: "var(--foreground)" } : bar,
       ),
     );
     shownRef.current = { track, bars: shown };
@@ -212,7 +212,7 @@ function Waveform({
   return (
     <div
       ref={boxRef}
-      className="relative h-10 min-w-0 flex-1 rounded-xs has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-link"
+      className="relative h-10 min-w-0 flex-1 rounded-xs has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-ring"
     >
       <div
         ref={barsRef}
@@ -226,7 +226,7 @@ function Waveform({
         aria-hidden
         className="absolute inset-y-0 left-0 flex items-center gap-0.5 [clip-path:inset(0_100%_0_0)]"
       >
-        <Bars levels={bars} color="bg-ink" />
+        <Bars levels={bars} color="bg-foreground" />
       </div>
       <span
         ref={blockRef}
@@ -337,7 +337,7 @@ export function MusicPlayer() {
           type="button"
           aria-label={playing ? "Pause" : "Play"}
           onClick={toggle}
-          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-sm bg-paper-muted text-ink transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-sm bg-secondary text-secondary-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {playing ? <PauseIcon /> : <PlayIcon />}
         </button>
@@ -348,7 +348,7 @@ export function MusicPlayer() {
           audioRef={audioRef}
           onSeek={seek}
         />
-        <p className="shrink-0 font-mono text-caption text-ink-muted tabular-nums">
+        <p className="shrink-0 font-mono text-caption text-subtle-foreground tabular-nums">
           {formatTime(time)}
         </p>
         <button
@@ -357,8 +357,8 @@ export function MusicPlayer() {
           aria-pressed={shuffle}
           title="Shuffle"
           onClick={toggleShuffle}
-          className={`flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-sm transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link ${
-            shuffle ? "bg-paper-muted text-ink" : "text-ink-muted"
+          className={`flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-sm transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+            shuffle ? "bg-secondary text-secondary-foreground" : "text-subtle-foreground"
           }`}
         >
           <ShuffleIcon />
@@ -366,7 +366,7 @@ export function MusicPlayer() {
       </div>
 
       {failed ? (
-        <p role="alert" className="font-sans text-body text-ink-soft">
+        <p role="alert" className="font-sans text-body text-muted-foreground">
           Couldn&apos;t load this beat
         </p>
       ) : null}
@@ -380,8 +380,8 @@ export function MusicPlayer() {
                 type="button"
                 aria-current={selected || undefined}
                 onClick={() => (selected ? toggle() : playTrack(index))}
-                className={`flex w-full cursor-pointer items-center gap-4 py-2 text-start transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-link ${
-                  selected ? "text-ink" : "text-ink-muted"
+                className={`flex w-full cursor-pointer items-center gap-4 py-2 text-start transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring ${
+                  selected ? "text-foreground" : "text-subtle-foreground"
                 }`}
               >
                 <span className="flex-1 font-sans text-body">{item.title}</span>

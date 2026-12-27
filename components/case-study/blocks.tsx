@@ -14,7 +14,7 @@ import {
   reading width that paragraphs get in the page itself.
 */
 
-const prose = "font-sans text-prose font-normal text-pretty text-ink-soft";
+const prose = "font-sans text-prose font-normal text-pretty text-muted-foreground";
 const inBlock = "[&>p]:max-w-none";
 
 const isVideo = (src: string) => src.endsWith(".mp4");
@@ -32,7 +32,7 @@ export function Label({
   return (
     <p
       data-eyebrow
-      className={`font-sans ${muted ? "text-body text-ink-muted" : "text-label text-ink"}`}
+      className={`font-sans ${muted ? "text-body text-subtle-foreground" : "text-label text-foreground"}`}
     >
       {children}
     </p>
@@ -51,7 +51,7 @@ export function Button({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="relative inline-flex shrink-0 items-center justify-center rounded-sm bg-paper-muted px-4 py-2.5 font-sans text-label text-ink transition-colors hover:bg-neutral-200 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5"
+      className="relative inline-flex shrink-0 items-center justify-center rounded-sm bg-secondary px-4 py-2.5 font-sans text-label text-secondary-foreground transition-colors hover:bg-accent pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5"
     >
       {children}
     </a>
@@ -71,8 +71,8 @@ export function Stats({ children }: { children: ReactNode }) {
 export function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex min-w-[8rem] flex-col gap-1.5">
-      <p className="font-sans text-stat font-normal text-ink">{value}</p>
-      <p className="font-sans text-body text-ink-muted">{label}</p>
+      <p className="font-sans text-stat font-normal text-foreground">{value}</p>
+      <p className="font-sans text-body text-subtle-foreground">{label}</p>
     </div>
   );
 }
@@ -80,7 +80,7 @@ export function Stat({ value, label }: { value: string; label: string }) {
 /** Two longer stats that share the width equally. */
 export function WideStats({ children }: { children: ReactNode }) {
   return (
-    <div className="flex w-full flex-col gap-6 tablet:flex-row tablet:gap-10 [&>*]:min-w-0 [&>*]:flex-1 [&>*>*:last-child]:text-ink-soft">
+    <div className="flex w-full flex-col gap-6 tablet:flex-row tablet:gap-10 [&>*]:min-w-0 [&>*]:flex-1 [&>*>*:last-child]:text-muted-foreground">
       {children}
     </div>
   );
@@ -97,8 +97,8 @@ export function Facts({ children }: { children: ReactNode }) {
 export function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-1">
-      <dt className="font-sans text-label text-ink">{label}</dt>
-      <dd className="font-sans text-body text-ink-soft">{value}</dd>
+      <dt className="font-sans text-label text-foreground">{label}</dt>
+      <dd className="font-sans text-body text-muted-foreground">{value}</dd>
     </div>
   );
 }
@@ -106,7 +106,7 @@ export function Fact({ label, value }: { label: string; value: string }) {
 /** White cards in a grey tray. */
 export function Metrics({ children }: { children: ReactNode }) {
   return (
-    <div className="flex w-full flex-col gap-2 rounded-md bg-neutral-100 p-4 tablet:flex-row">
+    <div className="flex w-full flex-col gap-2 rounded-md bg-muted p-4 tablet:flex-row">
       {children}
     </div>
   );
@@ -114,7 +114,7 @@ export function Metrics({ children }: { children: ReactNode }) {
 
 export function Metric({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-1 rounded-md bg-white p-4">
+    <div className="flex flex-1 rounded-md bg-background p-4">
       <div className={`${prose} ${inBlock}`}>{children}</div>
     </div>
   );
@@ -151,11 +151,11 @@ export function Card({
 }) {
   return (
     <div
-      className={`flex w-full flex-col gap-tight rounded-sm border border-neutral-200 p-4 ${
-        grey ? "bg-paper-soft" : "bg-white"
+      className={`flex w-full flex-col gap-tight rounded-sm border border-border p-4 ${
+        grey ? "bg-card" : "bg-background"
       }`}
     >
-      {title ? <p className="font-sans text-label text-ink">{title}</p> : null}
+      {title ? <p className="font-sans text-label text-foreground">{title}</p> : null}
       <div className={`${prose} ${inBlock}`}>{children}</div>
     </div>
   );
@@ -183,12 +183,12 @@ export function Insight({
   return (
     <div
       className={`flex flex-col gap-tight rounded-sm p-4 font-sans ${
-        alert ? "bg-orange-600 text-paper-soft" : "bg-backdrop-blue text-ink"
+        alert ? "bg-orange-600 text-neutral-50" : "bg-backdrop-blue text-foreground"
       }`}
     >
       <p className="text-label">{title}</p>
       <div
-        className={`text-prose text-pretty ${inBlock} [&>p]:text-inherit ${alert ? "" : "text-ink-soft"}`}
+        className={`text-prose text-pretty ${inBlock} [&>p]:text-inherit ${alert ? "" : "text-muted-foreground"}`}
       >
         {children}
       </div>
@@ -197,9 +197,9 @@ export function Insight({
 }
 
 const quoteColors = {
-  green: "bg-quote-green text-quote-green-ink",
-  teal: "bg-quote-teal text-quote-teal-ink",
-  yellow: "bg-yellow-100 text-quote-amber-ink",
+  green: "bg-quote-green text-quote-green-foreground",
+  teal: "bg-quote-teal text-quote-teal-foreground",
+  yellow: "bg-yellow-100 text-quote-amber-foreground",
 };
 
 export function Quote({
@@ -253,7 +253,7 @@ export function Option({
   else if (isVideo(src)) media = <CaseVideo src={src} />;
   else if (crop)
     media = (
-      <div className="relative aspect-[1.40471] w-full overflow-hidden rounded-sm border border-neutral-200">
+      <div className="relative aspect-[1.40471] w-full overflow-hidden rounded-sm border border-border">
         <Image
           src={src}
           alt=""
@@ -269,7 +269,7 @@ export function Option({
       {media}
       <figcaption className="flex flex-col gap-tight">
         <p
-          className={`font-sans text-label ${muted ? "text-neutral-700" : "text-ink"}`}
+          className={`font-sans text-label ${muted ? "text-neutral-700" : "text-foreground"}`}
         >
           {title}
         </p>
@@ -301,7 +301,7 @@ export function Figure({
   return (
     <figure className="flex flex-col gap-caption">
       <CaseImage src={src} alt={alt} />
-      <figcaption className="font-sans text-caption text-ink-muted">
+      <figcaption className="font-sans text-caption text-subtle-foreground">
         {caption}
       </figcaption>
     </figure>
@@ -318,7 +318,7 @@ export function Gallery({ children }: { children: ReactNode }) {
 /** Titled videos in a grey tray. */
 export function Demos({ children }: { children: ReactNode }) {
   return (
-    <div className="grid w-full grid-cols-1 gap-4 rounded-sm bg-neutral-100 p-4 desktop:grid-cols-3">
+    <div className="grid w-full grid-cols-1 gap-4 rounded-sm bg-muted p-4 desktop:grid-cols-3">
       {children}
     </div>
   );
@@ -327,7 +327,7 @@ export function Demos({ children }: { children: ReactNode }) {
 export function Demo({ title, src }: { title: string; src: string }) {
   return (
     <figure className="flex flex-col gap-2">
-      <p className="font-sans text-label text-ink">{title}</p>
+      <p className="font-sans text-label text-foreground">{title}</p>
       <CaseVideo src={src} />
     </figure>
   );
@@ -355,7 +355,7 @@ export function Zine({ folder, pages }: { folder: string; pages: number }) {
 export function Journey({ children }: { children: ReactNode }) {
   const items = elements(children);
   return (
-    <div className="flex w-full flex-col items-center gap-2 rounded-sm bg-neutral-100 p-4">
+    <div className="flex w-full flex-col items-center gap-2 rounded-sm bg-muted p-4">
       {items.flatMap((item, index) => {
         const next = items[index + 1];
         if (!next) return [item];
@@ -407,10 +407,10 @@ export function Moment({
 }) {
   return (
     <div
-      className={`flex w-full items-center justify-center px-4 py-4 text-center font-sans text-prose [&_em]:text-accent [&_em]:not-italic ${inBlock} ${
+      className={`flex w-full items-center justify-center px-4 py-4 text-center font-sans text-prose [&_em]:text-callout [&_em]:not-italic ${inBlock} ${
         alert
-          ? "rounded-md bg-accent text-neutral-50"
-          : "rounded-xs border border-neutral-200 bg-paper-soft text-ink-soft"
+          ? "rounded-md bg-callout text-callout-foreground"
+          : "rounded-xs border border-border bg-card text-muted-foreground"
       }`}
     >
       <div className="text-balance [&>p]:text-inherit">{children}</div>
@@ -452,9 +452,9 @@ export function Step({
     <div
       className={`flex w-full flex-col gap-1 rounded-md border p-4 ${stepBorders[color]}`}
     >
-      <p className="font-sans text-label text-ink">{title}</p>
+      <p className="font-sans text-label text-foreground">{title}</p>
       {children ? (
-        <div className="font-sans text-body text-pretty text-ink-soft [&>p]:max-w-none [&>p]:text-body">
+        <div className="font-sans text-body text-pretty text-muted-foreground [&>p]:max-w-none [&>p]:text-body">
           {children}
         </div>
       ) : null}
@@ -476,8 +476,8 @@ export function Persona({
   children: ReactNode;
 }) {
   return (
-    <div className="flex w-full flex-col gap-4 rounded-md bg-neutral-100 p-4 tablet:p-6 [&>h3+p]:-mt-2">
-      <h3 className="font-sans text-subheading text-ink">{name}</h3>
+    <div className="flex w-full flex-col gap-4 rounded-md bg-muted p-4 tablet:p-6 [&>h3+p]:-mt-2">
+      <h3 className="font-sans text-subheading text-foreground">{name}</h3>
       {children}
     </div>
   );
@@ -492,8 +492,8 @@ export function Traits({
   children: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-tight rounded-md bg-white p-4 [&>ul]:grid [&>ul]:max-w-none [&>ul]:list-none [&>ul]:gap-x-6 [&>ul]:gap-y-3 [&>ul]:pl-0 [&>ul]:text-body tablet:[&>ul]:grid-cols-3">
-      <h4 className="font-sans text-label text-ink">{title}</h4>
+    <div className="flex flex-col gap-tight rounded-md bg-background p-4 [&>ul]:grid [&>ul]:max-w-none [&>ul]:list-none [&>ul]:gap-x-6 [&>ul]:gap-y-3 [&>ul]:pl-0 [&>ul]:text-body tablet:[&>ul]:grid-cols-3">
+      <h4 className="font-sans text-label text-foreground">{title}</h4>
       {children}
     </div>
   );

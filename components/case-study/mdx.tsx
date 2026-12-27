@@ -19,20 +19,20 @@ import {
 } from "@/components/case-study/media";
 
 const prose =
-  "w-full max-w-measure font-sans text-prose font-normal text-pretty text-ink-soft";
+  "w-full max-w-measure font-sans text-prose font-normal text-pretty text-muted-foreground";
 
 /** What Markdown and tags turn into in content/*.mdx case studies. */
 export const caseStudyComponents: MDXComponents = {
   h1: ({ children }) => (
-    <h1 className="font-sans text-title text-ink">{children}</h1>
+    <h1 className="font-sans text-title text-foreground">{children}</h1>
   ),
   h2: ({ children }) => (
-    <h2 className="w-full max-w-headline font-sans text-heading text-ink">
+    <h2 className="w-full max-w-headline font-sans text-heading text-foreground">
       {children}
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="w-full max-w-headline font-sans text-subheading text-ink">
+    <h3 className="w-full max-w-headline font-sans text-subheading text-foreground">
       {children}
     </h3>
   ),
@@ -46,7 +46,7 @@ export const caseStudyComponents: MDXComponents = {
   /** A heading that's too long for the usual width. With fill, lines run full before they wrap. */
   WideHeading: ({ fill = false, children }) => (
     <h2
-      className={`w-full font-sans text-heading text-ink ${fill ? "text-pretty" : "text-balance"}`}
+      className={`w-full font-sans text-heading text-foreground ${fill ? "text-pretty" : "text-balance"}`}
     >
       {children}
     </h2>

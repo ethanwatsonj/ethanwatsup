@@ -13,9 +13,9 @@ import { imageSize } from "@/lib/image-size";
 
 /** Layout for the Grabbit page. The words and images are in content/grabbit.mdx. */
 
-const prose = "font-sans text-prose font-normal text-pretty text-ink-soft";
-const caption = "font-mono text-caption text-ink-muted";
-const bodyLabel = "font-sans text-body text-ink-muted";
+const prose = "font-sans text-prose font-normal text-pretty text-muted-foreground";
+const caption = "font-mono text-caption text-subtle-foreground";
+const bodyLabel = "font-sans text-body text-subtle-foreground";
 
 function Hero({ children }: { children: ReactNode }) {
   return (
@@ -64,9 +64,9 @@ function Feature({
   children: ReactNode;
 }) {
   return (
-    <article className="flex flex-1 flex-col gap-4 rounded-sm border border-neutral-200 bg-paper-soft p-4">
+    <article className="flex flex-1 flex-col gap-4 rounded-sm border border-border bg-card p-4">
       <div className="flex flex-col gap-2">
-        <h3 className="font-sans text-subheading text-ink">{title}</h3>
+        <h3 className="font-sans text-subheading text-foreground">{title}</h3>
         <div className={prose}>{children}</div>
       </div>
       <CaseImage src={src} alt={title} rounded="rounded-media" />
@@ -112,7 +112,7 @@ function Month({
 function Framed({ label, children }: { label: string; children: ReactNode }) {
   return (
     <figure className="flex min-w-0 flex-col gap-2">
-      <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 p-3">
+      <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-md border border-border bg-muted p-3">
         {children}
       </div>
       <figcaption className={bodyLabel}>{label}</figcaption>
@@ -157,7 +157,7 @@ async function Before({ src, alt }: { src: string; alt: string }) {
 /** Text beside a phone recording. */
 function PhoneCard({ video, children }: { video: string; children: ReactNode }) {
   return (
-    <div className="flex w-full flex-col items-stretch gap-4 rounded-sm border border-neutral-200 bg-paper-soft p-4 tablet:flex-row tablet:items-center">
+    <div className="flex w-full flex-col items-stretch gap-4 rounded-sm border border-border bg-card p-4 tablet:flex-row tablet:items-center">
       <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
         {children}
       </div>
@@ -188,10 +188,10 @@ function SideBySide({ image, video }: { image: string; video: string }) {
 
 const components: MDXComponents = {
   h1: ({ children }) => (
-    <h1 className="w-full font-sans text-title text-ink">{children}</h1>
+    <h1 className="w-full font-sans text-title text-foreground">{children}</h1>
   ),
   h2: ({ children }) => (
-    <h2 className="w-full font-sans text-heading text-ink">{children}</h2>
+    <h2 className="w-full font-sans text-heading text-foreground">{children}</h2>
   ),
   p: ({ children }) => <p className={`w-full ${prose}`}>{children}</p>,
   Hero,
@@ -216,7 +216,7 @@ const components: MDXComponents = {
 
 export function GrabbitPage() {
   return (
-    <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-white pt-header">
+    <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-background pt-header">
       <div className="flex w-full max-w-case flex-col items-center">
         <main className="flex w-full flex-col gap-9 px-5 pb-16 pt-10 tablet:gap-14 tablet:px-10 tablet:py-6 desktop:gap-14 desktop:pb-16 desktop:pt-6">
           <GrabbitContent components={components} />

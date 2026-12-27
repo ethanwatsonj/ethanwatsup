@@ -8,10 +8,10 @@ import AboutContent from "@/content/about.mdx";
 
 /** Layout for the About page. The words and images are in content/about.mdx. */
 
-const heading = "w-full font-sans text-heading text-ink";
+const heading = "w-full font-sans text-heading text-foreground";
 
 const mediaBorder =
-  "overflow-hidden rounded-sm border border-neutral-200";
+  "overflow-hidden rounded-sm border border-border";
 
 function MediaImage({
   src,
@@ -181,7 +181,7 @@ function Photo({
 
 function Contact({ children }: { children: ReactNode }) {
   return (
-    <section className="flex w-full flex-col items-start gap-8 rounded-sm border border-neutral-200 bg-white p-6 tablet:p-6 desktop:flex-row desktop:items-center desktop:gap-16 desktop:p-10">
+    <section className="flex w-full flex-col items-start gap-8 rounded-sm border border-border bg-background p-6 tablet:p-6 desktop:flex-row desktop:items-center desktop:gap-16 desktop:p-10">
       <PixelFriend />
       <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
         {children}
@@ -192,11 +192,11 @@ function Contact({ children }: { children: ReactNode }) {
 
 const components: MDXComponents = {
   h1: ({ children }) => (
-    <h1 className="w-full font-sans text-title text-ink">{children}</h1>
+    <h1 className="w-full font-sans text-title text-foreground">{children}</h1>
   ),
   h2: ({ children }) => <h2 className={heading}>{children}</h2>,
   p: ({ children }) => (
-    <p className="font-sans text-prose font-normal text-ink-soft">{children}</p>
+    <p className="font-sans text-prose font-normal text-muted-foreground">{children}</p>
   ),
   em: ({ children }) => <em className="italic">{children}</em>,
   /** Bold keeps its asterisks on show, like a chat message: I *will* */
@@ -215,7 +215,7 @@ const components: MDXComponents = {
       {...(href?.startsWith("http")
         ? { target: "_blank", rel: "noreferrer" }
         : {})}
-      className="font-mono text-caption text-ink-soft transition-colors hover:text-ink"
+      className="font-mono text-caption text-muted-foreground transition-colors hover:text-foreground"
     >
       {children}
     </a>
@@ -251,7 +251,7 @@ const components: MDXComponents = {
 
 export function AboutPage() {
   return (
-    <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper pt-header">
+    <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-background pt-header">
       <div className="flex w-full max-w-page flex-col items-center">
         <main className="flex w-full max-w-content flex-col items-center gap-20 px-5 py-10 tablet:px-10 desktop:py-20">
           <AboutContent components={components} />

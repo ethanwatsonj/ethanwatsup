@@ -18,11 +18,11 @@ const tilt = {
 };
 
 const monoLink =
-  "font-mono text-caption text-ink-soft transition-colors hover:text-ink";
+  "font-mono text-caption text-muted-foreground transition-colors hover:text-foreground";
 
 export function HomePage() {
   return (
-    <div className="flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper">
+    <div className="flex min-h-full w-full scroll-mt-16 flex-col items-center bg-background">
       {/* Hero band — full-bleed canvas behind header + intro (Framer ~366px desktop) */}
       <div data-hero-band className="relative -mt-[3.9rem] w-full pt-[3.9rem]">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -37,7 +37,7 @@ export function HomePage() {
             >
                 <FlickerHeading
                   words={homeIntro.words}
-                  className="w-full max-w-headline font-sans text-display text-ink"
+                  className="w-full max-w-headline font-sans text-display text-foreground"
                 />
 
                 <div className="flex w-full flex-col items-start gap-4 tablet:flex-row tablet:flex-wrap tablet:items-center tablet:gap-x-10 tablet:gap-y-3">

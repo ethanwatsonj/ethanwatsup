@@ -6,21 +6,29 @@
 */
 
 :root {
-  /* Semantic surfaces & ink (Framer usage) */
+  /*
+    Semantic colors, named the way shadcn/ui names them: a surface is `card`,
+    and the text on it is `card-foreground`.
+  */
   --background: #ffffff; /* every page */
-  --foreground: #2b2b2b; /* token-8c4a4115 ink */
-  --paper: #ffffff;
-  --paper-soft: #fafafa; /* token-083732f2 */
-  --paper-muted: #f2f2f2; /* token-372edcde footer */
-  --ink: #2b2b2b;
-  --ink-strong: #262626; /* token-aa544b6e */
-  --ink-soft: #5c5c5c; /* token-17c4399e */
-  --ink-muted: #878787; /* token-52ad0a68 */
-  --ink-footer: #616161; /* token-5dd0a6b0 */
-  --link: #007eff; /* token-f102f26b primary blue */
-  --link-hover: #006bde; /* token-28561b59 */
-  --selection-fg: #292624;
-  --selection-bg: #f4f1f0;
+  --foreground: #2b2b2b; /* headings and main text */
+  --card: #fafafa;
+  --card-foreground: #2b2b2b;
+  --secondary: #f2f2f2; /* grey buttons */
+  --secondary-foreground: #2b2b2b;
+  --muted: #f2f2f2; /* grey panels and the space behind media */
+  --muted-foreground: #5c5c5c; /* paragraphs and supporting text */
+  --accent: #ebebeb; /* hover on grey buttons */
+  --accent-foreground: #2b2b2b;
+  --border: #ebebeb;
+  --ring: #007eff; /* keyboard focus outline */
+
+  /* Not in shadcn/ui, same naming */
+  --subtle-foreground: #878787; /* captions and labels, lighter than muted-foreground */
+  --callout: #de5501; /* orange callouts in case studies, between orange-600 and 700 */
+  --callout-foreground: #fafafa;
+  --selection: #f4f1f0; /* highlighted text */
+  --selection-foreground: #292624;
 }
 
 @theme inline {
@@ -80,19 +88,22 @@
   --color-yellow-800: #6f5400; /* token-3957f6db */
   --color-yellow-900: #3c2b00; /* token-437f659a */
 
-  /* ——— Semantic aliases ——— */
+  /* ——— Semantic colors, set in :root ——— */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-paper: var(--paper);
-  --color-paper-soft: var(--paper-soft);
-  --color-paper-muted: var(--paper-muted);
-  --color-ink: var(--ink);
-  --color-ink-strong: var(--ink-strong);
-  --color-ink-soft: var(--ink-soft);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-footer: var(--ink-footer);
-  --color-link: var(--link);
-  --color-link-hover: var(--link-hover);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-callout: var(--callout);
+  --color-callout-foreground: var(--callout-foreground);
 
   /*
     Card edge, drawn over the image. On white it equals neutral-200; on a
@@ -106,15 +117,12 @@
   --color-green: #5ec46a; /* token-d696ff01 */
   --color-navy: #063a99; /* token-661aadd3 */
 
-  /* Accent for callouts in case studies (sits between orange-600 and 700) */
-  --color-accent: #de5501;
-
   /* Quote cards: background + matching text. Amber's background is yellow-100. */
   --color-quote-green: #dcffd1;
-  --color-quote-green-ink: #1d7500;
+  --color-quote-green-foreground: #1d7500;
   --color-quote-teal: #cffcf6;
-  --color-quote-teal-ink: #00806f;
-  --color-quote-amber-ink: #a66c00;
+  --color-quote-teal-foreground: #00806f;
+  --color-quote-amber-foreground: #a66c00;
 
   /* Backdrops matched to the footage or images they sit with */
   --color-backdrop-blue: #f2f6fd; /* same as the Assignment Manager boards */
@@ -210,8 +218,8 @@
 }
 
 ::selection {
-  color: var(--selection-fg);
-  background: var(--selection-bg);
+  color: var(--selection-foreground);
+  background: var(--selection);
 }
 
 html {
@@ -227,7 +235,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Keep anchor reset in @layer base so utility colors (text-ink-soft, etc.) can override. */
+/* Keep anchor reset in @layer base so utility colors (text-muted-foreground, etc.) can override. */
 @layer base {
   a {
     color: inherit;

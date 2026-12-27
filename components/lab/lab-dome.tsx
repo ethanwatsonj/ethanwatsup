@@ -30,7 +30,7 @@ export function LabDome() {
     // The negative margin runs the dome down behind the footer, beside the links
     <div
       aria-hidden
-      className="pointer-events-none -mb-20 flex translate-y-26 w-full justify-end px-5 text-ink tablet:-mb-15 tablet:translate-y-0 tablet:px-10"
+      className="pointer-events-none -mb-20 flex translate-y-26 w-full justify-end px-5 text-foreground tablet:-mb-15 tablet:translate-y-0 tablet:px-10"
     >
       {/* Skipped while off screen; the aspect ratio holds its place */}
       <div

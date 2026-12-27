@@ -12,9 +12,9 @@ function DetailVideo({
   autoPlay = true,
   controls = false,
   className = controls
-    ? "h-auto w-full bg-neutral-100"
+    ? "h-auto w-full bg-muted"
     : // Runs 1px past the frame, where browsers can draw a dark line along a video's edge.
-      "-m-px h-auto w-[calc(100%+2px)] max-w-none bg-neutral-100",
+      "-m-px h-auto w-[calc(100%+2px)] max-w-none bg-muted",
   style,
 }: {
   src: string;
@@ -55,7 +55,7 @@ function DetailVideo({
 /** Phone recordings stop growing at 65% of the screen height, so all of the video is in view. */
 function MediaFrame({
   phoneRatio,
-  className = "bg-neutral-100",
+  className = "bg-muted",
   backgroundColor,
   children,
 }: {
@@ -66,7 +66,7 @@ function MediaFrame({
 }) {
   return (
     <div
-      className={`w-full overflow-hidden rounded-sm border border-neutral-200 ${className} ${
+      className={`w-full overflow-hidden rounded-sm border border-border ${className} ${
         phoneRatio ? "tablet:max-w-(--phone-video-width)" : ""
       }`}
       style={
@@ -101,7 +101,7 @@ function CutoutVideo({
   return (
     <DetailVideo
       src={src}
-      className={`h-auto w-full self-start bg-neutral-100 tablet:h-[65svh] tablet:w-auto ${
+      className={`h-auto w-full self-start bg-muted tablet:h-[65svh] tablet:w-auto ${
         fillColumn ? "desktop:h-auto desktop:w-full" : ""
       }`}
       style={{
@@ -157,7 +157,7 @@ function DetailMedia({ item }: { item: LabItem }) {
         {item.videos.map((src) => (
           <div
             key={src}
-            className="w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100"
+            className="w-full overflow-hidden rounded-sm border border-border bg-muted"
           >
             <DetailVideo src={src} />
           </div>
@@ -197,7 +197,7 @@ function DetailMedia({ item }: { item: LabItem }) {
       <MediaFrame
         phoneRatio={item.phoneVideoRatio}
         className={`${
-          item.previewFit === "contain" ? "bg-neutral-100 p-6 tablet:p-10" : ""
+          item.previewFit === "contain" ? "bg-muted p-6 tablet:p-10" : ""
         } ${item.pageVideoPhone ? "desktop:max-w-none" : ""}`}
         backgroundColor={item.previewBackground}
       >
@@ -219,7 +219,7 @@ function DetailMedia({ item }: { item: LabItem }) {
   }
 
   return (
-    <div className="grid w-full grid-cols-2 gap-3 rounded-sm border border-neutral-200 bg-neutral-100 p-3 tablet:gap-4 tablet:p-6">
+    <div className="grid w-full grid-cols-2 gap-3 rounded-sm border border-border bg-muted p-3 tablet:gap-4 tablet:p-6">
       {images.map((src, index) => (
         <Image
           key={src}
@@ -238,7 +238,7 @@ function DetailMedia({ item }: { item: LabItem }) {
 
 function WidgetGrid({ widgets }: { widgets: NonNullable<LabItem["widgets"]> }) {
   return (
-    <div className="grid w-full min-w-0 grid-cols-1 gap-4 rounded-sm border border-neutral-200 bg-paper-soft p-4 tablet:grid-cols-2 tablet:gap-5 tablet:p-5">
+    <div className="grid w-full min-w-0 grid-cols-1 gap-4 rounded-sm border border-border bg-card p-4 tablet:grid-cols-2 tablet:gap-5 tablet:p-5">
       {widgets.map((widget) => (
         <Image
           key={widget.src}
@@ -260,7 +260,7 @@ function LinkButton({ href, children }: { href: string; children: ReactNode }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="relative inline-flex items-center justify-center rounded-sm bg-paper-muted px-4 py-2.5 font-sans text-label text-ink transition-colors hover:bg-neutral-200 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5"
+      className="relative inline-flex items-center justify-center rounded-sm bg-secondary px-4 py-2.5 font-sans text-label text-secondary-foreground transition-colors hover:bg-accent pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5"
     >
       {children}
     </a>
@@ -286,12 +286,12 @@ export function LabItemPage({
         <div className="flex w-full flex-col gap-8 tablet:gap-10">
           <div className="flex w-full flex-col items-start gap-6">
             <div className="flex w-full flex-col items-start gap-2">
-              <h1 className="w-full text-start font-sans text-title text-ink">
+              <h1 className="w-full text-start font-sans text-title text-foreground">
                 {item.title}
               </h1>
               {item.body ? (
                 <p
-                  className={`max-w-measure font-sans text-pretty text-ink-soft ${
+                  className={`max-w-measure font-sans text-pretty text-muted-foreground ${
                     children ? "text-prose" : "text-body"
                   }`}
                 >
@@ -329,7 +329,7 @@ export function LabItemPage({
           )}
           {item.pageVideo && !item.pageVideoPhone ? (
             <div
-              className={`w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100 ${
+              className={`w-full overflow-hidden rounded-sm border border-border bg-muted ${
                 item.phoneVideoRatio ? "tablet:max-w-(--phone-video-width)" : ""
               }`}
               style={

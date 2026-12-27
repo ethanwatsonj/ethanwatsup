@@ -16,7 +16,7 @@ const sectionFlow = `${flow} [&>*+h2]:mt-section [&>*+h3]:mt-group`;
 /** Page background, column and footer around a case study's MDX. */
 export function CaseStudyPage({ children }: { children: ReactNode }) {
   return (
-    <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-paper pt-header">
+    <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-background pt-header">
       <div className="flex w-full max-w-case flex-col items-center">
         <main className="flex w-full flex-col px-5 pb-16 pt-10 tablet:px-10 tablet:pt-12 desktop:pb-16 desktop:pt-16 [&>*+*]:mt-visual [&>*+*:last-child]:mt-section">
           {children}
@@ -67,7 +67,7 @@ export function Hero({
               className="size-6 shrink-0"
             />
           ) : null}
-          <p className="font-sans text-body text-ink-soft">{role}</p>
+          <p className="font-sans text-body text-muted-foreground">{role}</p>
         </div>
       ) : null}
       {items.filter((item) => !isAside(item))}
@@ -99,7 +99,7 @@ export function Testimonial({
   children: ReactNode;
 }) {
   return (
-    <figure className="flex w-full max-w-none flex-row items-start gap-3 rounded-sm border border-neutral-200 bg-white p-4 desktop:max-w-[360px] desktop:flex-1 desktop:flex-col desktop:gap-3">
+    <figure className="flex w-full max-w-none flex-row items-start gap-3 rounded-sm border border-border bg-background p-4 desktop:max-w-[360px] desktop:flex-1 desktop:flex-col desktop:gap-3">
       <Image
         src={photo}
         alt=""
@@ -108,7 +108,7 @@ export function Testimonial({
         className="size-14 shrink-0 rounded object-cover"
       />
       <figcaption className="flex min-w-0 flex-col gap-2 [&>p]:max-w-none [&>p]:text-wrap [&>p+p]:text-body">
-        <p className="font-sans text-label text-ink">{name}</p>
+        <p className="font-sans text-label text-foreground">{name}</p>
         {children}
       </figcaption>
     </figure>

@@ -24,8 +24,8 @@ export function StickyNav({
           href={item.href}
           className={`font-mono text-caption transition-colors ${
             active === item.href.slice(1)
-              ? "text-ink"
-              : "text-ink-soft hover:text-ink"
+              ? "text-foreground"
+              : "text-muted-foreground hover:text-foreground"
           }`}
         >
           {item.label}

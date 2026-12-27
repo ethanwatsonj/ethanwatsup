@@ -57,14 +57,14 @@ function TextPreview({ title, body }: { title: string; body?: string }) {
   return (
     <div className="flex h-full flex-col items-start gap-2 overflow-hidden p-5">
       <p
-        className={`font-sans text-ink ${
+        className={`font-sans text-foreground ${
           body ? "text-sm font-medium leading-[1.35]" : "text-subheading"
         }`}
       >
         {title}
       </p>
       {body ? (
-        <p className="line-clamp-6 font-sans text-sm leading-[1.45] text-ink-muted">
+        <p className="line-clamp-6 font-sans text-sm leading-[1.45] text-subtle-foreground">
           {body}
         </p>
       ) : null}
@@ -116,7 +116,7 @@ function BlockPreview({ item }: { item: LabItem }) {
   if (images.length) {
     return (
       <div
-        className="absolute inset-0 flex items-stretch justify-center gap-2 bg-neutral-100 p-3 tablet:gap-3 tablet:p-4"
+        className="absolute inset-0 flex items-stretch justify-center gap-2 bg-muted p-3 tablet:gap-3 tablet:p-4"
         style={{ backgroundColor: item.previewBackground }}
       >
         {images.map((src) => (
@@ -147,9 +147,7 @@ export function LabGrid() {
           Boolean(
             item.video || item.videos?.length || labItemImages(item).length,
           );
-        const blockClass = `group relative aspect-[3/2] w-full overflow-hidden rounded-xs bg-white cursor-pointer after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-edge ${
-          hasMedia ? "bg-neutral-100" : ""
-        }`;
+        const blockClass = `group relative aspect-[3/2] w-full overflow-hidden rounded-xs bg-background cursor-pointer after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-edge`;
 
         return (
           <li key={item.id}>

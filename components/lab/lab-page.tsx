@@ -18,7 +18,7 @@ export function LabPage() {
           <HeroCanvas start={startRainCanvas} />
         </div>
         <div className="relative w-full max-w-case px-5 pb-9 pt-10 tablet:px-10 tablet:pb-10 tablet:pt-6 desktop:pb-20 desktop:pt-16">
-          <h1 className="w-full text-start font-sans text-title text-ink">
+          <h1 className="w-full text-start font-sans text-title text-foreground">
             {labMeta.title}
           </h1>
         </div>

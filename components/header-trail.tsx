@@ -8,7 +8,7 @@ import { headerLinks } from "@/lib/site-data";
 export type Trail = { title: string; href: string };
 
 const navClass =
-  "px-1 py-0.5 font-mono text-nav text-ink-soft transition-colors hover:text-ink active:text-ink";
+  "px-1 py-0.5 font-mono text-nav text-muted-foreground transition-colors hover:text-foreground active:text-foreground";
 
 /*
   A small version of the home headline flicker. Opening a page, a black block

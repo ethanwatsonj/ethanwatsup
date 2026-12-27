@@ -18,7 +18,7 @@ export async function CaseImage({
 }: MediaProps) {
   return (
     <div
-      className={`w-full overflow-hidden border border-neutral-200 ${rounded} ${className}`}
+      className={`w-full overflow-hidden border border-border ${rounded} ${className}`}
     >
       <Image
         src={src}
