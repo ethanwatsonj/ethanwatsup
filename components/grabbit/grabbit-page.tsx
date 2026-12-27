@@ -69,7 +69,7 @@ function Feature({
         <h3 className="font-sans text-subheading text-foreground">{title}</h3>
         <div className={prose}>{children}</div>
       </div>
-      <CaseImage src={src} alt={title} rounded="rounded-media" />
+      <CaseImage src={src} alt={title} />
     </article>
   );
 }
@@ -112,7 +112,7 @@ function Month({
 function Framed({ label, children }: { label: string; children: ReactNode }) {
   return (
     <figure className="flex min-w-0 flex-col gap-2">
-      <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-md border border-border bg-muted p-3">
+      <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-media border border-border bg-muted p-3">
         {children}
       </div>
       <figcaption className={bodyLabel}>{label}</figcaption>
@@ -134,7 +134,6 @@ function After({ src }: { src: string }) {
           { x: 652, width: 1184 },
           { x: 2988, width: 64 },
         ]}
-        rounded="rounded-md"
       />
     </Framed>
   );
@@ -177,10 +176,10 @@ function SideBySide({ image, video }: { image: string; video: string }) {
   return (
     <div className="grid w-full grid-cols-3 gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
       <div className="col-span-2">
-        <CaseImage src={image} rounded="rounded-md" />
+        <CaseImage src={image} />
       </div>
       <div className="col-span-1">
-        <CaseVideo src={video} rounded="rounded-md" />
+        <CaseVideo src={video} />
       </div>
     </div>
   );
@@ -198,9 +197,7 @@ const components: MDXComponents = {
   Links,
   Button,
   TextLink,
-  HeroVideo: ({ src }: { src: string }) => (
-    <CaseVideo src={src} rounded="rounded-sm" />
-  ),
+  HeroVideo: ({ src }: { src: string }) => <CaseVideo src={src} />,
   Features,
   Feature,
   Changelog,
@@ -209,9 +206,7 @@ const components: MDXComponents = {
   Before,
   PhoneCard,
   SideBySide,
-  Video: ({ src }: { src: string }) => (
-    <CaseVideo src={src} rounded="rounded-md" />
-  ),
+  Video: ({ src }: { src: string }) => <CaseVideo src={src} />,
 };
 
 export function GrabbitPage() {

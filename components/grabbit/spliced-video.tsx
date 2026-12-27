@@ -26,7 +26,7 @@ export function SplicedCaseVideo({
   gap,
   panes,
   className = "",
-  rounded = "rounded-md",
+  rounded = "rounded-media",
 }: SplicedCaseVideoProps) {
   const refs = useRef<Array<HTMLVideoElement | null>>([]);
 

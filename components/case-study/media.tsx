@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { imageSize } from "@/lib/image-size";
 
-const frame = "overflow-hidden rounded-sm border border-border";
+const frame = "overflow-hidden rounded-media border border-border";
 
 export async function CaseImage({
   src,
@@ -106,7 +106,7 @@ export async function Clip({
       poster={poster}
       aria-label={label}
       {...(await imageSize(poster))}
-      className={`h-auto w-full rounded-sm border border-border ${wide ? "col-span-full" : ""}`}
+      className={`h-auto w-full rounded-media border border-border ${wide ? "col-span-full" : ""}`}
       controls
       muted
       loop
@@ -132,7 +132,7 @@ export async function Film({
       poster={poster}
       aria-label={label}
       {...(await imageSize(poster))}
-      className="h-auto w-full rounded-sm border border-border"
+      className="h-auto w-full rounded-media border border-border"
       controls
       playsInline
       preload="metadata"

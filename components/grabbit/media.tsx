@@ -34,7 +34,7 @@ export async function CaseImage({
 export function CaseVideo({
   src,
   className = "",
-  rounded = "rounded-sm",
+  rounded = "rounded-media",
   objectCover = false,
 }: MediaProps) {
   return (

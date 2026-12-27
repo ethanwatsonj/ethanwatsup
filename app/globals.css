@@ -189,7 +189,7 @@
   --radius-md: 8px;
   --radius-lg: 10px;
   --radius-xl: 16px;
-  --radius-media: 12px; /* Grabbit screenshots and video */
+  --radius-media: 8px; /* images and video on case study and Lab pages */
 
   /* ——— Layout (max-w-* via --container-*) ——— */
   --container-page: 1400px;

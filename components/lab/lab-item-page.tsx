@@ -66,7 +66,7 @@ function MediaFrame({
 }) {
   return (
     <div
-      className={`w-full overflow-hidden rounded-sm border border-border ${className} ${
+      className={`w-full overflow-hidden rounded-media border border-border ${className} ${
         phoneRatio ? "tablet:max-w-(--phone-video-width)" : ""
       }`}
       style={
@@ -157,7 +157,7 @@ function DetailMedia({ item }: { item: LabItem }) {
         {item.videos.map((src) => (
           <div
             key={src}
-            className="w-full overflow-hidden rounded-sm border border-border bg-muted"
+            className="w-full overflow-hidden rounded-media border border-border bg-muted"
           >
             <DetailVideo src={src} />
           </div>
@@ -219,7 +219,7 @@ function DetailMedia({ item }: { item: LabItem }) {
   }
 
   return (
-    <div className="grid w-full grid-cols-2 gap-3 rounded-sm border border-border bg-muted p-3 tablet:gap-4 tablet:p-6">
+    <div className="grid w-full grid-cols-2 gap-3 rounded-media border border-border bg-muted p-3 tablet:gap-4 tablet:p-6">
       {images.map((src, index) => (
         <Image
           key={src}
@@ -238,7 +238,7 @@ function DetailMedia({ item }: { item: LabItem }) {
 
 function WidgetGrid({ widgets }: { widgets: NonNullable<LabItem["widgets"]> }) {
   return (
-    <div className="grid w-full min-w-0 grid-cols-1 gap-4 rounded-sm border border-border bg-card p-4 tablet:grid-cols-2 tablet:gap-5 tablet:p-5">
+    <div className="grid w-full min-w-0 grid-cols-1 gap-4 rounded-media border border-border bg-card p-4 tablet:grid-cols-2 tablet:gap-5 tablet:p-5">
       {widgets.map((widget) => (
         <Image
           key={widget.src}
@@ -329,7 +329,7 @@ export function LabItemPage({
           )}
           {item.pageVideo && !item.pageVideoPhone ? (
             <div
-              className={`w-full overflow-hidden rounded-sm border border-border bg-muted ${
+              className={`w-full overflow-hidden rounded-media border border-border bg-muted ${
                 item.phoneVideoRatio ? "tablet:max-w-(--phone-video-width)" : ""
               }`}
               style={

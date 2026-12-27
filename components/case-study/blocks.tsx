@@ -253,7 +253,7 @@ export function Option({
   else if (isVideo(src)) media = <CaseVideo src={src} />;
   else if (crop)
     media = (
-      <div className="relative aspect-[1.40471] w-full overflow-hidden rounded-sm border border-border">
+      <div className="relative aspect-[1.40471] w-full overflow-hidden rounded-media border border-border">
         <Image
           src={src}
           alt=""
