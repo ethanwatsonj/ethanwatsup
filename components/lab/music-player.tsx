@@ -1,6 +1,12 @@
 "use client";
 
-import { PauseIcon, PlayIcon, ShuffleIcon } from "@radix-ui/react-icons";
+import {
+  PauseIcon,
+  PlayIcon,
+  ShuffleIcon,
+  TrackNextIcon,
+  TrackPreviousIcon,
+} from "@radix-ui/react-icons";
 import {
   useEffect,
   useLayoutEffect,
@@ -11,6 +17,12 @@ import {
 } from "react";
 
 import { tracks, type Track } from "@/lib/music-data";
+
+/** Past this point, back restarts the beat instead of leaving it. */
+const RESTART_AFTER_SECONDS = 3;
+
+const buttonClass =
+  "flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-sm transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 function formatTime(seconds: number) {
   const whole = Math.floor(seconds);
@@ -257,6 +269,8 @@ export function MusicPlayer() {
   const [shuffle, setShuffle] = useState(false);
   // The beats still to come while shuffling, so none repeats until all have played.
   const upcomingRef = useRef<number[]>([]);
+  // The beats already heard while shuffling, so back can retrace them.
+  const heardRef = useRef<number[]>([]);
   const track = tracks[current];
 
   // Next.js keeps a page you leave hidden instead of removing it, so the music
@@ -296,6 +310,7 @@ export function MusicPlayer() {
   function toggleShuffle() {
     setShuffle(!shuffle);
     if (shuffle) return;
+    heardRef.current = [];
     upcomingRef.current = shuffledWithout(current);
     // Before anything has played, shuffle also starts the music.
     if (audioRef.current?.paused && time === 0) {
@@ -303,14 +318,44 @@ export function MusicPlayer() {
     }
   }
 
-  function handleEnded() {
-    const next = shuffle ? upcomingRef.current[0] : current + 1;
-    if (next !== undefined && next < tracks.length) {
-      playTrack(next);
+  function playNext() {
+    if (!shuffle) {
+      playTrack((current + 1) % tracks.length);
       return;
     }
-    if (shuffle) upcomingRef.current = shuffledWithout(current);
-    seek(0);
+    if (upcomingRef.current.length === 0) {
+      upcomingRef.current = shuffledWithout(current);
+    }
+    heardRef.current.push(current);
+    playTrack(upcomingRef.current[0]);
+  }
+
+  function playPrevious() {
+    const previous = shuffle ? heardRef.current.at(-1) : current - 1;
+    const elapsed = audioRef.current?.currentTime ?? 0;
+    if (
+      elapsed > RESTART_AFTER_SECONDS ||
+      previous === undefined ||
+      previous < 0
+    ) {
+      seek(0);
+      return;
+    }
+    if (shuffle) {
+      heardRef.current.pop();
+      // Next then returns to the beat you came back from.
+      upcomingRef.current.unshift(current);
+    }
+    playTrack(previous);
+  }
+
+  // Unlike the next button, the music stops once every beat has played.
+  function handleEnded() {
+    const finished = shuffle
+      ? upcomingRef.current.length === 0
+      : current === tracks.length - 1;
+    if (finished) seek(0);
+    else playNext();
   }
 
   return (
@@ -332,33 +377,58 @@ export function MusicPlayer() {
         }}
       />
 
-      <div className="flex w-full items-center gap-4 tablet:gap-6">
-        <button
-          type="button"
-          aria-label={playing ? "Pause" : "Play"}
-          onClick={toggle}
-          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-sm bg-secondary text-secondary-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-          {playing ? <PauseIcon /> : <PlayIcon />}
-        </button>
-        <Waveform
-          track={track}
-          time={time}
-          playing={playing}
-          audioRef={audioRef}
-          onSeek={seek}
-        />
-        <p className="shrink-0 font-mono text-caption text-subtle-foreground tabular-nums">
-          {formatTime(time)}
-        </p>
+      {/* Phones are too narrow for one row, so the bars go above the buttons. */}
+      <div className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-4 tablet:flex-nowrap">
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-label="Back"
+            title="Back"
+            onClick={playPrevious}
+            className={`${buttonClass} text-subtle-foreground`}
+          >
+            <TrackPreviousIcon />
+          </button>
+          <button
+            type="button"
+            aria-label={playing ? "Pause" : "Play"}
+            onClick={toggle}
+            className={`${buttonClass} bg-secondary text-secondary-foreground`}
+          >
+            {playing ? <PauseIcon /> : <PlayIcon />}
+          </button>
+          <button
+            type="button"
+            aria-label="Next"
+            title="Next"
+            onClick={playNext}
+            className={`${buttonClass} text-subtle-foreground`}
+          >
+            <TrackNextIcon />
+          </button>
+        </div>
+        <div className="order-first flex min-w-0 basis-full items-center gap-4 tablet:order-none tablet:flex-1 tablet:basis-auto tablet:gap-6">
+          <Waveform
+            track={track}
+            time={time}
+            playing={playing}
+            audioRef={audioRef}
+            onSeek={seek}
+          />
+          <p className="shrink-0 font-mono text-caption text-subtle-foreground tabular-nums">
+            {formatTime(time)}
+          </p>
+        </div>
         <button
           type="button"
           aria-label="Shuffle"
           aria-pressed={shuffle}
           title="Shuffle"
           onClick={toggleShuffle}
-          className={`flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-sm transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
-            shuffle ? "bg-secondary text-secondary-foreground" : "text-subtle-foreground"
+          className={`${buttonClass} ${
+            shuffle
+              ? "bg-secondary text-secondary-foreground"
+              : "text-subtle-foreground"
           }`}
         >
           <ShuffleIcon />
