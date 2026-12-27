@@ -243,6 +243,13 @@ body {
   }
 }
 
+/* Black block beside the current section in the case study side menu */
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 /*
   Lab page dome. A meridian's width follows a sine as the globe turns, and this
   curve is that sine, so the lines slow down toward the edges like a real sphere.
