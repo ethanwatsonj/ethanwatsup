@@ -253,7 +253,7 @@ export const labItems: LabItem[] = [
     imageAlt: "The Paper logo in colored blocks beside outlines of three typographic marks",
     imageWidth: 2560,
     imageHeight: 800,
-    poster: "/lab/paper-people/card.jpg",
+    cardImage: "/lab/paper-people/card-close-up.jpg",
   },
   {
     id: "map-animation",
