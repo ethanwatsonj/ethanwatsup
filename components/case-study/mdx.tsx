@@ -19,7 +19,7 @@ import {
 } from "@/components/case-study/media";
 
 const prose =
-  "w-full max-w-measure font-sans text-prose font-normal text-pretty text-muted-foreground";
+  "w-full max-w-measure font-sans text-prose font-normal text-pretty text-prose-foreground";
 
 /** What Markdown and tags turn into in content/*.mdx case studies. */
 export const caseStudyComponents: MDXComponents = {

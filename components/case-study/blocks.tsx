@@ -14,7 +14,7 @@ import {
   reading width that paragraphs get in the page itself.
 */
 
-const prose = "font-sans text-prose font-normal text-pretty text-muted-foreground";
+const prose = "font-sans text-prose font-normal text-pretty text-prose-foreground";
 const inBlock = "[&>p]:max-w-none";
 
 const isVideo = (src: string) => src.endsWith(".mp4");
@@ -188,7 +188,7 @@ export function Insight({
     >
       <p className="text-label">{title}</p>
       <div
-        className={`text-prose text-pretty ${inBlock} [&>p]:text-inherit ${alert ? "" : "text-muted-foreground"}`}
+        className={`text-prose text-pretty ${inBlock} [&>p]:text-inherit ${alert ? "" : "text-prose-foreground"}`}
       >
         {children}
       </div>
@@ -410,7 +410,7 @@ export function Moment({
       className={`flex w-full items-center justify-center px-4 py-4 text-center font-sans text-prose [&_em]:text-callout [&_em]:not-italic ${inBlock} ${
         alert
           ? "rounded-md bg-callout text-callout-foreground"
-          : "rounded-xs border border-border bg-background text-muted-foreground"
+          : "rounded-xs border border-border bg-background text-prose-foreground"
       }`}
     >
       <div className="text-balance [&>p]:text-inherit">{children}</div>
@@ -454,7 +454,7 @@ export function Step({
     >
       <p className="font-sans text-label text-foreground">{title}</p>
       {children ? (
-        <div className="font-sans text-body text-pretty text-muted-foreground [&>p]:max-w-none [&>p]:text-body">
+        <div className="font-sans text-body text-pretty text-prose-foreground [&>p]:max-w-none [&>p]:text-body">
           {children}
         </div>
       ) : null}

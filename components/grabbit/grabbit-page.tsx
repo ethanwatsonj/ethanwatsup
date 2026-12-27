@@ -13,7 +13,7 @@ import { imageSize } from "@/lib/image-size";
 
 /** Layout for the Grabbit page. The words and images are in content/grabbit.mdx. */
 
-const prose = "font-sans text-prose font-normal text-pretty text-muted-foreground";
+const prose = "font-sans text-prose font-normal text-pretty text-prose-foreground";
 const caption = "font-mono text-caption text-subtle-foreground";
 const bodyLabel = "font-sans text-body text-subtle-foreground";
 

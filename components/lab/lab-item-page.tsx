@@ -291,7 +291,7 @@ export function LabItemPage({
               </h1>
               {item.body ? (
                 <p
-                  className={`max-w-measure font-sans text-pretty text-muted-foreground ${
+                  className={`max-w-measure font-sans text-pretty text-prose-foreground ${
                     children ? "text-prose" : "text-body"
                   }`}
                 >

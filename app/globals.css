@@ -17,13 +17,14 @@
   --secondary: #f2f2f2; /* grey buttons */
   --secondary-foreground: #2b2b2b;
   --muted: #f2f2f2; /* grey panels and the space behind media */
-  --muted-foreground: #6e6e6e; /* paragraphs and supporting text */
+  --muted-foreground: #6e6e6e; /* small supporting text: header links, side menu, roles */
   --accent: #ebebeb; /* hover on grey buttons */
   --accent-foreground: #2b2b2b;
   --border: #ebebeb;
   --ring: #007eff; /* keyboard focus outline */
 
   /* Not in shadcn/ui, same naming */
+  --prose-foreground: #5c5c5c; /* paragraphs, darker than muted-foreground for long reading */
   --subtle-foreground: #878787; /* captions and labels, lighter than muted-foreground */
   --callout: #de5501; /* orange callouts in case studies, between orange-600 and 700 */
   --callout-foreground: #fafafa;
@@ -101,6 +102,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
+  --color-prose-foreground: var(--prose-foreground);
   --color-subtle-foreground: var(--subtle-foreground);
   --color-callout: var(--callout);
   --color-callout-foreground: var(--callout-foreground);

@@ -6,7 +6,7 @@ import type { WorkItem } from "@/lib/site-data";
 const heading =
   "font-sans text-subheading text-foreground";
 const bodyMd =
-  "font-sans text-body font-normal text-muted-foreground";
+  "font-sans text-body font-normal text-prose-foreground";
 
 export function WorkGrid({ items }: { items: WorkItem[] }) {
   return (
