@@ -157,6 +157,16 @@ export const labItems: LabItem[] = [
     previewBackground: "#a0ac9e",
   },
   {
+    id: "figma-skill",
+    title: "First Figma Skill for a design team of 10+",
+    body: "/copy-cat, a Higher Ed Figma skill for reviewing copy. It gathers comparisons across platforms on feature names and nomenclature, and gives suggestions on tone alignment for copy in alerts, paragraphs, and more.",
+    video: "/lab/figma-skill-demo.mp4",
+    poster: "/lab/figma-skill-preview.jpg",
+    autoPlay: false,
+    videoControls: true,
+    card: "text",
+  },
+  {
     id: "shorts-blocker",
     title: "Shorts Blocker, a Safari iOS extension",
     body: "I was watching WAY too many shorts and didn't want to mess with a bunch of 3 star rated apps with paywalls.",
