@@ -103,10 +103,10 @@ export function Fact({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** White cards in a grey tray. */
+/** White cards in a light grey tray. */
 export function Metrics({ children }: { children: ReactNode }) {
   return (
-    <div className="flex w-full flex-col gap-2 rounded-md bg-muted p-4 tablet:flex-row">
+    <div className="flex w-full flex-col gap-2 rounded-md border border-border bg-card p-4 tablet:flex-row">
       {children}
     </div>
   );
@@ -114,7 +114,7 @@ export function Metrics({ children }: { children: ReactNode }) {
 
 export function Metric({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-1 rounded-md bg-background p-4">
+    <div className="flex flex-1 rounded-md border border-border bg-background p-4">
       <div className={`${prose} ${inBlock}`}>{children}</div>
     </div>
   );
@@ -318,7 +318,7 @@ export function Gallery({ children }: { children: ReactNode }) {
 /** Titled videos in a grey tray. */
 export function Demos({ children }: { children: ReactNode }) {
   return (
-    <div className="grid w-full grid-cols-1 gap-4 rounded-sm bg-muted p-4 desktop:grid-cols-3">
+    <div className="grid w-full grid-cols-1 gap-4 rounded-sm border border-border bg-card p-4 desktop:grid-cols-3">
       {children}
     </div>
   );
@@ -355,7 +355,7 @@ export function Zine({ folder, pages }: { folder: string; pages: number }) {
 export function Journey({ children }: { children: ReactNode }) {
   const items = elements(children);
   return (
-    <div className="flex w-full flex-col items-center gap-2 rounded-sm bg-muted p-4">
+    <div className="flex w-full flex-col items-center gap-2 rounded-sm border border-border bg-card p-4">
       {items.flatMap((item, index) => {
         const next = items[index + 1];
         if (!next) return [item];
@@ -410,7 +410,7 @@ export function Moment({
       className={`flex w-full items-center justify-center px-4 py-4 text-center font-sans text-prose [&_em]:text-callout [&_em]:not-italic ${inBlock} ${
         alert
           ? "rounded-md bg-callout text-callout-foreground"
-          : "rounded-xs border border-border bg-card text-muted-foreground"
+          : "rounded-xs border border-border bg-background text-muted-foreground"
       }`}
     >
       <div className="text-balance [&>p]:text-inherit">{children}</div>
