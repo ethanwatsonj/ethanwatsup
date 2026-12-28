@@ -113,6 +113,7 @@ export const labItems: LabItem[] = [
     imageWidth: 2400,
     imageHeight: 1522,
     siteHref: "https://kom-browser.vercel.app",
+    siteLabel: "View Demo",
   },
   {
     id: "axis-admin",
@@ -146,6 +147,15 @@ export const labItems: LabItem[] = [
     ],
   },
   {
+    id: "excitement-generator",
+    title: "Introducing new badges and new onboarding",
+    videos: [
+      "/lab/cred-anim-1.mp4",
+      "/lab/cred-anim-2.mp4",
+      "/lab/cred-anim-3.mp4",
+    ],
+  },
+  {
     id: "knowt-streaks",
     title: "Knowt Streaks",
     body: "Motivating learners to maintain consistent study habits",
@@ -155,15 +165,6 @@ export const labItems: LabItem[] = [
     imageWidth: 2400,
     imageHeight: 1350,
     href: "/knowt-streaks",
-  },
-  {
-    id: "excitement-generator",
-    title: "Introducing new badges and new onboarding",
-    videos: [
-      "/lab/cred-anim-1.mp4",
-      "/lab/cred-anim-2.mp4",
-      "/lab/cred-anim-3.mp4",
-    ],
   },
   {
     id: "garmin-connect",
