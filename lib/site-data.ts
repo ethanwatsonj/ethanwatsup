@@ -104,11 +104,4 @@ export const featuredProjects: WorkItem[] = [
     image: "/framer/YVH12csiR9VXZHM2G0M9Zh1xiQ.png",
     video: "/ai-reader/ai-reader.mp4",
   },
-  {
-    title: "Kom Browser",
-    blurb: "Agentic browsing oriented around your communities",
-    href: "https://kom-browser.vercel.app",
-    image: "/framer/DtVAO54lXTht18Sc1frKu0dpEUU.png",
-    external: true,
-  },
 ];

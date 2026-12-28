@@ -104,13 +104,15 @@ export const labItems: LabItem[] = [
     imageHeight: 960,
   },
   {
-    id: "excitement-generator",
-    title: "Introducing new badges and new onboarding",
-    videos: [
-      "/lab/cred-anim-1.mp4",
-      "/lab/cred-anim-2.mp4",
-      "/lab/cred-anim-3.mp4",
-    ],
+    id: "kom",
+    title: "Kom",
+    body: "The browser centered around the people, interests, and passions you care about.",
+    cardImage: "/lab/kom-card-garden.jpg",
+    image: "/lab/kom.jpg",
+    imageAlt: "Kom browser showing a board of saved links called My Communities",
+    imageWidth: 2400,
+    imageHeight: 1522,
+    siteHref: "https://kom-browser.vercel.app",
   },
   {
     id: "axis-admin",
@@ -153,6 +155,15 @@ export const labItems: LabItem[] = [
     imageWidth: 2400,
     imageHeight: 1350,
     href: "/knowt-streaks",
+  },
+  {
+    id: "excitement-generator",
+    title: "Introducing new badges and new onboarding",
+    videos: [
+      "/lab/cred-anim-1.mp4",
+      "/lab/cred-anim-2.mp4",
+      "/lab/cred-anim-3.mp4",
+    ],
   },
   {
     id: "garmin-connect",
@@ -319,17 +330,6 @@ export const labItems: LabItem[] = [
         height: 2445,
       },
     ],
-  },
-  {
-    id: "kom",
-    title: "Kom",
-    body: "The browser centered around the people, interests, and passions you care about.",
-    cardImage: "/lab/kom-card.jpg",
-    image: "/lab/kom.jpg",
-    imageAlt: "Kom browser showing a board of saved links called My Communities",
-    imageWidth: 2400,
-    imageHeight: 1522,
-    repoHref: "https://github.com/ethanwatsonj/kom-browser",
   },
   {
     id: "suro",
