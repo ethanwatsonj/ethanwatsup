@@ -19,7 +19,7 @@ const bodyLabel = "font-sans text-body text-subtle-foreground";
 
 function Hero({ children }: { children: ReactNode }) {
   return (
-    <section className="flex w-full flex-col items-start desktop:py-10 [&>*+*]:mt-6 [&>h1+p]:mt-tight [&>p]:max-w-narrow">
+    <section className="flex w-full flex-col items-start desktop:py-10 [&>*+*]:mt-6 [&>h1+p]:mt-tight [&>p]:max-w-measure">
       {children}
     </section>
   );

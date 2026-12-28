@@ -422,7 +422,7 @@ export function Moment({
 export function Steps({ children }: { children: ReactNode }) {
   const items = elements(children);
   return (
-    <ol className="flex w-full max-w-headline flex-col gap-3">
+    <ol className="flex w-full max-w-measure flex-col gap-3">
       {items.map((item, index) => (
         <li key={index} className="flex flex-col items-center gap-3">
           {item}

@@ -184,7 +184,7 @@ const components: MDXComponents = {
   ),
   h2: ({ children }) => <h2 className={heading}>{children}</h2>,
   p: ({ children }) => (
-    <p className="font-sans text-body font-normal text-prose-foreground">{children}</p>
+    <p className="max-w-measure font-sans text-body font-normal text-prose-foreground">{children}</p>
   ),
   em: ({ children }) => <em className="italic">{children}</em>,
   /** Bold keeps its asterisks on show, like a chat message: I *will* */
