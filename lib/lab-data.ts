@@ -4,6 +4,8 @@ export const labMeta = {
 
 export type LabItem = {
   id: string;
+  /** Set to true to take an unfinished item off the site: no card, and its page is not found. */
+  hidden?: boolean;
   title: string;
   body?: string;
   video?: string;
@@ -170,6 +172,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "shorts-blocker",
+    hidden: true,
     title: "Shorts Blocker, a Safari iOS extension",
     body: "I was watching WAY too many shorts and didn't want to mess with a bunch of 3 star rated apps with paywalls.",
     images: [
@@ -295,6 +298,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "suro",
+    hidden: true,
     title: "Suro",
     body: "A personal design system. Its colors come from Grabbit, and other projects can copy its components in.",
     image: "/lab/suro.jpg",
@@ -306,6 +310,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "agenda-inbox",
+    hidden: true,
     title: "Agenda Inbox",
     body: "Drag an invite onto your day to schedule it.",
     video: "/lab/agenda-inbox.mp4",
@@ -314,6 +319,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "waddle",
+    hidden: true,
     title: "Waddle",
     body: "The Got2Go Google Maps Shared List is a lifesaver in NYC, so I built a wrapper that loads places dynamically (Shared Lists load 1000+ entries all at once).",
     video: "/lab/waddle.mp4",
@@ -322,6 +328,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "habit-master",
+    hidden: true,
     title: "F3 Habit Master",
     body: "Track daily habits, month long goals, and compete with friends. This one felt particularly good. I introduced Claude to my dad and helped him put this together for him and his workout group. Using Claude, xCode, and Supabase",
     video: "/lab/habit-master.mp4",
@@ -330,6 +337,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "calorie-tracker",
+    hidden: true,
     title: "Calorie Tracker",
     body: "Log food by typing or by voice, and watch a daily ring fill up.",
     image: "/lab/calorie-tracker.jpg",
@@ -340,6 +348,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "writer",
+    hidden: true,
     title: "Writer",
     body: "A notes app that rewrites a sentence or paragraph with Apple Intelligence.",
     image: "/lab/writer.jpg",
@@ -350,6 +359,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "poised",
+    hidden: true,
     title: "Poised",
     body: "Import a video of a presentation and get AI-powered speaking feedback.",
     video: "/lab/mic-up.mp4",
@@ -364,6 +374,8 @@ export const labItems: LabItem[] = [
   },
 ];
 
+export const visibleLabItems = labItems.filter((item) => !item.hidden);
+
 export function labItemHref(item: LabItem) {
   return item.href ?? `/lab/${item.id}`;
 }
@@ -373,11 +385,11 @@ export function labItemHasPage(item: LabItem) {
 }
 
 export function getLabItem(id: string) {
-  return labItems.find((item) => item.id === id);
+  return visibleLabItems.find((item) => item.id === id);
 }
 
 export function labPageItems() {
-  return labItems.filter(labItemHasPage);
+  return visibleLabItems.filter(labItemHasPage);
 }
 
 export function labItemImages(item: LabItem) {
