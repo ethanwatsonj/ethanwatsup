@@ -4,7 +4,7 @@ export const labMeta = {
 
 export type LabItem = {
   id: string;
-  /** Set to true to take an unfinished item off the site: no card, and its page is not found. */
+  /** Set to true to take an unfinished item off the live site: no card, and its page is not found. It still shows on localhost. */
   hidden?: boolean;
   title: string;
   body?: string;
@@ -374,7 +374,10 @@ export const labItems: LabItem[] = [
   },
 ];
 
-export const visibleLabItems = labItems.filter((item) => !item.hidden);
+/** Hidden items still show on localhost, so they can be worked on. */
+export const visibleLabItems = labItems.filter(
+  (item) => !item.hidden || process.env.NODE_ENV === "development",
+);
 
 export function labItemHref(item: LabItem) {
   return item.href ?? `/lab/${item.id}`;
