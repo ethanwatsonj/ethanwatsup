@@ -8,6 +8,7 @@ import { StickyNav } from "@/components/case-study/sticky-nav";
 import { CaseImage, CaseVideo } from "@/components/grabbit/media";
 import { SplicedCaseVideo } from "@/components/grabbit/spliced-video";
 import { SiteFooter } from "@/components/site-footer";
+import { TextLink } from "@/components/text-link";
 import GrabbitContent from "@/content/grabbit.mdx";
 import { imageSize } from "@/lib/image-size";
 
@@ -30,19 +31,6 @@ function Links({ children }: { children: ReactNode }) {
     <div className="flex w-fit flex-col items-start gap-6 tablet:flex-row tablet:items-center">
       {children}
     </div>
-  );
-}
-
-function TextLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="inline-flex shrink-0 items-center justify-center font-sans text-body text-blue-500 underline"
-    >
-      {children}
-    </a>
   );
 }
 

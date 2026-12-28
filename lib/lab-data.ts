@@ -85,7 +85,7 @@ export const labItems: LabItem[] = [
     id: "grabbit-mobile",
     title: "Grabbit Mobile",
     body: "Grabbit's iOS companion",
-    bodyLink: { text: "Grabbit", href: "/grabbit" },
+    bodyLink: { text: "Grabbit's", href: "/grabbit" },
     image: "/lab/grabbit-mobile/card.jpg",
     imageAlt: "Grabbit’s library on an iPhone, in front of a blue pixel bunny",
     imageWidth: 1440,

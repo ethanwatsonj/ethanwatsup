@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
+import { TextLink } from "@/components/text-link";
 import { labItemImages, type LabItem } from "@/lib/lab-data";
 
 /** Plays as a silent loop. Player controls are only for longer videos, so they are off by default. */
@@ -277,12 +277,7 @@ function BodyText({ item }: { item: LabItem }) {
   return (
     <>
       {body.slice(0, start)}
-      <Link
-        href={bodyLink.href}
-        className="text-foreground underline underline-offset-4"
-      >
-        {bodyLink.text}
-      </Link>
+      <TextLink href={bodyLink.href}>{bodyLink.text}</TextLink>
       {body.slice(start + bodyLink.text.length)}
     </>
   );
