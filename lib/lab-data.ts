@@ -113,6 +113,12 @@ export const labItems: LabItem[] = [
     ],
   },
   {
+    id: "axis-admin",
+    title: "AXIS, the Admin Platform",
+    body: "Coming soon",
+    video: "/framer/4UNX0r9MYKw0eEs89ycm0vN4b0.mp4",
+  },
+  {
     id: "educational-videos",
     title: "Educational videos",
     card: "text",
