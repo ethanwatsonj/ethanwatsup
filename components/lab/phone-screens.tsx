@@ -19,13 +19,11 @@ async function Phone({
   alt,
   className = "",
   sizes,
-  preload = false,
 }: {
   src: string;
   alt: string;
   className?: string;
   sizes: string;
-  preload?: boolean;
 }) {
   // A recording's first frame is saved beside it, under the same name.
   const still = src.replace(".mp4", ".jpg");
@@ -56,7 +54,6 @@ async function Phone({
           {...size}
           className="h-full w-full object-cover"
           sizes={sizes}
-          preload={preload}
         />
       )}
     </div>
@@ -171,29 +168,33 @@ const heroScreens = [
 ];
 
 /**
- * Top of the Grabbit Mobile page. The bunny starts below the top edge, so its ears show whole above the phones.
- * On small screens the outer phones run off the sides.
+ * Top of the Grabbit Mobile page: the app in use, then three stills of it.
+ * The bunny starts below the top edge, so its ears show whole above the phone.
  */
 export function GrabbitMobileHero() {
   return (
-    <div className="relative flex w-full items-center justify-center gap-4 overflow-hidden rounded-media bg-backdrop-sky pb-10 pt-[24%] tablet:gap-[4%] tablet:pb-14 tablet:pt-[13%]">
-      <Image
-        src="/lab/grabbit-mobile/bunny.svg"
-        alt=""
-        width={826}
-        height={698}
-        className="absolute left-1/2 top-6 h-auto w-[150%] max-w-none -translate-x-1/2 tablet:top-11 tablet:w-[88%]"
-        unoptimized
-      />
-      {heroScreens.map((screen) => (
-        <Phone
-          key={screen.src}
-          {...screen}
-          className="w-[58%] shrink-0 rounded-3xl tablet:w-[25%] desktop:rounded-4xl"
-          sizes="(min-width: 1200px) 280px, (min-width: 810px) 25vw, 58vw"
-          preload
+    <>
+      <div className="relative flex w-full justify-center overflow-hidden rounded-media bg-backdrop-sky py-[12%] tablet:py-[6%]">
+        <Image
+          src="/lab/grabbit-mobile/bunny.svg"
+          alt=""
+          width={826}
+          height={698}
+          className="absolute left-1/2 top-4 h-auto w-[150%] max-w-none -translate-x-1/2 tablet:top-8 tablet:w-[88%]"
+          unoptimized
         />
-      ))}
-    </div>
+        <Phone
+          src="/lab/grabbit-mobile/capture-to-tidy.mp4"
+          alt="Taking a screenshot of a web page, saving it to Grabbit, then giving it a project and file name with Tidy"
+          className="w-[64%] rounded-3xl tablet:w-[28%] desktop:rounded-4xl"
+          sizes="(min-width: 1200px) 320px, (min-width: 810px) 28vw, 64vw"
+        />
+      </div>
+      <Screens>
+        {heroScreens.map((screen) => (
+          <Screen key={screen.src} {...screen} />
+        ))}
+      </Screens>
+    </>
   );
 }

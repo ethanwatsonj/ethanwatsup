@@ -8,6 +8,8 @@ export type LabItem = {
   hidden?: boolean;
   title: string;
   body?: string;
+  /** Turns these words of the body into a link on the item's own page. */
+  bodyLink?: { text: string; href: string };
   video?: string;
   /** Shows only the device in the video, with no background or controls. The mask is an image of its outline. */
   videoCutout?: { mask: string; width: number; height: number };
@@ -82,7 +84,8 @@ export const labItems: LabItem[] = [
   {
     id: "grabbit-mobile",
     title: "Grabbit Mobile",
-    body: "An iPhone app for designers and builders to quickly view, tidy, and mark up screenshots.",
+    body: "Grabbit's iOS companion",
+    bodyLink: { text: "Grabbit", href: "/grabbit" },
     image: "/lab/grabbit-mobile/card.jpg",
     imageAlt: "Grabbit’s library on an iPhone, in front of a blue pixel bunny",
     imageWidth: 1440,

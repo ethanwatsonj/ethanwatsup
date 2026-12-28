@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 import { labItemImages, type LabItem } from "@/lib/lab-data";
@@ -267,6 +268,26 @@ function LinkButton({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
+/** The item's text, with its bodyLink words as a link. */
+function BodyText({ item }: { item: LabItem }) {
+  const { body = "", bodyLink } = item;
+  const start = bodyLink ? body.indexOf(bodyLink.text) : -1;
+  if (!bodyLink || start === -1) return body;
+
+  return (
+    <>
+      {body.slice(0, start)}
+      <Link
+        href={bodyLink.href}
+        className="text-foreground underline underline-offset-4"
+      >
+        {bodyLink.text}
+      </Link>
+      {body.slice(start + bodyLink.text.length)}
+    </>
+  );
+}
+
 export function LabItemPage({
   item,
   media,
@@ -293,7 +314,7 @@ export function LabItemPage({
                 <p
                   className="max-w-measure font-sans text-body text-pretty text-prose-foreground"
                 >
-                  {item.body}
+                  <BodyText item={item} />
                 </p>
               ) : null}
             </div>
