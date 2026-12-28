@@ -105,6 +105,11 @@ function BeforeAfter({ children }: { children: ReactNode }) {
   );
 }
 
+/** A tall recording with a thin border, no wider than the app shows it. */
+function BorderedVideo({ src }: { src: string }) {
+  return <CaseVideo src={src} className="max-w-measure border border-border" />;
+}
+
 function Labeled({ label, children }: { label: string; children: ReactNode }) {
   return (
     <figure className="flex min-w-0 flex-col gap-2">
@@ -186,6 +191,7 @@ const components: MDXComponents = {
   Changelog,
   Month,
   BeforeAfter,
+  BorderedVideo,
   After,
   Before,
   PhoneCard,
