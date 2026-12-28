@@ -164,7 +164,7 @@ export const labItems: LabItem[] = [
       width: 766,
       height: 1574,
     },
-    cardImage: "/lab/garmin-connect-card-photo-2.jpg",
+    cardImage: "/lab/garmin-connect-card-photo-3.jpg",
     widgets: [
       {
         src: "/lab/garmin-connect-pace.png",
