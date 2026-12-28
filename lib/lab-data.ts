@@ -200,12 +200,6 @@ export const labItems: LabItem[] = [
     previewBackground: "#a0ac9e",
   },
   {
-    id: "axis-admin",
-    title: "AXIS, the Admin Platform",
-    body: "Coming soon",
-    video: "/framer/4UNX0r9MYKw0eEs89ycm0vN4b0.mp4",
-  },
-  {
     id: "shorts-blocker",
     hidden: true,
     title: "Shorts Blocker, a Safari iOS extension",
