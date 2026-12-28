@@ -7,6 +7,7 @@ import {
   TrackNextIcon,
   TrackPreviousIcon,
 } from "@radix-ui/react-icons";
+import posthog from "posthog-js";
 import {
   useEffect,
   useLayoutEffect,
@@ -32,40 +33,6 @@ function formatTime(seconds: number) {
 // Matches the w-1 bars and gap-0.5 below.
 const BAR_WIDTH = 4;
 const BAR_GAP = 2;
-
-/*
-  Switching beats works like the header's breadcrumb: a solid black block types
-  the new bars over the old ones, with the uneven rhythm of a person typing.
-  The block is two bars wide, about the size of a letter.
-*/
-const BARS_PER_KEY = 2;
-/** Aim for the total. Phones have fewer bars, so they go slower per key. */
-const SWEEP_MS = 1000;
-const MAX_KEY_MS = 60;
-/** Beat before the first bars change, so the eye gets there first. */
-const LEAD_MS = 120;
-/** How long the block rests on the last bars. */
-const REST_MS = 240;
-
-const between = (min: number, max: number) => min + Math.random() * (max - min);
-
-/** When the block lands on each key: short quick runs with small pauses. */
-function keyTimes(count: number) {
-  let run = Math.round(between(2, 5));
-  const waits = Array.from({ length: count - 1 }, () => {
-    if (--run > 0) return between(0.3, 0.9);
-    run = Math.round(between(2, 5));
-    return between(1.8, 3);
-  });
-  const total = waits.reduce((sum, wait) => sum + wait, 0) || 1;
-  const scale = Math.min(SWEEP_MS, count * MAX_KEY_MS) / total;
-  const times = [LEAD_MS];
-  for (const wait of waits) times.push(times[times.length - 1]! + wait * scale);
-  return times;
-}
-
-// Squared to make the quiet and loud parts stand apart.
-const barHeight = (level: number) => `${level ** 2 / 100}%`;
 
 /** Averages the levels down to one per bar, so bars keep their size at any width. */
 function levelsFor(levels: readonly number[], count: number) {
@@ -93,7 +60,8 @@ function Bars({ levels, color }: { levels: readonly number[]; color: string }) {
     <span
       key={index}
       className={`min-h-1 w-1 shrink-0 rounded-xs ${color}`}
-      style={{ height: barHeight(level) }}
+      // Squared to make the quiet and loud parts stand apart.
+      style={{ height: `${level ** 2 / 100}%` }}
     />
   ));
 }
@@ -113,16 +81,7 @@ function Waveform({
 }) {
   const { levels, duration } = track;
   const boxRef = useRef<HTMLDivElement>(null);
-  const barsRef = useRef<HTMLDivElement>(null);
   const playedRef = useRef<HTMLDivElement>(null);
-  const blockRef = useRef<HTMLSpanElement>(null);
-  /** How much of the beat on screen has played, from 0 to 1. */
-  const playedShareRef = useRef(0);
-  /** What the bars look like now, which mid-change is part old and part new. */
-  const shownRef = useRef<{
-    track: Track;
-    bars: { height: string; color: string }[];
-  }>(null);
   const [barCount, setBarCount] = useState(0);
   const bars = useMemo(() => levelsFor(levels, barCount), [levels, barCount]);
 
@@ -137,80 +96,15 @@ function Waveform({
     return () => observer.disconnect();
   }, []);
 
-  // Runs before the new bars paint, so the old ones stay until the block passes.
-  useLayoutEffect(() => {
-    const block = blockRef.current;
-    if (!barsRef.current || !block) return;
-    const spans = [...barsRef.current.children] as HTMLElement[];
-    const before = shownRef.current;
-    const show = (index: number, bar: { height: string; color: string }) => {
-      spans[index].style.height = bar.height;
-      spans[index].style.backgroundColor = bar.color;
-      return bar;
-    };
-    const next = bars.map((level) => ({ height: barHeight(level), color: "" }));
-
-    if (
-      !before ||
-      before.track === track ||
-      before.bars.length !== bars.length ||
-      bars.length === 0 ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      shownRef.current = { track, bars: next.map((bar, i) => show(i, bar)) };
-      return;
-    }
-
-    // Bars that had played stay dark until the block reaches them.
-    const playedBars = playedShareRef.current * bars.length;
-    const shown = before.bars.map((bar, index) =>
-      show(
-        index,
-        index < playedBars ? { ...bar, color: "var(--foreground)" } : bar,
-      ),
-    );
-    shownRef.current = { track, bars: shown };
-
-    const times = keyTimes(Math.ceil(bars.length / BARS_PER_KEY));
-    const end = times[times.length - 1]! + REST_MS;
-    let frame = 0;
-    let start: number | undefined;
-    let typed = 0;
-    const tick = (now: number) => {
-      start ??= now;
-      const elapsed = now - start;
-      while (typed < times.length && elapsed >= times[typed]!) {
-        const first = typed * BARS_PER_KEY;
-        for (
-          let i = first;
-          i < Math.min(first + BARS_PER_KEY, next.length);
-          i++
-        ) {
-          shown[i] = show(i, next[i]);
-        }
-        block.style.left = `${first * (BAR_WIDTH + BAR_GAP)}px`;
-        block.style.visibility = "visible";
-        typed++;
-      }
-      if (elapsed < end) frame = requestAnimationFrame(tick);
-      else block.style.visibility = "";
-    };
-    frame = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(frame);
-      block.style.visibility = "";
-    };
-  }, [bars, track]);
-
   // The browser reports the time only about four times a second, so while playing
   // this reads it every frame to fill the bars smoothly from left to right.
-  useEffect(() => {
+  // A layout effect, so a new beat's bars never show the last one's progress.
+  useLayoutEffect(() => {
     let frame = 0;
     const draw = () => {
       // Between beats the audio is already on the next one. Wait for its bars.
       if (!audioRef.current?.src.endsWith(track.src)) return;
       const share = Math.min(1, audioRef.current.currentTime / duration);
-      playedShareRef.current = share;
       const left = 100 - share * 100;
       if (playedRef.current) {
         playedRef.current.style.clipPath = `inset(0 ${left}% 0 0)`;
@@ -227,7 +121,6 @@ function Waveform({
       className="relative h-10 min-w-0 flex-1 rounded-xs has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-ring"
     >
       <div
-        ref={barsRef}
         aria-hidden
         className="absolute inset-y-0 left-0 flex items-center gap-0.5"
       >
@@ -240,11 +133,6 @@ function Waveform({
       >
         <Bars levels={bars} color="bg-foreground" />
       </div>
-      <span
-        ref={blockRef}
-        aria-hidden
-        className="invisible absolute inset-y-0 w-2.5 rounded-xs bg-black"
-      />
       <input
         type="range"
         aria-label={`Position in ${track.title}`}
@@ -300,6 +188,28 @@ export function MusicPlayer() {
     if (failed) playTrack(current);
     else if (audio.paused) void audio.play().catch(() => {});
     else audio.pause();
+  }
+
+  /** Tells PostHog which beat someone started. It only runs on the live site. */
+  function countPlay(index: number) {
+    if (!posthog.__loaded) return;
+    const { src, title } = tracks[index];
+    posthog.capture("beat_played", { beat: src, title });
+  }
+
+  function pressPlay() {
+    // Only from the start, so pausing and resuming is not a new play.
+    if (!playing && time === 0) countPlay(current);
+    toggle();
+  }
+
+  function pickTrack(index: number) {
+    if (index === current) {
+      pressPlay();
+      return;
+    }
+    countPlay(index);
+    playTrack(index);
   }
 
   function seek(seconds: number) {
@@ -378,7 +288,7 @@ export function MusicPlayer() {
       />
 
       {/* Phones are too narrow for one row, so the bars go above the buttons. */}
-      <div className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-4 tablet:flex-nowrap">
+      <div className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-sm border border-border bg-card p-4 tablet:flex-nowrap tablet:p-3">
         <div className="flex items-center gap-1">
           <button
             type="button"
@@ -392,7 +302,7 @@ export function MusicPlayer() {
           <button
             type="button"
             aria-label={playing ? "Pause" : "Play"}
-            onClick={toggle}
+            onClick={pressPlay}
             className={`${buttonClass} bg-secondary text-secondary-foreground`}
           >
             {playing ? <PauseIcon /> : <PlayIcon />}
@@ -449,13 +359,20 @@ export function MusicPlayer() {
               <button
                 type="button"
                 aria-current={selected || undefined}
-                onClick={() => (selected ? toggle() : playTrack(index))}
-                className={`flex w-full cursor-pointer items-center gap-4 py-1.5 text-start transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring ${
+                onClick={() => pickTrack(index)}
+                className={`relative flex w-full cursor-pointer items-center gap-4 rounded-sm px-4 py-1.5 text-start transition-colors hover:bg-secondary hover:text-foreground tablet:px-3 focus-visible:outline-2 focus-visible:outline-ring ${
                   selected ? "text-foreground" : "text-subtle-foreground"
                 }`}
               >
+                {/* The same black block that marks the section in a case study's menu. */}
+                {selected && playing ? (
+                  <span
+                    aria-hidden
+                    className="absolute right-full top-1/2 mr-1.5 h-3.5 w-[7px] -translate-y-1/2 rounded-xs bg-black motion-safe:animate-[cursor-blink_360ms_step-end_2] tablet:mr-2"
+                  />
+                ) : null}
                 <span className="flex-1 font-sans text-body">{item.title}</span>
-                <span className="font-mono text-caption tabular-nums">
+                <span className="shrink-0 font-mono text-caption tabular-nums">
                   {formatTime(item.duration)}
                 </span>
               </button>
