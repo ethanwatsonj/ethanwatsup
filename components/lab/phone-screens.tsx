@@ -182,7 +182,7 @@ export function GrabbitMobileHero() {
         alt=""
         width={826}
         height={698}
-        className="absolute left-1/2 top-8 h-auto w-[150%] max-w-none -translate-x-1/2 tablet:top-14 tablet:w-[88%]"
+        className="absolute left-1/2 top-6 h-auto w-[150%] max-w-none -translate-x-1/2 tablet:top-11 tablet:w-[88%]"
         unoptimized
       />
       {heroScreens.map((screen) => (
