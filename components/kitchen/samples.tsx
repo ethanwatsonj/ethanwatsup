@@ -83,7 +83,7 @@ export function HeadlineSample() {
   return (
     <FlickerHeading
       words={homeIntro.words}
-      className="w-full max-w-headline font-sans text-display text-foreground"
+      className="w-full max-w-headline font-sans text-title text-foreground"
     />
   );
 }

@@ -53,7 +53,7 @@ function Feature({
   return (
     <article className="flex flex-1 flex-col gap-4 rounded-sm border border-border bg-card p-4">
       <div className="flex flex-col gap-2">
-        <h3 className="font-sans text-subheading text-foreground">{title}</h3>
+        <h3 className="font-sans text-body leading-snug font-medium text-foreground">{title}</h3>
         <div className={prose}>{children}</div>
       </div>
       <CaseImage src={src} alt={title} />

@@ -37,7 +37,7 @@ export function HomePage() {
             >
                 <FlickerHeading
                   words={homeIntro.words}
-                  className="w-full max-w-headline font-sans text-display text-foreground"
+                  className="w-full max-w-headline font-sans text-title text-foreground"
                 />
 
                 <div className="flex w-full flex-col items-start gap-4 tablet:flex-row tablet:flex-wrap tablet:items-center tablet:gap-x-10 tablet:gap-y-3">

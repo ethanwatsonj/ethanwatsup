@@ -58,7 +58,7 @@ function TextPreview({ title, body }: { title: string; body?: string }) {
     <div className="flex h-full flex-col items-start gap-2 overflow-hidden p-5">
       <p
         className={`font-sans text-foreground ${
-          body ? "text-sm font-medium leading-[1.35]" : "text-subheading"
+          body ? "text-sm font-medium leading-[1.35]" : "text-heading"
         }`}
       >
         {title}

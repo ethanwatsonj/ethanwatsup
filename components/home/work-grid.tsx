@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { WorkItem } from "@/lib/site-data";
 
 const heading =
-  "font-sans text-subheading text-foreground";
+  "font-sans text-heading text-foreground";
 const bodyMd =
   "font-sans text-body font-normal text-prose-foreground";
 

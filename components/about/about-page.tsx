@@ -190,7 +190,7 @@ const components: MDXComponents = {
   /** Bold keeps its asterisks on show, like a chat message: I *will* */
   strong: ({ children }) => (
     <>
-      *<strong className="font-semibold">{children}</strong>*
+      *<strong className="font-medium">{children}</strong>*
     </>
   ),
   Intro,

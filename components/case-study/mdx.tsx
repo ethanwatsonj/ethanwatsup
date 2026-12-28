@@ -38,7 +38,7 @@ export const caseStudyComponents: MDXComponents = {
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="w-full max-w-headline font-sans text-subheading text-foreground">
+    <h3 className="w-full max-w-headline font-sans text-body leading-snug font-medium text-foreground">
       {children}
     </h3>
   ),
@@ -47,7 +47,7 @@ export const caseStudyComponents: MDXComponents = {
     <ul className={`list-disc pl-6 ${prose}`}>{children}</ul>
   ),
   strong: ({ children }) => (
-    <strong className="font-semibold">{children}</strong>
+    <strong className="font-medium">{children}</strong>
   ),
   /** A heading that's too long for the usual width. With fill, lines run full before they wrap. */
   WideHeading: ({ fill = false, children }) => (
@@ -72,10 +72,8 @@ export const caseStudyComponents: MDXComponents = {
   Film,
 };
 
-/** Lab write-ups use a heavier bold. */
 export const labWriteUpComponents: MDXComponents = {
   ...caseStudyComponents,
-  strong: ({ children }) => <strong>{children}</strong>,
   Drawing,
   Handoff,
   Screen,

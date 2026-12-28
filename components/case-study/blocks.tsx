@@ -494,7 +494,7 @@ export function Persona({
 }) {
   return (
     <div className="flex w-full flex-col gap-4 rounded-md bg-muted p-4 tablet:p-6 [&>h3+p]:-mt-2">
-      <h3 className="font-sans text-subheading text-foreground">{name}</h3>
+      <h3 className="font-sans text-body leading-snug font-medium text-foreground">{name}</h3>
       {children}
     </div>
   );
