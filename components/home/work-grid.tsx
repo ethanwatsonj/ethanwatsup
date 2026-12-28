@@ -37,7 +37,7 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
                 alt=""
                 fill
                 className="object-cover"
-                sizes="(min-width: 1000px) 920px, (min-width: 810px) 820px, 100vw"
+                sizes="(min-width: 1000px) 944px, 100vw"
               />
             )}
             <div

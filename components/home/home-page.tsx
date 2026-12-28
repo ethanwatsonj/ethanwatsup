@@ -29,8 +29,8 @@ export function HomePage() {
           <HeroCanvas start={startCloudCanvas} />
         </div>
 
-        <div className="relative z-[1] flex w-full flex-col items-center">
-          <div className="flex w-full max-w-content flex-col px-5 py-10 tablet:px-10 tablet:py-20">
+        <div className="relative z-[1] flex w-full flex-col items-center px-5 tablet:px-10 desktop:px-rail">
+          <div className="flex w-full max-w-study flex-col py-10 tablet:py-20">
             <section
               className="flex w-full flex-col items-start justify-center gap-8 tablet:gap-4"
               aria-label="Introduction"
@@ -88,8 +88,10 @@ export function HomePage() {
         </div>
       </div>
 
-      <div className="relative z-[1] flex w-full max-w-content flex-col px-5 py-4 tablet:px-10 tablet:py-10 desktop:py-20">
-        <WorkGrid items={featuredProjects.filter((item) => !item.hidden)} />
+      <div className="relative z-[1] flex w-full flex-col items-center px-5 tablet:px-10 desktop:px-rail">
+        <div className="flex w-full max-w-study flex-col py-4 tablet:py-10 desktop:py-20">
+          <WorkGrid items={featuredProjects.filter((item) => !item.hidden)} />
+        </div>
       </div>
       <SiteFooter />
       <div id="overlay" />
