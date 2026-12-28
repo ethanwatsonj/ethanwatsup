@@ -8,7 +8,7 @@ import { headerLinks } from "@/lib/site-data";
 export type Trail = { title: string; href: string };
 
 const navClass =
-  "px-1 py-0.5 font-mono text-nav text-muted-foreground transition-colors hover:text-foreground active:text-foreground";
+  "px-1 py-0.5 font-mono text-caption text-muted-foreground transition-colors hover:text-foreground active:text-foreground";
 
 /*
   A small version of the home headline flicker. Opening a page, a black block
@@ -238,7 +238,7 @@ function TrailItems({ trail, split }: { trail: Trail | null; split: boolean }) {
   if (trail) {
     return (
       <span className="flex min-w-0 items-center gap-breadcrumb pl-breadcrumb">
-        <span aria-hidden className="font-mono text-nav text-neutral-400">
+        <span aria-hidden className="font-mono text-caption text-neutral-400">
           <Cells text="/" split={split} />
         </span>
         <Link

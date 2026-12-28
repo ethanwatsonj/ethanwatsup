@@ -166,24 +166,16 @@
   --text-subheading--letter-spacing: -0.01em;
   --text-subheading--font-weight: 500;
 
-  --text-prose: 1.125rem; /* long-form reading text */
-  --text-prose--line-height: 1.6;
-
-  --text-body: 1rem; /* supporting text */
-  --text-body--line-height: 1.5;
-  --text-body--letter-spacing: 0.02em;
+  --text-body: 1.125rem; /* paragraphs and supporting text */
+  --text-body--line-height: 1.6;
 
   --text-label: 1rem; /* buttons and small bold labels */
   --text-label--line-height: 1.25;
   --text-label--letter-spacing: 0.02em;
   --text-label--font-weight: 600;
 
-  --text-caption: 0.875rem; /* mono captions and section nav */
+  --text-caption: 0.875rem; /* mono captions, header, footer and side menu */
   --text-caption--line-height: 1.4;
-  --text-caption--letter-spacing: 0.02em;
-
-  --text-nav: 0.875rem; /* mono header, footer and back links */
-  --text-nav--line-height: 1.4;
 
   /* ——— Radii (Framer) ——— */
   --radius-xs: 2px;

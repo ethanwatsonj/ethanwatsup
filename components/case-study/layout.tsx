@@ -99,7 +99,7 @@ export function Testimonial({
   children: ReactNode;
 }) {
   return (
-    <figure className="flex w-full max-w-none flex-row items-start gap-3 rounded-sm border border-border bg-background p-4 desktop:max-w-[360px] desktop:flex-1 desktop:flex-col desktop:gap-3">
+    <figure className="flex w-full max-w-none flex-col items-start gap-3 rounded-sm border border-border bg-background p-4 tablet:flex-row desktop:max-w-[360px] desktop:flex-1 desktop:flex-col">
       <Image
         src={photo}
         alt=""
@@ -107,7 +107,7 @@ export function Testimonial({
         height={56}
         className="size-14 shrink-0 rounded object-cover"
       />
-      <figcaption className="flex min-w-0 flex-col gap-2 [&>p]:max-w-none [&>p]:text-wrap [&>p+p]:text-body">
+      <figcaption className="flex min-w-0 flex-col gap-2 [&>p]:max-w-none [&>p]:text-wrap">
         <p className="font-sans text-label text-foreground">{name}</p>
         {children}
       </figcaption>

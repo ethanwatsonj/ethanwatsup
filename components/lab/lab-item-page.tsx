@@ -275,7 +275,7 @@ export function LabItemPage({
   item: LabItem;
   /** Shown in place of the item's images or video. */
   media?: ReactNode;
-  /** A longer write-up, shown under the item's text and media. The item's text then matches its paragraphs. */
+  /** A longer write-up, shown under the item's text and media. */
   children?: ReactNode;
 }) {
   const mainMedia = media ?? <DetailMedia item={item} />;
@@ -291,9 +291,7 @@ export function LabItemPage({
               </h1>
               {item.body ? (
                 <p
-                  className={`max-w-measure font-sans text-pretty text-prose-foreground ${
-                    children ? "text-prose" : "text-body"
-                  }`}
+                  className="max-w-measure font-sans text-body text-pretty text-prose-foreground"
                 >
                   {item.body}
                 </p>

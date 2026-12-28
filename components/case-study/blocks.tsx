@@ -14,7 +14,7 @@ import {
   reading width that paragraphs get in the page itself.
 */
 
-const prose = "font-sans text-prose font-normal text-pretty text-prose-foreground";
+const prose = "font-sans text-body font-normal text-pretty text-prose-foreground";
 const inBlock = "[&>p]:max-w-none";
 
 const isVideo = (src: string) => src.endsWith(".mp4");
@@ -188,7 +188,7 @@ export function Insight({
     >
       <p className="text-label">{title}</p>
       <div
-        className={`text-prose text-pretty ${inBlock} [&>p]:text-inherit ${alert ? "" : "text-prose-foreground"}`}
+        className={`text-body text-pretty ${inBlock} [&>p]:text-inherit ${alert ? "" : "text-prose-foreground"}`}
       >
         {children}
       </div>
@@ -211,7 +211,7 @@ export function Quote({
 }) {
   return (
     <blockquote
-      className={`rounded-sm p-4 text-prose ${inBlock} [&>p]:text-inherit ${quoteColors[color]}`}
+      className={`rounded-sm p-4 text-body ${inBlock} [&>p]:text-inherit ${quoteColors[color]}`}
     >
       {children}
     </blockquote>
@@ -407,7 +407,7 @@ export function Moment({
 }) {
   return (
     <div
-      className={`flex w-full items-center justify-center px-4 py-4 text-center font-sans text-prose [&_em]:text-callout [&_em]:not-italic ${inBlock} ${
+      className={`flex w-full items-center justify-center px-4 py-4 text-center font-sans text-body [&_em]:text-callout [&_em]:not-italic ${inBlock} ${
         alert
           ? "rounded-md bg-callout text-callout-foreground"
           : "rounded-xs border border-border bg-background text-prose-foreground"
@@ -454,7 +454,7 @@ export function Step({
     >
       <p className="font-sans text-label text-foreground">{title}</p>
       {children ? (
-        <div className="font-sans text-body text-pretty text-prose-foreground [&>p]:max-w-none [&>p]:text-body">
+        <div className="font-sans text-body text-pretty text-prose-foreground [&>p]:max-w-none">
           {children}
         </div>
       ) : null}
@@ -492,7 +492,7 @@ export function Traits({
   children: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-tight rounded-md bg-background p-4 [&>ul]:grid [&>ul]:max-w-none [&>ul]:list-none [&>ul]:gap-x-6 [&>ul]:gap-y-3 [&>ul]:pl-0 [&>ul]:text-body tablet:[&>ul]:grid-cols-3">
+    <div className="flex flex-col gap-tight rounded-md bg-background p-4 [&>ul]:grid [&>ul]:max-w-none [&>ul]:list-none [&>ul]:gap-x-6 [&>ul]:gap-y-3 [&>ul]:pl-0 tablet:[&>ul]:grid-cols-3">
       <h4 className="font-sans text-label text-foreground">{title}</h4>
       {children}
     </div>

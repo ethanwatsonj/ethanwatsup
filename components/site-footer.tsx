@@ -1,7 +1,7 @@
 import { footerLinks } from "@/lib/site-data";
 
 const linkClass =
-  "px-1 py-0.5 font-mono text-nav text-foreground transition-colors hover:text-muted-foreground";
+  "px-1 py-0.5 font-mono text-caption text-foreground transition-colors hover:text-muted-foreground";
 
 export function SiteFooter() {
   return (

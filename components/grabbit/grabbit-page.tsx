@@ -13,7 +13,7 @@ import { imageSize } from "@/lib/image-size";
 
 /** Layout for the Grabbit page. The words and images are in content/grabbit.mdx. */
 
-const prose = "font-sans text-prose font-normal text-pretty text-prose-foreground";
+const prose = "font-sans text-body font-normal text-pretty text-prose-foreground";
 const caption = "font-mono text-caption text-subtle-foreground";
 const bodyLabel = "font-sans text-body text-subtle-foreground";
 
@@ -39,7 +39,7 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex shrink-0 items-center justify-center font-sans text-prose text-blue-500 underline"
+      className="inline-flex shrink-0 items-center justify-center font-sans text-body text-blue-500 underline"
     >
       {children}
     </a>
