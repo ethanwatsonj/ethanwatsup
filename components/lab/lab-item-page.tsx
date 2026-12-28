@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 import { TextLink } from "@/components/text-link";
-import { labItemImages, type LabItem } from "@/lib/lab-data";
+import { labItemImages, type LabItem, type LabSection } from "@/lib/lab-data";
 
 /** Plays as a silent loop. Player controls are only for longer videos, so they are off by default. */
 function DetailVideo({
@@ -283,6 +283,32 @@ function BodyText({ item }: { item: LabItem }) {
   );
 }
 
+function VideoSection({ section }: { section: LabSection }) {
+  return (
+    <section
+      id={section.id}
+      className="flex w-full scroll-mt-24 flex-col gap-8 tablet:gap-10"
+    >
+      <div className="flex w-full flex-col items-start gap-2">
+        <h2 className="w-full font-sans text-heading text-foreground">
+          {section.title}
+        </h2>
+        <p className="max-w-measure font-sans text-body text-pretty text-prose-foreground">
+          {section.body}
+        </p>
+      </div>
+      <MediaFrame>
+        <DetailVideo
+          src={section.video}
+          poster={section.poster}
+          autoPlay={section.autoPlay}
+          controls={section.videoControls}
+        />
+      </MediaFrame>
+    </section>
+  );
+}
+
 export function LabItemPage({
   item,
   media,
@@ -373,6 +399,13 @@ export function LabItemPage({
               />
             </MediaFrame>
           ))}
+          {item.sections ? (
+            <div className="flex w-full flex-col gap-section">
+              {item.sections.map((section) => (
+                <VideoSection key={section.id} section={section} />
+              ))}
+            </div>
+          ) : null}
         </div>
         {children}
       </main>

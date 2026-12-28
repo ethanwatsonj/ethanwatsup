@@ -42,6 +42,8 @@ export type LabItem = {
   previewBackground?: string;
   /** Set to "text" to show only the title on the Lab grid, even when there is media. */
   card?: "text";
+  /** Videos on one page, one under the other, each with its own heading and text. */
+  sections?: readonly LabSection[];
   href?: string;
   /** Public GitHub repository, linked from a button under the text. */
   repoHref?: string;
@@ -63,6 +65,16 @@ export type LabItem = {
     width: number;
     height: number;
   }[];
+};
+
+export type LabSection = {
+  id: string;
+  title: string;
+  body: string;
+  video: string;
+  poster: string;
+  autoPlay?: boolean;
+  videoControls?: boolean;
 };
 
 export const labItems: LabItem[] = [
@@ -101,14 +113,29 @@ export const labItems: LabItem[] = [
     ],
   },
   {
-    id: "figma-code-layers",
-    title: "Figma Code Layers",
-    body: "Introducing my design team to a new tool in Figma – take an html page in a dev environment, bring that code into Figma, and we can now edit it from inside Figma.",
-    video: "/lab/figma-code-layers-demo.mp4",
-    poster: "/lab/figma-code-layers-preview.png",
-    autoPlay: false,
-    videoControls: true,
+    id: "educational-videos",
+    title: "Educational videos",
     card: "text",
+    sections: [
+      {
+        id: "figma-code-layers",
+        title: "Figma Code Layers",
+        body: "Introducing my design team to a new tool in Figma — take an html page in a dev environment, bring that code into Figma, now edit it inside Figma.",
+        video: "/lab/figma-code-layers-demo.mp4",
+        poster: "/lab/figma-code-layers-preview.png",
+        autoPlay: false,
+        videoControls: true,
+      },
+      {
+        id: "figma-skill",
+        title: "First Figma Skill for a design team of 10+",
+        body: "Figma Skill that gathers comparisons across platforms on features and nomenclature. Gives suggestion on tone in alerts, copy, and more.",
+        video: "/lab/figma-skill-demo.mp4",
+        poster: "/lab/figma-skill-preview.jpg",
+        autoPlay: false,
+        videoControls: true,
+      },
+    ],
   },
   {
     id: "knowt-streaks",
@@ -173,14 +200,10 @@ export const labItems: LabItem[] = [
     previewBackground: "#a0ac9e",
   },
   {
-    id: "figma-skill",
-    title: "First Figma Skill for a design team of 10+",
-    body: "/copy-cat, a Higher Ed Figma skill for reviewing copy. It gathers comparisons across platforms on feature names and nomenclature, and gives suggestions on tone alignment for copy in alerts, paragraphs, and more.",
-    video: "/lab/figma-skill-demo.mp4",
-    poster: "/lab/figma-skill-preview.jpg",
-    autoPlay: false,
-    videoControls: true,
-    card: "text",
+    id: "axis-admin",
+    title: "AXIS, the Admin Platform",
+    body: "Coming soon",
+    video: "/framer/4UNX0r9MYKw0eEs89ycm0vN4b0.mp4",
   },
   {
     id: "shorts-blocker",

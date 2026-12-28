@@ -10,6 +10,16 @@ const nextConfig: NextConfig = {
     return [
       { source: "/lab/andy", destination: "/lab/suro", permanent: true },
       { source: "/lab/mic-up", destination: "/lab/poised", permanent: true },
+      {
+        source: "/lab/figma-code-layers",
+        destination: "/lab/educational-videos#figma-code-layers",
+        permanent: true,
+      },
+      {
+        source: "/lab/figma-skill",
+        destination: "/lab/educational-videos#figma-skill",
+        permanent: true,
+      },
     ];
   },
   turbopack: {
