@@ -6,7 +6,6 @@ import { Button } from "@/components/case-study/blocks";
 import { navLinks } from "@/components/case-study/layout";
 import { StickyNav } from "@/components/case-study/sticky-nav";
 import { CaseImage, CaseVideo } from "@/components/grabbit/media";
-import { SplicedCaseVideo } from "@/components/grabbit/spliced-video";
 import { SiteFooter } from "@/components/site-footer";
 import { TextLink } from "@/components/text-link";
 import GrabbitContent from "@/content/grabbit.mdx";
@@ -108,21 +107,10 @@ function Framed({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-/** Shows two strips of the recording, cropped to the file name and its button. */
 function After({ src }: { src: string }) {
   return (
     <Framed label="After">
-      <SplicedCaseVideo
-        src={src}
-        sourceWidth={3164}
-        y={76}
-        height={417}
-        gap={48}
-        panes={[
-          { x: 652, width: 1184 },
-          { x: 2988, width: 64 },
-        ]}
-      />
+      <CaseVideo src={src} />
     </Framed>
   );
 }
