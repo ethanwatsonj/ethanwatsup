@@ -35,7 +35,7 @@ function Links({ children }: { children: ReactNode }) {
 
 function Features({ children }: { children: ReactNode }) {
   return (
-    <section className="flex w-full flex-col items-stretch gap-6 desktop:flex-row desktop:items-start">
+    <section className="flex w-full flex-col items-stretch gap-6 xl:flex-row xl:items-start">
       {children}
     </section>
   );
@@ -61,11 +61,11 @@ function Feature({
   );
 }
 
-/** The months, with the side menu next to them on desktop. */
+/** The months, which make the side menu on desktop. */
 function Changelog({ children }: { children: ReactNode }) {
   return (
-    <div className="flex w-full items-start gap-20">
-      <div className="flex min-w-0 flex-1 flex-col gap-section">{children}</div>
+    <div className="w-full">
+      <div className="flex flex-col gap-section">{children}</div>
       <StickyNav
         items={navLinks(children)}
         label="Grabbit changelog sections"
@@ -130,7 +130,7 @@ async function Before({ src, alt }: { src: string; alt: string }) {
         alt={alt}
         {...(await imageSize(src))}
         className="h-auto w-full rounded-media"
-        sizes="(min-width: 1000px) 900px, calc(100vw - 32px)"
+        sizes="(min-width: 1000px) 944px, calc(100vw - 32px)"
       />
     </Labeled>
   );
@@ -196,8 +196,8 @@ const components: MDXComponents = {
 export function GrabbitPage() {
   return (
     <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-background pt-header">
-      <div className="flex w-full max-w-case flex-col items-center">
-        <main className="flex w-full flex-col gap-9 px-5 pb-16 pt-10 tablet:gap-14 tablet:px-10 tablet:py-6 desktop:gap-14 desktop:pb-16 desktop:pt-6">
+      <div className="flex w-full flex-col items-center px-5 tablet:px-10 desktop:px-rail">
+        <main className="flex w-full max-w-study flex-col gap-9 pb-16 pt-10 tablet:gap-14 tablet:py-6 desktop:pb-16">
           <GrabbitContent components={components} />
         </main>
       </div>

@@ -17,8 +17,8 @@ const sectionFlow = `${flow} [&>*+h2]:mt-section [&>*+h3]:mt-group`;
 export function CaseStudyPage({ children }: { children: ReactNode }) {
   return (
     <div className="-mt-header flex min-h-full w-full scroll-mt-16 flex-col items-center bg-background pt-header">
-      <div className="flex w-full max-w-case flex-col items-center">
-        <main className="flex w-full flex-col px-5 pb-16 pt-10 tablet:px-10 tablet:pt-12 desktop:pb-16 desktop:pt-16 [&>*+*]:mt-visual [&>*+*:last-child]:mt-section">
+      <div className="flex w-full flex-col items-center px-5 tablet:px-10 desktop:px-rail">
+        <main className="flex w-full max-w-study flex-col pb-16 pt-10 tablet:pt-12 desktop:pt-16 [&>*+*]:mt-visual [&>*+*:last-child]:mt-section">
           {children}
         </main>
       </div>
@@ -33,7 +33,7 @@ export function LabWriteUp({ children }: { children: ReactNode }) {
   return <div className={`w-full ${sectionFlow}`}>{children}</div>;
 }
 
-/** Title, summary, stats and button. A Testimonial goes beside them on desktop. */
+/** Title, summary, stats and button. A Testimonial goes beside them on wide screens. */
 export function Hero({
   logo,
   role,
@@ -52,7 +52,7 @@ export function Hero({
     <div
       className={`flex w-full flex-col items-start [&>*+*]:mt-6 [&>*+h1]:mt-tight [&>h1+p]:mt-tight ${
         aside.length
-          ? "min-w-0 flex-1 desktop:max-w-headline desktop:pr-6 [&>p]:max-w-none"
+          ? "min-w-0 flex-1 [&>p]:max-w-none"
           : ""
       }`}
     >
@@ -79,7 +79,7 @@ export function Hero({
       id="overview"
       className={`flex w-full scroll-mt-24 flex-col ${
         aside.length
-          ? "items-stretch gap-6 desktop:flex-row desktop:items-start desktop:justify-between desktop:gap-12"
+          ? "items-stretch gap-6 xl:flex-row xl:items-start xl:gap-12"
           : ""
       }`}
     >
@@ -99,7 +99,7 @@ export function Testimonial({
   children: ReactNode;
 }) {
   return (
-    <figure className="flex w-full max-w-none flex-col items-start gap-3 rounded-sm border border-border bg-background p-4 tablet:flex-row desktop:max-w-[360px] desktop:flex-1 desktop:flex-col">
+    <figure className="flex w-full max-w-none flex-col items-start gap-3 rounded-sm border border-border bg-background p-4 tablet:flex-row xl:max-w-[360px] xl:flex-1 xl:flex-col">
       <Image
         src={photo}
         alt=""
@@ -124,11 +124,11 @@ export function navLinks(children: ReactNode): NavLink[] {
   });
 }
 
-/** Everything under the hero, with the side menu next to it on desktop. */
+/** Everything under the hero. Its sections make the side menu on desktop. */
 export function Body({ children }: { children: ReactNode }) {
   return (
-    <div className="flex w-full items-start gap-20">
-      <div className={`min-w-0 flex-1 ${sectionFlow}`}>{children}</div>
+    <div className="w-full">
+      <div className={sectionFlow}>{children}</div>
       <StickyNav items={navLinks(children)} />
     </div>
   );

@@ -11,7 +11,7 @@ export async function CaseImage({
   narrow = false,
   wide = false,
   preload = false,
-  sizes = "(min-width: 1000px) 1100px, (min-width: 810px) calc(100vw - 48px), calc(100vw - 32px)",
+  sizes = "(min-width: 1000px) 944px, (min-width: 810px) calc(100vw - 48px), calc(100vw - 32px)",
 }: {
   src: string;
   alt?: string;

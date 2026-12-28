@@ -25,7 +25,7 @@ export async function CaseImage({
         alt={alt}
         {...(await imageSize(src))}
         className="h-auto w-full"
-        sizes="(min-width: 1000px) 1200px, (min-width: 810px) calc(100vw - 48px), calc(100vw - 32px)"
+        sizes="(min-width: 1000px) 944px, (min-width: 810px) calc(100vw - 48px), calc(100vw - 32px)"
       />
     </div>
   );

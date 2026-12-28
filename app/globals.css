@@ -189,6 +189,7 @@
   /* ——— Layout (max-w-* via --container-*) ——— */
   --container-page: 1400px;
   --container-case: 1200px;
+  --container-study: 944px; /* case study column, centered on the page */
   --container-content: 1000px;
   /* Avoid --container-prose: Tailwind's built-in max-w-prose is 65ch and wins. */
   --container-headline: 810px; /* headings and hero stats */
@@ -196,6 +197,7 @@
   --container-narrow: 480px; /* portraits, phone video, short intros */
   --spacing-pad: 40px;
   --spacing-pad-sm: 16px;
+  --spacing-rail: max(180px, 17vw); /* least room beside a case study on desktop, where its side menu sits */
   --spacing-header: 4rem; /* site header height: -mt-header pt-header runs a page background under it */
   --spacing-nav: 24px; /* between header links: name, Lab, About */
   --spacing-breadcrumb: 8px; /* either side of the header breadcrumb slash */

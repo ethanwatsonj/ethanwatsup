@@ -1,9 +1,31 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import { useActiveSection } from "@/components/use-active-section";
 
 export type NavLink = { label: string; href: string };
 
+/** How far down the page, in px, the menu fades in. The site header is gone by then. */
+const SHOW_AFTER = 100;
+
+function useScrolledPast(distance: number) {
+  const [past, setPast] = useState(false);
+
+  useEffect(() => {
+    const update = () => setPast(window.scrollY > distance);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [distance]);
+
+  return past;
+}
+
+/**
+ * The side menu. It stays in the empty space right of the case study's column,
+ * so the column keeps its width and stays centered on the page.
+ */
 export function StickyNav({
   items,
   label = "Case study sections",
@@ -12,11 +34,14 @@ export function StickyNav({
   label?: string;
 }) {
   const active = useActiveSection(items);
+  const shown = useScrolledPast(SHOW_AFTER);
 
   return (
     <nav
       aria-label={label}
-      className="sticky top-20 hidden w-[140px] shrink-0 flex-col items-start gap-2 desktop:flex"
+      className={`fixed left-[calc(50%+min(var(--container-study)/2,50%-var(--spacing-rail)))] top-24 z-10 hidden flex-col items-start gap-2 pl-[clamp(36px,var(--spacing-rail)-144px,120px)] transition-[opacity,visibility] duration-300 desktop:flex ${
+        shown ? "visible opacity-100" : "invisible opacity-0"
+      }`}
     >
       {items.map((item) => (
         <a
