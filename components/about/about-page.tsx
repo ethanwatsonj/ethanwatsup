@@ -2,7 +2,6 @@ import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
 import type { ReactNode } from "react";
 
-import { PixelFriend } from "@/components/about/pixel-friend";
 import { SiteFooter } from "@/components/site-footer";
 import AboutContent from "@/content/about.mdx";
 
@@ -179,17 +178,6 @@ function Photo({
   );
 }
 
-function Contact({ children }: { children: ReactNode }) {
-  return (
-    <section className="flex w-full flex-col items-start gap-8 rounded-sm border border-border bg-background p-6 tablet:p-6 desktop:flex-row desktop:items-center desktop:gap-16 desktop:p-10">
-      <PixelFriend />
-      <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
-        {children}
-      </div>
-    </section>
-  );
-}
-
 const components: MDXComponents = {
   h1: ({ children }) => (
     <h1 className="w-full font-sans text-title text-foreground">{children}</h1>
@@ -204,21 +192,6 @@ const components: MDXComponents = {
     <>
       *<strong className="font-semibold">{children}</strong>*
     </>
-  ),
-  ul: ({ children }) => (
-    <div className="flex w-full flex-wrap items-start gap-6">{children}</div>
-  ),
-  li: ({ children }) => <>{children}</>,
-  a: ({ href, children }) => (
-    <a
-      href={href}
-      {...(href?.startsWith("http")
-        ? { target: "_blank", rel: "noreferrer" }
-        : {})}
-      className="font-mono text-caption text-muted-foreground transition-colors hover:text-foreground"
-    >
-      {children}
-    </a>
   ),
   Intro,
   Section,
@@ -246,7 +219,6 @@ const components: MDXComponents = {
   ),
   Photos,
   Photo,
-  Contact,
 };
 
 export function AboutPage() {
