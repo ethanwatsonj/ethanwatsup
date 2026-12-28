@@ -229,11 +229,25 @@ export function Compare({ children }: { children: ReactNode }) {
   );
 }
 
+/** The Twemoji star from the Framer site. */
+function Star() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      className="size-4 shrink-0 fill-star"
+    >
+      <path d="M 12.37 15.307 C 12.18 15.307 11.991 15.248 11.828 15.132 L 8 12.387 L 4.172 15.132 C 3.847 15.366 3.408 15.365 3.084 15.128 C 2.76 14.893 2.623 14.477 2.745 14.096 L 4.172 9.488 L 0.379 6.814 C 0.056 6.576 -0.078 6.159 0.045 5.778 C 0.17 5.397 0.523 5.139 0.923 5.136 L 5.622 5.129 L 7.118 0.636 C 7.245 0.256 7.6 0 8 0 C 8.401 0 8.756 0.256 8.882 0.636 L 10.353 5.129 L 15.076 5.136 C 15.476 5.139 15.831 5.397 15.954 5.778 C 16.078 6.16 15.944 6.577 15.621 6.814 L 11.827 9.488 L 13.255 14.096 C 13.377 14.477 13.24 14.893 12.916 15.128 C 12.758 15.244 12.567 15.307 12.37 15.307 Z" />
+    </svg>
+  );
+}
+
 /** An image or video with a title and text under it. */
 export function Option({
   src,
   title,
   muted = false,
+  star = false,
   crop = false,
   phone = false,
   children,
@@ -242,6 +256,8 @@ export function Option({
   title: string;
   /** Greys the title, for the option that wasn't picked. */
   muted?: boolean;
+  /** Puts a star after the title, for the option that was picked. */
+  star?: boolean;
   /** Trims the image to match the one beside it. */
   crop?: boolean;
   /** For phone recordings. */
@@ -269,9 +285,10 @@ export function Option({
       {media}
       <figcaption className="flex flex-col gap-tight">
         <p
-          className={`font-sans text-label ${muted ? "text-neutral-700" : "text-foreground"}`}
+          className={`flex items-center gap-2.5 font-sans text-label ${muted ? "text-neutral-700" : "text-foreground"}`}
         >
           {title}
+          {star ? <Star /> : null}
         </p>
         <div className={`${prose} ${inBlock}`}>{children}</div>
       </figcaption>

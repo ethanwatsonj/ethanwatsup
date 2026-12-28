@@ -117,6 +117,7 @@
   --color-cyan: #0dcbed; /* token-9b820b53 */
   --color-teal: #078ea6; /* token-8ad6803c */
   --color-green: #5ec46a; /* token-d696ff01 */
+  --color-star: #ffac33; /* Twemoji star beside the option that was picked */
   --color-navy: #063a99; /* token-661aadd3 */
 
   /* Quote cards: background + matching text. Amber's background is yellow-100. */
