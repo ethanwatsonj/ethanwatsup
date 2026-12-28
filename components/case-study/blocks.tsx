@@ -325,6 +325,28 @@ export function Figure({
   );
 }
 
+/** An image with a centered quote below it, in a light grey card. */
+export function QuoteCard({
+  src,
+  alt,
+  children,
+}: {
+  src: string;
+  alt: string;
+  children: ReactNode;
+}) {
+  return (
+    <figure className="flex w-full flex-col items-center gap-4 rounded-media border border-border bg-card p-4">
+      <CaseImage src={src} alt={alt} />
+      <figcaption
+        className={`max-w-measure py-2 text-center [&>p]:text-balance ${prose} ${inBlock}`}
+      >
+        {children}
+      </figcaption>
+    </figure>
+  );
+}
+
 /** Images close together in two columns. A wide one takes a whole row. */
 export function Gallery({ children }: { children: ReactNode }) {
   return (
