@@ -96,12 +96,19 @@ function Month({
   );
 }
 
-function Framed({ label, children }: { label: string; children: ReactNode }) {
+/** One card holding an After and a Before, each with its label below. */
+function BeforeAfter({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex w-full flex-col gap-6 rounded-media border border-border bg-card p-3">
+      {children}
+    </div>
+  );
+}
+
+function Labeled({ label, children }: { label: string; children: ReactNode }) {
   return (
     <figure className="flex min-w-0 flex-col gap-2">
-      <div className="flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-media border border-border bg-muted p-3">
-        {children}
-      </div>
+      {children}
       <figcaption className={bodyLabel}>{label}</figcaption>
     </figure>
   );
@@ -109,23 +116,23 @@ function Framed({ label, children }: { label: string; children: ReactNode }) {
 
 function After({ src }: { src: string }) {
   return (
-    <Framed label="After">
+    <Labeled label="After">
       <CaseVideo src={src} />
-    </Framed>
+    </Labeled>
   );
 }
 
 async function Before({ src, alt }: { src: string; alt: string }) {
   return (
-    <Framed label="Before">
+    <Labeled label="Before">
       <Image
         src={src}
         alt={alt}
         {...(await imageSize(src))}
-        className="h-auto w-full"
+        className="h-auto w-full rounded-media"
         sizes="(min-width: 1000px) 900px, calc(100vw - 32px)"
       />
-    </Framed>
+    </Labeled>
   );
 }
 
@@ -178,6 +185,7 @@ const components: MDXComponents = {
   Feature,
   Changelog,
   Month,
+  BeforeAfter,
   After,
   Before,
   PhoneCard,
