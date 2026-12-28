@@ -1,12 +1,15 @@
 import type { MDXContent } from "mdx/types";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import type { ReactNode } from "react";
 
 import { LabWriteUp } from "@/components/case-study/layout";
 import { labWriteUpComponents } from "@/components/case-study/mdx";
 import { LabItemPage } from "@/components/lab/lab-item-page";
 import { MusicPlayer } from "@/components/lab/music-player";
+import { GrabbitMobileHero } from "@/components/lab/phone-screens";
 import Faire from "@/content/lab/faire.mdx";
+import GrabbitMobile from "@/content/lab/grabbit-mobile.mdx";
 import PaperPeople from "@/content/lab/paper-people.mdx";
 import Pmel from "@/content/lab/pmel.mdx";
 import MyPlan from "@/content/lab/usaid-myplan.mdx";
@@ -18,9 +21,16 @@ import {
 /** Lab items with a longer write-up under their image. */
 const writeUps: Record<string, MDXContent | undefined> = {
   faire: Faire,
+  "grabbit-mobile": GrabbitMobile,
   "paper-people": PaperPeople,
   pmel: Pmel,
   "usaid-myplan": MyPlan,
+};
+
+/** Lab items that show something of their own in place of an image or video. */
+const media: Record<string, ReactNode | undefined> = {
+  "grabbit-mobile": <GrabbitMobileHero />,
+  music: <MusicPlayer />,
 };
 
 export function generateStaticParams() {
@@ -61,7 +71,7 @@ export default async function LabItem({
   return (
     <LabItemPage
       item={item}
-      media={item.id === "music" ? <MusicPlayer /> : undefined}
+      media={media[item.id]}
     >
       {WriteUp ? (
         <LabWriteUp>

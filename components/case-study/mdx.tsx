@@ -17,6 +17,12 @@ import {
   Film,
   PhoneVideo,
 } from "@/components/case-study/media";
+import {
+  Drawing,
+  Handoff,
+  Screen,
+  Screens,
+} from "@/components/lab/phone-screens";
 
 const prose =
   "w-full max-w-measure font-sans text-body font-normal text-pretty text-prose-foreground";
@@ -70,4 +76,8 @@ export const caseStudyComponents: MDXComponents = {
 export const labWriteUpComponents: MDXComponents = {
   ...caseStudyComponents,
   strong: ({ children }) => <strong>{children}</strong>,
+  Drawing,
+  Handoff,
+  Screen,
+  Screens,
 };

@@ -80,6 +80,15 @@ export const labItems: LabItem[] = [
     repoHref: "https://github.com/ethanwatsonj/up-lifting",
   },
   {
+    id: "grabbit-mobile",
+    title: "Grabbit Mobile",
+    body: "An iPhone app for designers and builders to quickly view, tidy, and mark up screenshots.",
+    image: "/lab/grabbit-mobile/card.jpg",
+    imageAlt: "Grabbit’s library on an iPhone, in front of a blue pixel bunny",
+    imageWidth: 1440,
+    imageHeight: 960,
+  },
+  {
     id: "excitement-generator",
     title: "Introducing new badges and new onboarding",
     videos: [

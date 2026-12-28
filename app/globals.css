@@ -129,6 +129,7 @@
   /* Backdrops matched to the footage or images they sit with */
   --color-backdrop-blue: #f2f6fd; /* same as the Assignment Manager boards */
   --color-backdrop-mint: #f3f9f8;
+  --color-backdrop-sky: #8eccfa; /* Grabbit's blue */
   --color-backdrop-light: #ffffff; /* same as the light file-suggestion recording */
 
   /* ——— Typography (Google Fonts via next/font) ——— */
