@@ -403,6 +403,44 @@ export async function MediaCard({
   );
 }
 
+/** Two phone screens side by side on a subtle teal card, in PhoneShots. */
+export function PhonePair({ children }: { children: ReactNode }) {
+  return (
+    <div className="grid w-full grid-cols-[repeat(2,minmax(0,300px))] justify-center gap-4 rounded-media border border-border bg-backdrop-mint p-4 tablet:gap-12 tablet:p-8">
+      {children}
+    </div>
+  );
+}
+
+/** A cut-out phone. Text inside becomes a small centered caption, like MediaCard's. */
+export async function PhoneShot({
+  src,
+  alt,
+  screen = false,
+  children,
+}: {
+  src: string;
+  alt: string;
+  /** For a bare screen with no phone around it. */
+  screen?: boolean;
+  children?: ReactNode;
+}) {
+  return (
+    <figure className="flex min-w-0 flex-col gap-2 tablet:gap-4">
+      <Image
+        src={src}
+        alt={alt}
+        {...(await imageSize(src))}
+        className={`h-auto w-full ${screen ? "mx-auto max-w-[272px] rounded-md border border-border shadow-md tablet:rounded-2xl" : ""}`}
+        sizes="(min-width: 700px) 300px, 50vw"
+      />
+      {children ? (
+        <figcaption className={cardCaption}>{children}</figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
 /** Titled videos in a grey tray. */
 export function Demos({ children }: { children: ReactNode }) {
   return (
