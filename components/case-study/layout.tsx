@@ -10,7 +10,7 @@ import { SiteFooter } from "@/components/site-footer";
  * and a new heading or section starts further down.
  */
 const flow =
-  "flex flex-col [&>*+*]:mt-visual [&>h2+h3]:mt-visual [&>h2+p]:mt-tight [&>h3+p]:mt-tight [&>p+p]:mt-4 [&>p+ul]:mt-4 [&>ul+p]:mt-4 [&>*+section]:mt-section [&>*+[data-eyebrow]]:mt-section [&>[data-eyebrow]+h2]:mt-tight [&>[data-eyebrow]+p]:mt-tight";
+  "flex flex-col [&>*+*]:mt-visual [&>h2+h3]:mt-visual [&>h2+p]:mt-tight [&>h2+ul]:mt-tight [&>ul>li+li]:mt-tight [&>h3+p]:mt-tight [&>p+p]:mt-4 [&>p+ul]:mt-4 [&>ul+p]:mt-4 [&>*+section]:mt-section [&>*+[data-eyebrow]]:mt-section [&>[data-eyebrow]+h2]:mt-tight [&>[data-eyebrow]+p]:mt-tight";
 const sectionFlow = `${flow} [&>*+h2]:mt-section [&>*+h3]:mt-group`;
 
 /** Page background, column and footer around a case study's MDX. */
