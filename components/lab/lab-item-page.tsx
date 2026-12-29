@@ -64,11 +64,13 @@ function DetailVideo({
 /** Phone recordings stop growing at 65% of the screen height, so all of the video is in view. */
 function MediaFrame({
   phoneRatio,
+  maxWidth,
   className = "bg-muted",
   backgroundColor,
   children,
 }: {
   phoneRatio?: number;
+  maxWidth?: number;
   className?: string;
   backgroundColor?: string;
   children: ReactNode;
@@ -81,6 +83,7 @@ function MediaFrame({
       style={
         {
           backgroundColor,
+          maxWidth,
           "--phone-video-width": phoneRatio
             ? `calc(65svh * ${phoneRatio})`
             : undefined,
@@ -187,7 +190,10 @@ function DetailMedia({ item }: { item: LabItem }) {
 
   if (item.video) {
     return (
-      <MediaFrame phoneRatio={item.phoneVideoRatio}>
+      <MediaFrame
+        phoneRatio={item.phoneVideoRatio}
+        maxWidth={item.videoMaxWidth}
+      >
         <DetailVideo
           src={item.video}
           poster={item.poster}

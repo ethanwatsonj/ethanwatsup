@@ -26,6 +26,8 @@ export type LabItem = {
   cardImage?: string;
   /** Width divided by height. Set it for phone recordings, so the whole video fits on a desktop screen. */
   phoneVideoRatio?: number;
+  /** Widest the video gets on the item's own page, in pixels. Set it when the file is too small to fill the column. */
+  videoMaxWidth?: number;
   /** Shown under the other media on the item's own page, not on the Lab grid. */
   pageVideo?: string;
   pageVideoPoster?: string;
@@ -310,6 +312,7 @@ export const labItems: LabItem[] = [
     title: "SR-DDRC",
     body: "I designed the website and identity for the Southern Regional Drug Data Research Center, including this animated map.",
     video: "/framer/xaEDzBR7S0Hci8ERbsPqIV7kgP8.mp4",
+    videoMaxWidth: 900,
     siteHref: "https://srddrc.com/home",
     pageImages: [
       {
