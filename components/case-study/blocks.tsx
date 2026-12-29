@@ -163,7 +163,7 @@ export function Card({
   );
 }
 
-/** Colored cards in a row of three. */
+/** Cards in a row of three. */
 export function Insights({ children }: { children: ReactNode }) {
   return (
     <div className="grid w-full grid-cols-1 gap-2 tablet:grid-cols-3">
@@ -198,22 +198,11 @@ export function Insight({
   );
 }
 
-const quoteColors = {
-  green: "bg-quote-green text-quote-green-foreground",
-  teal: "bg-quote-teal text-quote-teal-foreground",
-  yellow: "bg-yellow-100 text-quote-amber-foreground",
-};
-
-export function Quote({
-  color,
-  children,
-}: {
-  color: keyof typeof quoteColors;
-  children: ReactNode;
-}) {
+/** Something an instructor said, in the same grey as Card and QuoteCard. */
+export function Quote({ children }: { children: ReactNode }) {
   return (
     <blockquote
-      className={`rounded-sm p-4 text-body ${inBlock} [&>p]:text-inherit ${quoteColors[color]}`}
+      className={`rounded-sm border border-border bg-card p-4 text-body text-prose-foreground ${inBlock} [&>p]:text-inherit`}
     >
       {children}
     </blockquote>

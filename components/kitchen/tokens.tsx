@@ -21,7 +21,7 @@ const row =
   "grid items-center gap-x-4 gap-y-2 border-b border-border py-3 font-mono text-caption";
 const quiet = "text-subtle-foreground";
 
-/** `--color-quote-teal` is `quote-teal` in a class name. */
+/** `--color-backdrop-blue` is `backdrop-blue` in a class name. */
 const className = (token: Token) =>
   token.name.replace(/^--(color|text|radius|container|spacing|breakpoint)?-?/, "");
 

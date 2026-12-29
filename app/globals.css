@@ -120,13 +120,6 @@
   --color-star: #ffac33; /* Twemoji star beside the option that was picked */
   --color-navy: #063a99; /* token-661aadd3 */
 
-  /* Quote cards: background + matching text. Amber's background is yellow-100. */
-  --color-quote-green: #dcffd1;
-  --color-quote-green-foreground: #1d7500;
-  --color-quote-teal: #cffcf6;
-  --color-quote-teal-foreground: #00806f;
-  --color-quote-amber-foreground: #a66c00;
-
   /* Backdrops matched to the footage or images they sit with */
   --color-backdrop-blue: #f2f6fd; /* same as the Assignment Manager boards */
   --color-backdrop-mint: #f3f9f8;
