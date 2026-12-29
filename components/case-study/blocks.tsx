@@ -176,7 +176,7 @@ export function Insight({
   alert = false,
   children,
 }: {
-  title: string;
+  title?: string;
   /** Orange, for the finding that went against the design. */
   alert?: boolean;
   children: ReactNode;
@@ -187,7 +187,7 @@ export function Insight({
         alert ? "bg-orange-600 text-neutral-50" : "bg-backdrop-blue text-foreground"
       }`}
     >
-      <p className="text-label">{title}</p>
+      {title ? <p className="text-label">{title}</p> : null}
       <div
         className={`text-body text-pretty ${inBlock} [&>p]:text-inherit ${alert ? "" : "text-prose-foreground"}`}
       >
