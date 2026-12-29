@@ -151,6 +151,15 @@ const photoShapes = {
     "aspect-[1022/493] tablet:col-span-3 tablet:aspect-[3/1] desktop:col-span-3 desktop:aspect-auto desktop:min-h-0 desktop:self-stretch",
 };
 
+/** How wide each shape is on screen, so the browser fetches a sharp enough file. */
+const photoSizes = {
+  square:
+    "(min-width: 1000px) 220px, (min-width: 810px) 30vw, calc(100vw - 32px)",
+  wide: "(min-width: 1000px) 460px, (min-width: 810px) 62vw, calc(100vw - 32px)",
+  panorama:
+    "(min-width: 1000px) 700px, (min-width: 810px) 94vw, calc(100vw - 32px)",
+};
+
 function Photo({
   src,
   alt,
@@ -169,7 +178,7 @@ function Photo({
       alt={alt}
       className={`h-auto w-full ${photoShapes[shape]}`}
       focus={focus}
-      sizes="(min-width: 1000px) 220px, (min-width: 810px) 30vw, calc(100vw - 32px)"
+      sizes={photoSizes[shape]}
     />
   );
 }
