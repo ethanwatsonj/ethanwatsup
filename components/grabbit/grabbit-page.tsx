@@ -160,19 +160,6 @@ function PhoneCard({ video, children }: { video: string; children: ReactNode }) 
   );
 }
 
-function SideBySide({ image, video }: { image: string; video: string }) {
-  return (
-    <div className="grid w-full grid-cols-3 gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
-      <div className="col-span-2">
-        <CaseImage src={image} />
-      </div>
-      <div className="col-span-1">
-        <CaseVideo src={video} />
-      </div>
-    </div>
-  );
-}
-
 const components: MDXComponents = {
   h1: ({ children }) => (
     <h1 className="w-full font-sans text-title text-foreground">{children}</h1>
@@ -195,7 +182,6 @@ const components: MDXComponents = {
   After,
   Before,
   PhoneCard,
-  SideBySide,
   Video: ({ src }: { src: string }) => <CaseVideo src={src} />,
 };
 
