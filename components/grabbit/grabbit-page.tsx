@@ -96,7 +96,7 @@ function Month({
   );
 }
 
-/** One card holding an After and a Before, each with its label below. */
+/** One card holding a Before and an After, each with its label above. */
 function BeforeAfter({ children }: { children: ReactNode }) {
   return (
     <div className="flex w-full flex-col gap-6 rounded-media border border-border bg-card p-3">
@@ -113,8 +113,8 @@ function BorderedVideo({ src }: { src: string }) {
 function Labeled({ label, children }: { label: string; children: ReactNode }) {
   return (
     <figure className="flex min-w-0 flex-col gap-2">
-      {children}
       <figcaption className={bodyLabel}>{label}</figcaption>
+      {children}
     </figure>
   );
 }
