@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { LoopingVideo } from "@/components/looping-video";
 import type { WorkItem } from "@/lib/site-data";
 
 const heading =
@@ -21,14 +22,9 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
             style={{ aspectRatio: "1.57143 / 1" }}
           >
             {item.video ? (
-              <video
+              <LoopingVideo
                 className="absolute inset-0 h-full w-full object-cover"
                 src={item.video}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
                 aria-hidden
               />
             ) : (

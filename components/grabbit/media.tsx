@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { LoopingVideo } from "@/components/looping-video";
 import { imageSize } from "@/lib/image-size";
 
 type MediaProps = {
@@ -39,14 +40,9 @@ export function CaseVideo({
 }: MediaProps) {
   return (
     <div className={`w-full overflow-hidden ${rounded} ${className}`}>
-      <video
+      <LoopingVideo
         src={src}
         className={objectCover ? "size-full object-cover" : "h-auto w-full"}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
       />
     </div>
   );

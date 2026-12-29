@@ -7,6 +7,7 @@ import {
   CaseVideo,
   PhoneVideo,
 } from "@/components/case-study/media";
+import { LoopingVideo } from "@/components/looping-video";
 import { imageSize } from "@/lib/image-size";
 
 /*
@@ -382,16 +383,7 @@ export async function MediaCard({
     <figure className="grid gap-4 rounded-media border border-border bg-card p-4 tablet:row-span-2 tablet:grid-rows-subgrid">
       <div className="min-h-0 overflow-hidden rounded-media border border-border">
         {isVideo(src) ? (
-          <video
-            src={src}
-            className={media}
-            aria-label={alt}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          />
+          <LoopingVideo src={src} className={media} aria-label={alt} />
         ) : (
           <Image
             src={src}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
+import { LoopingVideo } from "@/components/looping-video";
 import { imageSize } from "@/lib/image-size";
 
 /*
@@ -35,17 +36,11 @@ async function Phone({
       style={{ aspectRatio: `${size.width} / ${size.height}` }}
     >
       {isVideo(src) ? (
-        <video
+        <LoopingVideo
           src={src}
-          poster={still}
           aria-label={alt}
           // Runs 1px past the frame, where browsers can draw a dark line along a video's edge.
           className="absolute -inset-px h-[calc(100%+2px)] w-[calc(100%+2px)] max-w-none object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
         />
       ) : (
         <Image

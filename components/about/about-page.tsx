@@ -2,6 +2,7 @@ import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
 import type { ReactNode } from "react";
 
+import { LoopingVideo } from "@/components/looping-video";
 import { SiteFooter } from "@/components/site-footer";
 import AboutContent from "@/content/about.mdx";
 
@@ -56,7 +57,7 @@ function MediaVideo({
 }) {
   return (
     <div className={`relative ${mediaBorder} ${className}`}>
-      <video
+      <LoopingVideo
         src={src}
         className="absolute object-cover"
         style={{
@@ -65,11 +66,6 @@ function MediaVideo({
           left: `-${featuredVideoOffset}%`,
           top: `-${featuredVideoOffset}%`,
         }}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
       />
     </div>
   );

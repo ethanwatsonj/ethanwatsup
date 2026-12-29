@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { LoopingVideo } from "@/components/looping-video";
 import { imageSize } from "@/lib/image-size";
 
 const frame = "overflow-hidden rounded-media border border-border";
@@ -44,15 +45,7 @@ export async function CaseImage({
 export function CaseVideo({ src }: { src: string }) {
   return (
     <div className={`w-full ${frame}`}>
-      <video
-        src={src}
-        className="h-auto w-full"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-      />
+      <LoopingVideo src={src} className="h-auto w-full" />
     </div>
   );
 }
@@ -73,16 +66,11 @@ export function PhoneVideo({
           : "mx-auto max-w-narrow"
       }`}
     >
-      <video
+      <LoopingVideo
         src={src}
         className={
           framed ? "h-full w-auto max-w-full" : "h-auto w-full max-w-narrow"
         }
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
       />
     </div>
   );

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
+import { LoopingVideo } from "@/components/looping-video";
 import { TextLink } from "@/components/text-link";
 import { labItemImages, type LabItem, type LabSection } from "@/lib/lab-data";
 
@@ -29,12 +30,20 @@ function DetailVideo({
 
   useEffect(() => {
     const video = ref.current;
-    if (!video) return;
-    if (autoPlay) void video.play().catch(() => {});
-    return () => {
-      video.pause();
-    };
-  }, [src, autoPlay]);
+    return () => video?.pause();
+  }, [src]);
+
+  if (autoPlay) {
+    return (
+      <LoopingVideo
+        src={src}
+        poster={poster}
+        className={className}
+        style={style}
+        controls={controls}
+      />
+    );
+  }
 
   return (
     <video
@@ -43,7 +52,6 @@ function DetailVideo({
       poster={poster}
       className={className}
       style={style}
-      autoPlay={autoPlay}
       muted
       loop
       playsInline

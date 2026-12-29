@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
 
+import { LoopingVideo } from "@/components/looping-video";
 import {
   labItemHref,
   labItemImages,
@@ -21,20 +21,8 @@ function PreviewVideo({
   /** Runs 1px past the card, where browsers can draw a dark line along a video's edge. */
   bleed?: boolean;
 }) {
-  const ref = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
-    void video.play().catch(() => {});
-    return () => {
-      video.pause();
-    };
-  }, [src]);
-
   return (
-    <video
-      ref={ref}
+    <LoopingVideo
       src={src}
       className={`pointer-events-none absolute ${
         bleed
@@ -43,11 +31,6 @@ function PreviewVideo({
       } ${
         fit === "contain" ? "object-contain p-3 tablet:p-4" : "object-cover"
       }`}
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
       aria-hidden
     />
   );
