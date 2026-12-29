@@ -28,7 +28,16 @@ SIMnet is McGraw Hill's platform for learning technology like Excel and AI, and 
 
 ## Instructors hit two walls: finding features and using them
 
-All specialists I talked to mentioned instructors often **need help** with features available to them, so I tasked instructors (n=10) to find which they struggled on most.
+When I gave instructors (n=10) tasks to complete, they'd discover one workspace and assume that's all there is, not knowing other features lived in Snapshot, Edit/Assign, or Organize. Even in the right workspace, they'd get stuck using its features.
+
+<NarrowWide>
+  <MediaCard src="/assignment-manager/old-product-menu-close.png" alt="The old product's Actions menu, open on a course, with Snapshot, Edit/Assign and Organize highlighted among 13 options">
+    Workspaces hidden in long menus
+  </MediaCard>
+  <MediaCard src="/assignment-manager/old-product-using.mp4" alt="Bulk editing, then reordering an assignment, in the old product">
+    Current bulk-edit and organize rely on unclear steps
+  </MediaCard>
+</NarrowWide>
 
 <Metrics>
   <Metric>Requested in every 4 out of 10 support tickets</Metric>
@@ -38,28 +47,13 @@ All specialists I talked to mentioned instructors often **need help** with featu
 
 ## Instructors like Pam resorted to tedious workarounds
 
-From the instructors I talked to, I was shocked when even after navigating to the right space, one resorted to editing one at a time just to get things done.
+Even after navigating to the right workspace, some would still resort to editing one at a time just to get things done.
 
 <QuoteCard src="/assignment-manager/pam-interview.png" alt="Pam editing an assignment's dates in the Course Organizer during an interview">
   “I usually start with week one first, then go down. My way of thinking takes a lot more time...”
 </QuoteCard>
 
-## How might we help instructors find and use assignment management features on their own?
-
-<Journey>
-  <Moment>Discovers one workspace, assumes that's all there is</Moment>
-  <Moment>Hits a task it can't do, *unsure where else to look*</Moment>
-  <Split>
-    <Path>
-      <Moment alert>Calls support for a feature they can't find</Moment>
-    </Path>
-    <Path>
-      <Moment>Eventually navigates to the right workspace</Moment>
-      <Moment>Still can't complete task, *actions are buried and unexpected*</Moment>
-      <Moment alert>Calls support for a feature they can't figure out</Moment>
-    </Path>
-  </Split>
-</Journey>
+How might we help instructors find and use assignment management features on their own?
 
 </Section>
 
@@ -69,7 +63,7 @@ From the instructors I talked to, I was shocked when even after navigating to th
 
 I unified everything into a tree grid – folders always visible, with every action reachable without switching spaces.
 
-<Image src="/assignment-manager/one-workspace.png" alt="Unified assignment workspace tree grid" />
+<Image src="/assignment-manager/one-workspace-no-organize.png" alt="Unified assignment workspace tree grid" />
 
 <Demos>
   <Demo title="Bulk Actions" src="/assignment-manager/demo-bulk-actions.mp4" />
@@ -96,9 +90,9 @@ Instructors expect drag to reorder, so I used checkboxes for bulk-editing instea
 
 <Image src="/assignment-manager/reorder-table.png" alt="Assignment table with checkboxes for bulk actions, nested folders and drag handles for re-ordering" />
 
-## Nobody at the company could ship accessible drag-and-drop
+## At the company, we hadn't solved accessible drag-and-drop
 
-My PM and team couldn't agree on a solution because accessible references and pre-built grids all had gaps that made them fall short. Across the whole org, teams were cutting features from roadmaps and replacing drag interactions with single-click solutions.
+Teams, including mine, couldn't agree on a solution; accessible references and pre-built grids all had gaps that fell short. Across the org, teams were cutting features and replacing drag interactions with single-click solutions.
 
 <Image src="/assignment-manager/one-click-menus.png" alt="Accessible drag-and-drop reference gaps" />
 

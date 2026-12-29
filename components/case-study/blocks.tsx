@@ -7,6 +7,7 @@ import {
   CaseVideo,
   PhoneVideo,
 } from "@/components/case-study/media";
+import { imageSize } from "@/lib/image-size";
 
 /*
   The blocks a case study's MDX file can use between its paragraphs. Text can sit
@@ -325,6 +326,9 @@ export function Figure({
   );
 }
 
+/** The small centered caption inside QuoteCard and MediaCard. */
+const cardCaption = `text-center font-sans text-caption text-subtle-foreground [&>p]:text-caption [&>p]:text-balance [&>p]:text-subtle-foreground ${inBlock}`;
+
 /** An image with a centered quote below it, in a light grey card. */
 export function QuoteCard({
   src,
@@ -339,7 +343,7 @@ export function QuoteCard({
     <figure className="flex w-full flex-col items-center gap-4 rounded-media border border-border bg-card p-4">
       <CaseImage src={src} alt={alt} />
       <figcaption
-        className={`max-w-measure py-2 text-center [&>p]:text-balance ${prose} ${inBlock}`}
+        className={`max-w-measure ${cardCaption}`}
       >
         {children}
       </figcaption>
@@ -351,6 +355,59 @@ export function QuoteCard({
 export function Gallery({ children }: { children: ReactNode }) {
   return (
     <div className="grid w-full gap-4 tablet:grid-cols-2">{children}</div>
+  );
+}
+
+/** Two MediaCards side by side, the second twice as wide, with their captions lined up. They stack on phones. */
+export function NarrowWide({ children }: { children: ReactNode }) {
+  return (
+    <div className="grid w-full gap-4 tablet:grid-cols-[1fr_2fr] tablet:grid-rows-[auto_auto]">
+      {children}
+    </div>
+  );
+}
+
+/** An image or video with a small centered caption below it, in a light grey card like QuoteCard. */
+export async function MediaCard({
+  src,
+  alt = "",
+  children,
+}: {
+  src: string;
+  alt?: string;
+  children: ReactNode;
+}) {
+  const media = "block h-full w-full object-cover object-top";
+  return (
+    <figure className="grid gap-4 rounded-media border border-border bg-card p-4 tablet:row-span-2 tablet:grid-rows-subgrid">
+      <div className="min-h-0 overflow-hidden rounded-media border border-border">
+        {isVideo(src) ? (
+          <video
+            src={src}
+            className={media}
+            aria-label={alt}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          />
+        ) : (
+          <Image
+            src={src}
+            alt={alt}
+            {...(await imageSize(src))}
+            className={media}
+            sizes="(min-width: 810px) 320px, calc(100vw - 32px)"
+          />
+        )}
+      </div>
+      <figcaption
+        className={cardCaption}
+      >
+        {children}
+      </figcaption>
+    </figure>
   );
 }
 
