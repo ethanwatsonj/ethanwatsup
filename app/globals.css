@@ -14,7 +14,9 @@
   --foreground: #2b2b2b; /* headings and main text */
   --card: #fafafa;
   --card-foreground: #2b2b2b;
-  --secondary: #f2f2f2; /* grey buttons */
+  --primary: #2b2b2b; /* link buttons on case study and Lab pages */
+  --primary-foreground: #fafafa;
+  --secondary: #f2f2f2; /* small grey controls, like the music player's */
   --secondary-foreground: #2b2b2b;
   --muted: #f2f2f2; /* grey panels and the space behind media */
   --muted-foreground: #6e6e6e; /* small supporting text: header links, side menu, roles */
@@ -94,6 +96,8 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);

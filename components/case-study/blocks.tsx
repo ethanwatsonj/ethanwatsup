@@ -53,7 +53,7 @@ export function Button({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="relative inline-flex shrink-0 items-center justify-center rounded-sm bg-secondary px-4 py-2.5 font-sans text-label text-secondary-foreground transition-colors hover:bg-accent pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5"
+      className="relative inline-flex shrink-0 items-center justify-center rounded-sm bg-primary px-4 py-2.5 font-sans text-label text-primary-foreground transition-colors hover:bg-primary/85 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5"
     >
       {children}
     </a>
