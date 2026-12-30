@@ -1,6 +1,6 @@
 import type { MDXContent } from "mdx/types";
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { LabWriteUp } from "@/components/case-study/layout";
@@ -63,7 +63,7 @@ export default async function LabItem({
   const { slug } = await params;
   const item = getLabItem(slug);
 
-  if (!item) notFound();
+  if (!item) redirect("/lab");
   if (item.href) redirect(item.href);
 
   const WriteUp = writeUps[item.id];
