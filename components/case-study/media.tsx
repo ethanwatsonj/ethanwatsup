@@ -7,6 +7,7 @@ const frame = "overflow-hidden rounded-media border border-border";
 
 export async function CaseImage({
   src,
+  phoneSrc,
   alt = "",
   borderless = false,
   narrow = false,
@@ -15,6 +16,8 @@ export async function CaseImage({
   sizes = "(min-width: 1000px) 944px, (min-width: 810px) calc(100vw - 48px), calc(100vw - 32px)",
 }: {
   src: string;
+  /** A taller version to show on phones, for images too detailed to shrink. */
+  phoneSrc?: string;
   alt?: string;
   /** For images whose background already matches the page. */
   borderless?: boolean;
@@ -26,6 +29,23 @@ export async function CaseImage({
   preload?: boolean;
   sizes?: string;
 }) {
+  if (phoneSrc) {
+    return (
+      <>
+        <div className="hidden w-full tablet:block">
+          <CaseImage {...{ src, alt, borderless, narrow, wide, preload, sizes }} />
+        </div>
+        <div className="mx-auto w-full max-w-narrow tablet:hidden">
+          <CaseImage
+            {...{ alt, borderless, preload }}
+            src={phoneSrc}
+            sizes="(min-width: 512px) 480px, calc(100vw - 32px)"
+          />
+        </div>
+      </>
+    );
+  }
+
   return (
     <div
       className={`w-full ${borderless ? "" : frame} ${narrow ? "max-w-measure" : ""} ${wide ? "col-span-full" : ""}`}
