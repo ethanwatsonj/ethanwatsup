@@ -17,6 +17,7 @@ import {
   getLabItem,
   labPageItems,
 } from "@/lib/lab-data";
+import { defaultShareImage, shareMetadata } from "@/lib/share-metadata";
 
 /** Lab items with a longer write-up under their image. */
 const writeUps: Record<string, MDXContent | undefined> = {
@@ -49,10 +50,13 @@ export async function generateMetadata({
     return { title: "Lab — Ethan Watson" };
   }
 
-  return {
+  return shareMetadata({
     title: `${item.title} — Ethan Watson`,
     description: item.body ?? item.title,
-  };
+    ...(item.shareImage
+      ? { image: item.shareImage, imageAlt: item.imageAlt ?? item.title }
+      : defaultShareImage),
+  });
 }
 
 export default async function LabItem({

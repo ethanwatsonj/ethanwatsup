@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
 
+/** The "EW" preview, for pages without a picture of their own. */
+export const defaultShareImage = {
+  image: "/og/ew.jpg",
+  imageAlt: "Pixel drawing of a person jumping rope beside the letters EW",
+};
+
 type SharePage = {
   title: string;
   description: string;

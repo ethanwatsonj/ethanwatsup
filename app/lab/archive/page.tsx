@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
-
 import { LabGrid } from "@/components/lab/lab-grid";
 import { archiveItems, archiveMeta } from "@/lib/lab-data";
+import { defaultShareImage, shareMetadata } from "@/lib/share-metadata";
 
-export const metadata: Metadata = {
+export const metadata = shareMetadata({
   title: `${archiveMeta.title} — Ethan Watson`,
   description: "Older Lab projects.",
-};
+  ...defaultShareImage,
+});
 
 export default function Archive() {
   return (

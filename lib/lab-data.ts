@@ -31,6 +31,8 @@ export type LabItem = {
   cardVideo?: string;
   /** A 3:2 still for the Lab grid only. The item's own page keeps its other media. */
   cardImage?: string;
+  /** 1200×630 preview in public/og, shown when someone shares the page's link. */
+  shareImage?: string;
   /** Width divided by height. Set it for phone recordings, so the whole video fits on a desktop screen. */
   phoneVideoRatio?: number;
   /** Widest the video gets on the item's own page, in pixels. Set it when the file is too small to fill the column. */
@@ -90,6 +92,7 @@ export const labItems: LabItem[] = [
   {
     id: "grabbit-mobile",
     title: "Grabbit Mobile",
+    shareImage: "/og/lab-grabbit-mobile.jpg",
     body: "Grabbit's iOS companion",
     bodyLink: { text: "Grabbit's", href: "/grabbit" },
     image: "/lab/grabbit-mobile/card.jpg",
@@ -100,6 +103,7 @@ export const labItems: LabItem[] = [
   {
     id: "weight-up",
     title: "Weight Up",
+    shareImage: "/og/lab-weight-up.jpg",
     body: "Work out with a friend over Messages",
     image: "/lab/weight-up.png",
     imageAlt: "Weight Up iMessage screens showing a shared workout",
@@ -115,6 +119,7 @@ export const labItems: LabItem[] = [
   {
     id: "educational-videos",
     title: "Educational videos",
+    shareImage: "/og/lab-educational-videos.jpg",
     card: "text",
     sections: [
       {
@@ -151,6 +156,7 @@ export const labItems: LabItem[] = [
   {
     id: "usaid-myplan",
     title: "USAID MyPlan",
+    shareImage: "/og/lab-usaid-myplan.jpg",
     body: "Connecting employees to their organization's gender equality initiatives",
     image: "/framer/86s96dHaw2h14vyCiC7sfshn0Q.png",
     imageAlt: "USAID MyPlan Best Practices Framework on desktop and mobile",
@@ -160,6 +166,7 @@ export const labItems: LabItem[] = [
   {
     id: "kom",
     title: "Kom",
+    shareImage: "/og/lab-kom.jpg",
     body: "The browser centered around the people, interests, and passions you care about.",
     cardImage: "/lab/kom-card-garden.jpg",
     image: "/lab/kom.jpg",
@@ -172,6 +179,7 @@ export const labItems: LabItem[] = [
   {
     id: "faire",
     title: "Faire",
+    shareImage: "/og/lab-faire.jpg",
     body: "Remixing Workouts for Distance Runners",
     image: "/lab/faire/cover.png",
     imageAlt: "The Faire logo on a blue gradient, with the line A Running Calendar",
@@ -181,6 +189,7 @@ export const labItems: LabItem[] = [
   {
     id: "paper-people",
     title: "Paper People",
+    shareImage: "/og/lab-paper-people.jpg",
     body: "Making an Interactive Learning Experience and Identity About Experimental Typography",
     image: "/lab/paper-people/banner.png",
     imageAlt: "The Paper logo in colored blocks beside outlines of three typographic marks",
@@ -191,12 +200,14 @@ export const labItems: LabItem[] = [
   {
     id: "music",
     title: "I like to make music, too 🫢",
+    shareImage: "/og/lab-music.jpg",
     card: "text",
   },
   {
     id: "axis-admin",
     archived: true,
     title: "AXIS, the Admin Platform",
+    shareImage: "/og/lab-axis-admin.jpg",
     body: "Coming soon",
     video: "/framer/4UNX0r9MYKw0eEs89ycm0vN4b0.mp4",
   },
@@ -204,6 +215,7 @@ export const labItems: LabItem[] = [
     id: "artle",
     archived: true,
     title: "Artle",
+    shareImage: "/og/lab-artle.jpg",
     body: "Bite-size art history lessons. Designed the first concept of National Gallery of Art's Artle game.",
     video: "/lab/artle.mp4",
     cardVideo: "/lab/artle-card.mp4",
@@ -215,6 +227,7 @@ export const labItems: LabItem[] = [
     id: "pmel",
     archived: true,
     title: "Pacific Marine Environmental Laboratory",
+    shareImage: "/og/lab-pmel.jpg",
     body: "A refresh focused on how users view, navigate, and interact with PMEL.",
     image: "/framer/S64op2zh0pxlBnAktkQmwVADZLA.png",
     imageAlt: "Pacific Marine Environmental Laboratory homepage redesign",
@@ -225,6 +238,7 @@ export const labItems: LabItem[] = [
     id: "map-animation",
     archived: true,
     title: "SR-DDRC",
+    shareImage: "/og/lab-map-animation.jpg",
     body: "I designed the website and identity for the Southern Regional Drug Data Research Center, including this animated map.",
     video: "/framer/xaEDzBR7S0Hci8ERbsPqIV7kgP8.mp4",
     videoMaxWidth: 450,
@@ -254,6 +268,7 @@ export const labItems: LabItem[] = [
     id: "garmin-connect",
     archived: true,
     title: "Garmin Connect",
+    shareImage: "/og/lab-garmin-connect.jpg",
     body: "Re-thinking how an app I use daily could be more useful.",
     video: "/lab/garmin-connect-phone.mp4",
     videoCutout: {
@@ -306,6 +321,7 @@ export const labItems: LabItem[] = [
     id: "excitement-generator",
     archived: true,
     title: "Introducing new badges and new onboarding",
+    shareImage: "/og/lab-excitement-generator.jpg",
     videos: [
       "/lab/cred-anim-1.mp4",
       "/lab/cred-anim-2.mp4",
@@ -316,6 +332,7 @@ export const labItems: LabItem[] = [
     id: "safety-spotlight",
     archived: true,
     title: "Safety Spotlight",
+    shareImage: "/og/lab-safety-spotlight.jpg",
     body: "Providing parents with school security details",
     video: "/lab/safety-spotlight.mp4",
     cardVideo: "/lab/safety-spotlight-card.mp4",
@@ -326,6 +343,7 @@ export const labItems: LabItem[] = [
     id: "trackback",
     archived: true,
     title: "Trackback",
+    shareImage: "/og/lab-trackback.jpg",
     body: "Experiencing concerts, Protothon 2024",
     video: "/lab/trackback.mp4",
     cardVideo: "/lab/trackback-card.mp4",
@@ -336,6 +354,7 @@ export const labItems: LabItem[] = [
     id: "telehealth",
     archived: true,
     title: "Telehealth Appointments",
+    shareImage: "/og/lab-telehealth.jpg",
     body: "Connecting patients and providers through virtual appointments",
     video: "/lab/telehealth.mp4",
   },
@@ -343,6 +362,7 @@ export const labItems: LabItem[] = [
     id: "shorts-blocker",
     archived: true,
     title: "Shorts Blocker, a Safari iOS extension",
+    shareImage: "/og/lab-shorts-blocker.jpg",
     body: "I was watching WAY too many shorts and didn't want to mess with a bunch of 3 star rated apps with paywalls.",
     images: [
       "/lab/shorts-blocker-setup-full.png",
@@ -360,6 +380,7 @@ export const labItems: LabItem[] = [
     id: "suro",
     archived: true,
     title: "Suro",
+    shareImage: "/og/lab-suro.jpg",
     body: "A personal design system. Its colors come from Grabbit, and other projects can copy its components in.",
     image: "/lab/suro.jpg",
     imageAlt: "Suro design system page showing button, input and checkbox components",
@@ -372,6 +393,7 @@ export const labItems: LabItem[] = [
     id: "agenda-inbox",
     archived: true,
     title: "Agenda Inbox",
+    shareImage: "/og/lab-agenda-inbox.jpg",
     body: "Drag an invite onto your day to schedule it.",
     video: "/lab/agenda-inbox.mp4",
     poster: "/lab/agenda-inbox.jpg",
@@ -381,6 +403,7 @@ export const labItems: LabItem[] = [
     id: "waddle",
     archived: true,
     title: "Waddle",
+    shareImage: "/og/lab-waddle.jpg",
     body: "The Got2Go Google Maps Shared List is a lifesaver in NYC, so I built a wrapper that loads places dynamically (Shared Lists load 1000+ entries all at once).",
     video: "/lab/waddle.mp4",
     phoneVideoRatio: 2160 / 1440,
@@ -390,6 +413,7 @@ export const labItems: LabItem[] = [
     id: "habit-master",
     archived: true,
     title: "F3 Habit Master",
+    shareImage: "/og/lab-habit-master.jpg",
     body: "Track daily habits, month long goals, and compete with friends. This one felt particularly good. I introduced Claude to my dad and helped him put this together for him and his workout group. Using Claude, xCode, and Supabase",
     video: "/lab/habit-master.mp4",
     phoneVideoRatio: 2160 / 1440,
@@ -399,6 +423,7 @@ export const labItems: LabItem[] = [
     id: "calorie-tracker",
     archived: true,
     title: "Calorie Tracker",
+    shareImage: "/og/lab-calorie-tracker.jpg",
     body: "Log food by typing or by voice, and watch a daily ring fill up.",
     image: "/lab/calorie-tracker.jpg",
     imageAlt: "Calorie Tracker showing 1,370 of 1,900 calories and three meals",
@@ -410,6 +435,7 @@ export const labItems: LabItem[] = [
     id: "writer",
     archived: true,
     title: "Writer",
+    shareImage: "/og/lab-writer.jpg",
     body: "A notes app that rewrites a sentence or paragraph with Apple Intelligence.",
     image: "/lab/writer.jpg",
     imageAlt: "Writer showing a list of notes beside an open note",
@@ -421,6 +447,7 @@ export const labItems: LabItem[] = [
     id: "poised",
     archived: true,
     title: "Poised",
+    shareImage: "/og/lab-poised.jpg",
     body: "Import a video of a presentation and get AI-powered speaking feedback.",
     video: "/lab/mic-up.mp4",
     previewFit: "contain",
