@@ -8,7 +8,6 @@ import {
   labItemHref,
   labItemImages,
   type LabItem,
-  visibleLabItems,
 } from "@/lib/lab-data";
 
 function PreviewVideo({
@@ -121,10 +120,10 @@ function BlockPreview({ item }: { item: LabItem }) {
   return <TextPreview title={item.title} body={item.body} />;
 }
 
-export function LabGrid() {
+export function LabGrid({ items }: { items: readonly LabItem[] }) {
   return (
     <ul className="grid w-full grid-cols-1 gap-2 tablet:grid-cols-2 desktop:grid-cols-3">
-      {visibleLabItems.map((item) => {
+      {items.map((item) => {
         const hasMedia =
           item.card !== "text" &&
           Boolean(

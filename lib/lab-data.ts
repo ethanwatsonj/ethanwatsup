@@ -2,10 +2,17 @@ export const labMeta = {
   title: "Lab",
 } as const;
 
+export const archiveMeta = {
+  title: "Archive",
+  href: "/lab/archive",
+} as const;
+
 export type LabItem = {
   id: string;
   /** Set to true to take an unfinished item off the live site: no card, and its page is not found. It still shows on localhost. */
   hidden?: boolean;
+  /** Set to true to show the item on the Archive page instead of the Lab. Its own page keeps its address. */
+  archived?: boolean;
   title: string;
   body?: string;
   /** Turns these words of the body into a link on the item's own page. */
@@ -81,6 +88,16 @@ export type LabSection = {
 
 export const labItems: LabItem[] = [
   {
+    id: "grabbit-mobile",
+    title: "Grabbit Mobile",
+    body: "Grabbit's iOS companion",
+    bodyLink: { text: "Grabbit's", href: "/grabbit" },
+    image: "/lab/grabbit-mobile/card.jpg",
+    imageAlt: "Grabbit’s library on an iPhone, in front of a blue pixel bunny",
+    imageWidth: 1440,
+    imageHeight: 960,
+  },
+  {
     id: "weight-up",
     title: "Weight Up",
     body: "Work out with a friend over Messages",
@@ -94,34 +111,6 @@ export const labItems: LabItem[] = [
     phoneVideoRatio: 2160 / 1440,
     pageVideoPoster: "/lab/weight-up-phone.jpg",
     repoHref: "https://github.com/ethanwatsonj/up-lifting",
-  },
-  {
-    id: "grabbit-mobile",
-    title: "Grabbit Mobile",
-    body: "Grabbit's iOS companion",
-    bodyLink: { text: "Grabbit's", href: "/grabbit" },
-    image: "/lab/grabbit-mobile/card.jpg",
-    imageAlt: "Grabbit’s library on an iPhone, in front of a blue pixel bunny",
-    imageWidth: 1440,
-    imageHeight: 960,
-  },
-  {
-    id: "kom",
-    title: "Kom",
-    body: "The browser centered around the people, interests, and passions you care about.",
-    cardImage: "/lab/kom-card-garden.jpg",
-    image: "/lab/kom.jpg",
-    imageAlt: "Kom browser showing a board of saved links called My Communities",
-    imageWidth: 2400,
-    imageHeight: 1522,
-    siteHref: "https://kom-browser.vercel.app",
-    siteLabel: "View Demo",
-  },
-  {
-    id: "axis-admin",
-    title: "AXIS, the Admin Platform",
-    body: "Coming soon",
-    video: "/framer/4UNX0r9MYKw0eEs89ycm0vN4b0.mp4",
   },
   {
     id: "educational-videos",
@@ -149,15 +138,6 @@ export const labItems: LabItem[] = [
     ],
   },
   {
-    id: "excitement-generator",
-    title: "Introducing new badges and new onboarding",
-    videos: [
-      "/lab/cred-anim-1.mp4",
-      "/lab/cred-anim-2.mp4",
-      "/lab/cred-anim-3.mp4",
-    ],
-  },
-  {
     id: "knowt-streaks",
     title: "Knowt Streaks",
     body: "Motivating learners to maintain consistent study habits",
@@ -169,7 +149,110 @@ export const labItems: LabItem[] = [
     href: "/knowt-streaks",
   },
   {
+    id: "usaid-myplan",
+    title: "USAID MyPlan",
+    body: "Connecting employees to their organization's gender equality initiatives",
+    image: "/framer/86s96dHaw2h14vyCiC7sfshn0Q.png",
+    imageAlt: "USAID MyPlan Best Practices Framework on desktop and mobile",
+    imageWidth: 1920,
+    imageHeight: 1080,
+  },
+  {
+    id: "kom",
+    title: "Kom",
+    body: "The browser centered around the people, interests, and passions you care about.",
+    cardImage: "/lab/kom-card-garden.jpg",
+    image: "/lab/kom.jpg",
+    imageAlt: "Kom browser showing a board of saved links called My Communities",
+    imageWidth: 2400,
+    imageHeight: 1522,
+    siteHref: "https://kom-browser.vercel.app",
+    siteLabel: "View Demo",
+  },
+  {
+    id: "faire",
+    title: "Faire",
+    body: "Remixing Workouts for Distance Runners",
+    image: "/lab/faire/cover.png",
+    imageAlt: "The Faire logo on a blue gradient, with the line A Running Calendar",
+    imageWidth: 2880,
+    imageHeight: 1340,
+  },
+  {
+    id: "paper-people",
+    title: "Paper People",
+    body: "Making an Interactive Learning Experience and Identity About Experimental Typography",
+    image: "/lab/paper-people/banner.png",
+    imageAlt: "The Paper logo in colored blocks beside outlines of three typographic marks",
+    imageWidth: 2560,
+    imageHeight: 800,
+    cardImage: "/lab/paper-people/card-close-up.jpg",
+  },
+  {
+    id: "music",
+    title: "I like to make music, too 🫢",
+    card: "text",
+  },
+  {
+    id: "axis-admin",
+    archived: true,
+    title: "AXIS, the Admin Platform",
+    body: "Coming soon",
+    video: "/framer/4UNX0r9MYKw0eEs89ycm0vN4b0.mp4",
+  },
+  {
+    id: "artle",
+    archived: true,
+    title: "Artle",
+    body: "Bite-size art history lessons. Designed the first concept of National Gallery of Art's Artle game.",
+    video: "/lab/artle.mp4",
+    cardVideo: "/lab/artle-card.mp4",
+    phoneVideoRatio: 1374 / 1656,
+    previewBackground: "#f7f7f7",
+    siteHref: "https://www.nga.gov/artle/january-11-2026",
+  },
+  {
+    id: "pmel",
+    archived: true,
+    title: "Pacific Marine Environmental Laboratory",
+    body: "A refresh focused on how users view, navigate, and interact with PMEL.",
+    image: "/framer/S64op2zh0pxlBnAktkQmwVADZLA.png",
+    imageAlt: "Pacific Marine Environmental Laboratory homepage redesign",
+    imageWidth: 2880,
+    imageHeight: 2048,
+  },
+  {
+    id: "map-animation",
+    archived: true,
+    title: "SR-DDRC",
+    body: "I designed the website and identity for the Southern Regional Drug Data Research Center, including this animated map.",
+    video: "/framer/xaEDzBR7S0Hci8ERbsPqIV7kgP8.mp4",
+    videoMaxWidth: 450,
+    siteHref: "https://srddrc.com/home",
+    pageImages: [
+      {
+        src: "/lab/ddrc-home.jpg",
+        alt: "Drug Data Research Center home page with the logo, navigation, and map of southern states",
+        width: 2400,
+        height: 1798,
+      },
+      {
+        src: "/lab/ddrc-datasets.jpg",
+        alt: "Dataset Library page with filters and six dataset cards",
+        width: 2400,
+        height: 2000,
+      },
+      {
+        src: "/lab/ddrc-updates.jpg",
+        alt: "Home page sections showing research updates and the groups the center serves",
+        width: 2400,
+        height: 2445,
+      },
+    ],
+  },
+  {
     id: "garmin-connect",
+    archived: true,
     title: "Garmin Connect",
     body: "Re-thinking how an app I use daily could be more useful.",
     video: "/lab/garmin-connect-phone.mp4",
@@ -220,8 +303,45 @@ export const labItems: LabItem[] = [
     previewBackground: "#a0ac9e",
   },
   {
+    id: "excitement-generator",
+    archived: true,
+    title: "Introducing new badges and new onboarding",
+    videos: [
+      "/lab/cred-anim-1.mp4",
+      "/lab/cred-anim-2.mp4",
+      "/lab/cred-anim-3.mp4",
+    ],
+  },
+  {
+    id: "safety-spotlight",
+    archived: true,
+    title: "Safety Spotlight",
+    body: "Providing parents with school security details",
+    video: "/lab/safety-spotlight.mp4",
+    cardVideo: "/lab/safety-spotlight-card.mp4",
+    phoneVideoRatio: 1336 / 1748,
+    previewBackground: "#f6f8ff",
+  },
+  {
+    id: "trackback",
+    archived: true,
+    title: "Trackback",
+    body: "Experiencing concerts, Protothon 2024",
+    video: "/lab/trackback.mp4",
+    cardVideo: "/lab/trackback-card.mp4",
+    phoneVideoRatio: 1036 / 1730,
+    previewBackground: "#fafaff",
+  },
+  {
+    id: "telehealth",
+    archived: true,
+    title: "Telehealth Appointments",
+    body: "Connecting patients and providers through virtual appointments",
+    video: "/lab/telehealth.mp4",
+  },
+  {
     id: "shorts-blocker",
-    hidden: true,
+    archived: true,
     title: "Shorts Blocker, a Safari iOS extension",
     body: "I was watching WAY too many shorts and didn't want to mess with a bunch of 3 star rated apps with paywalls.",
     images: [
@@ -237,107 +357,8 @@ export const labItems: LabItem[] = [
     repoHref: "https://github.com/ethanwatsonj/shorts-blocker",
   },
   {
-    id: "usaid-myplan",
-    title: "USAID MyPlan",
-    body: "Connecting employees to their organization's gender equality initiatives",
-    image: "/framer/86s96dHaw2h14vyCiC7sfshn0Q.png",
-    imageAlt: "USAID MyPlan Best Practices Framework on desktop and mobile",
-    imageWidth: 1920,
-    imageHeight: 1080,
-  },
-  {
-    id: "pmel",
-    title: "Pacific Marine Environmental Laboratory",
-    body: "A refresh focused on how users view, navigate, and interact with PMEL.",
-    image: "/framer/S64op2zh0pxlBnAktkQmwVADZLA.png",
-    imageAlt: "Pacific Marine Environmental Laboratory homepage redesign",
-    imageWidth: 2880,
-    imageHeight: 2048,
-  },
-  {
-    id: "faire",
-    title: "Faire",
-    body: "Remixing Workouts for Distance Runners",
-    image: "/lab/faire/cover.png",
-    imageAlt: "The Faire logo on a blue gradient, with the line A Running Calendar",
-    imageWidth: 2880,
-    imageHeight: 1340,
-  },
-  {
-    id: "safety-spotlight",
-    title: "Safety Spotlight",
-    body: "Providing parents with school security details",
-    video: "/lab/safety-spotlight.mp4",
-    cardVideo: "/lab/safety-spotlight-card.mp4",
-    phoneVideoRatio: 1336 / 1748,
-    previewBackground: "#f6f8ff",
-  },
-  {
-    id: "trackback",
-    title: "Trackback",
-    body: "Experiencing concerts, Protothon 2024",
-    video: "/lab/trackback.mp4",
-    cardVideo: "/lab/trackback-card.mp4",
-    phoneVideoRatio: 1036 / 1730,
-    previewBackground: "#fafaff",
-  },
-  {
-    id: "telehealth",
-    title: "Telehealth Appointments",
-    body: "Connecting patients and providers through virtual appointments",
-    video: "/lab/telehealth.mp4",
-  },
-  {
-    id: "artle",
-    title: "Artle",
-    body: "Bite-size art history lessons. Designed the first concept of National Gallery of Art's Artle game.",
-    video: "/lab/artle.mp4",
-    cardVideo: "/lab/artle-card.mp4",
-    phoneVideoRatio: 1374 / 1656,
-    previewBackground: "#f7f7f7",
-    siteHref: "https://www.nga.gov/artle/january-11-2026",
-  },
-  {
-    id: "paper-people",
-    title: "Paper People",
-    body: "Making an Interactive Learning Experience and Identity About Experimental Typography",
-    image: "/lab/paper-people/banner.png",
-    imageAlt: "The Paper logo in colored blocks beside outlines of three typographic marks",
-    imageWidth: 2560,
-    imageHeight: 800,
-    cardImage: "/lab/paper-people/card-close-up.jpg",
-  },
-  {
-    id: "map-animation",
-    title: "SR-DDRC",
-    body: "I designed the website and identity for the Southern Regional Drug Data Research Center, including this animated map.",
-    video: "/framer/xaEDzBR7S0Hci8ERbsPqIV7kgP8.mp4",
-    videoMaxWidth: 450,
-    siteHref: "https://srddrc.com/home",
-    pageImages: [
-      {
-        src: "/lab/ddrc-home.jpg",
-        alt: "Drug Data Research Center home page with the logo, navigation, and map of southern states",
-        width: 2400,
-        height: 1798,
-      },
-      {
-        src: "/lab/ddrc-datasets.jpg",
-        alt: "Dataset Library page with filters and six dataset cards",
-        width: 2400,
-        height: 2000,
-      },
-      {
-        src: "/lab/ddrc-updates.jpg",
-        alt: "Home page sections showing research updates and the groups the center serves",
-        width: 2400,
-        height: 2445,
-      },
-    ],
-  },
-  {
     id: "suro",
-    hidden: true,
+    archived: true,
     title: "Suro",
     body: "A personal design system. Its colors come from Grabbit, and other projects can copy its components in.",
     image: "/lab/suro.jpg",
@@ -349,7 +370,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "agenda-inbox",
-    hidden: true,
+    archived: true,
     title: "Agenda Inbox",
     body: "Drag an invite onto your day to schedule it.",
     video: "/lab/agenda-inbox.mp4",
@@ -358,7 +379,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "waddle",
-    hidden: true,
+    archived: true,
     title: "Waddle",
     body: "The Got2Go Google Maps Shared List is a lifesaver in NYC, so I built a wrapper that loads places dynamically (Shared Lists load 1000+ entries all at once).",
     video: "/lab/waddle.mp4",
@@ -367,7 +388,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "habit-master",
-    hidden: true,
+    archived: true,
     title: "F3 Habit Master",
     body: "Track daily habits, month long goals, and compete with friends. This one felt particularly good. I introduced Claude to my dad and helped him put this together for him and his workout group. Using Claude, xCode, and Supabase",
     video: "/lab/habit-master.mp4",
@@ -376,7 +397,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "calorie-tracker",
-    hidden: true,
+    archived: true,
     title: "Calorie Tracker",
     body: "Log food by typing or by voice, and watch a daily ring fill up.",
     image: "/lab/calorie-tracker.jpg",
@@ -387,7 +408,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "writer",
-    hidden: true,
+    archived: true,
     title: "Writer",
     body: "A notes app that rewrites a sentence or paragraph with Apple Intelligence.",
     image: "/lab/writer.jpg",
@@ -398,7 +419,7 @@ export const labItems: LabItem[] = [
   },
   {
     id: "poised",
-    hidden: true,
+    archived: true,
     title: "Poised",
     body: "Import a video of a presentation and get AI-powered speaking feedback.",
     video: "/lab/mic-up.mp4",
@@ -406,17 +427,16 @@ export const labItems: LabItem[] = [
     previewBackground: "#000000",
     repoHref: "https://github.com/ethanwatsonj/Mic-Up",
   },
-  {
-    id: "music",
-    title: "I like to make music, too 🫢",
-    card: "text",
-  },
 ];
 
 /** Hidden items still show on localhost, so they can be worked on. */
 export const visibleLabItems = labItems.filter(
   (item) => !item.hidden || process.env.NODE_ENV === "development",
 );
+
+export const labGridItems = visibleLabItems.filter((item) => !item.archived);
+
+export const archiveItems = visibleLabItems.filter((item) => item.archived);
 
 export function labItemHref(item: LabItem) {
   return item.href ?? `/lab/${item.id}`;

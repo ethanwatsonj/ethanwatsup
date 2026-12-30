@@ -4,7 +4,8 @@ import { HeroCanvas } from "@/components/hero-canvas";
 import { LabDome } from "@/components/lab/lab-dome";
 import { LabGrid } from "@/components/lab/lab-grid";
 import { startRainCanvas } from "@/components/lab/rain-canvas";
-import { labMeta } from "@/lib/lab-data";
+import { TextLink } from "@/components/text-link";
+import { archiveMeta, labGridItems, labMeta } from "@/lib/lab-data";
 
 export function LabPage() {
   return (
@@ -24,8 +25,9 @@ export function LabPage() {
         </div>
       </div>
       <div className="flex w-full max-w-case flex-col items-center">
-        <div className="w-full px-5 pb-section tablet:px-10">
-          <LabGrid />
+        <div className="flex w-full flex-col items-start gap-8 px-5 pb-section tablet:px-10">
+          <LabGrid items={labGridItems} />
+          <TextLink href={archiveMeta.href}>{archiveMeta.title}</TextLink>
         </div>
         <LabDome />
       </div>

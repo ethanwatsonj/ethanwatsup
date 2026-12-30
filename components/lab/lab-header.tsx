@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 
 import { HeaderTrail } from "@/components/header-trail";
-import { getLabItem } from "@/lib/lab-data";
+import { archiveMeta, getLabItem } from "@/lib/lab-data";
 
 function labSlugFromPath(pathname: string) {
   if (!pathname.startsWith("/lab/")) return null;
@@ -13,10 +13,15 @@ function labSlugFromPath(pathname: string) {
 }
 
 export function LabHeader() {
-  const slug = labSlugFromPath(usePathname());
+  const pathname = usePathname();
+  const slug = labSlugFromPath(pathname);
   const item = slug ? getLabItem(slug) : undefined;
   const trail =
-    item && !item.href ? { title: item.title, href: `/lab/${item.id}` } : null;
+    pathname === archiveMeta.href
+      ? archiveMeta
+      : item && !item.href
+        ? { title: item.title, href: `/lab/${item.id}` }
+        : null;
 
   return (
     <header className="relative z-10 flex w-full items-center p-5">
