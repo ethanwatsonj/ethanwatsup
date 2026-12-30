@@ -32,6 +32,7 @@ import { MusicPlayer } from "@/components/lab/music-player";
 import { SiteFooter } from "@/components/site-footer";
 import Content from "@/content/kitchen.mdx";
 import { parseTokens } from "@/lib/design-tokens";
+import { visibleLabItems } from "@/lib/lab-data";
 import { featuredProjects } from "@/lib/site-data";
 
 /** Unlisted: nothing links here, and search engines are asked to stay away. */
@@ -49,7 +50,7 @@ const kitchenComponents = {
   HeaderSample,
   HeadlineSample,
   LabDome,
-  LabGrid,
+  LabGrid: () => <LabGrid items={visibleLabItems} />,
   MemeTooltip,
   MusicPlayer,
   OtherColors,

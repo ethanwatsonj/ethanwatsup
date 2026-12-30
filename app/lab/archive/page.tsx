@@ -2,11 +2,15 @@ import { LabGrid } from "@/components/lab/lab-grid";
 import { archiveItems, archiveMeta } from "@/lib/lab-data";
 import { defaultShareImage, shareMetadata } from "@/lib/share-metadata";
 
-export const metadata = shareMetadata({
-  title: `${archiveMeta.title} — Ethan Watson`,
-  description: "Older Lab projects.",
-  ...defaultShareImage,
-});
+/** Unlisted: nothing links here, and search engines are asked to leave it out. */
+export const metadata = {
+  ...shareMetadata({
+    title: `${archiveMeta.title} — Ethan Watson`,
+    description: "Older Lab projects.",
+    ...defaultShareImage,
+  }),
+  robots: { index: false },
+};
 
 export default function Archive() {
   return (
