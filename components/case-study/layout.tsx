@@ -67,7 +67,7 @@ export function Hero({
               className="size-6 shrink-0"
             />
           ) : null}
-          <p className="font-sans text-body text-muted-foreground">{role}</p>
+          <p className="font-mono text-caption text-muted-foreground">{role}</p>
         </div>
       ) : null}
       {items.filter((item) => !isAside(item))}

@@ -17,9 +17,20 @@ const prose = "font-sans text-body font-normal text-pretty text-prose-foreground
 const caption = "font-mono text-caption text-subtle-foreground";
 const bodyLabel = "font-sans text-body text-subtle-foreground";
 
-function Hero({ children }: { children: ReactNode }) {
+/** The credits go in role, above the title like the other case studies. */
+function Hero({ role, children }: { role: string; children: ReactNode }) {
   return (
-    <section className="flex w-full flex-col items-start desktop:py-10 [&>*+*]:mt-6 [&>h1+p]:mt-tight [&>p]:max-w-measure">
+    <section className="flex w-full flex-col items-start desktop:py-10 [&>*+*]:mt-6 [&>*+h1]:mt-4 [&>h1+p]:mt-tight [&>p]:max-w-measure">
+      <p className="font-mono text-caption text-muted-foreground">{role}</p>
+      {children}
+    </section>
+  );
+}
+
+/** Why Grabbit exists, between the video and the features. */
+function Context({ children }: { children: ReactNode }) {
+  return (
+    <section className="flex w-full flex-col gap-tight [&>p]:max-w-measure">
       {children}
     </section>
   );
@@ -169,6 +180,7 @@ const components: MDXComponents = {
   ),
   p: ({ children }) => <p className={`w-full ${prose}`}>{children}</p>,
   Hero,
+  Context,
   Links,
   Button,
   TextLink,
