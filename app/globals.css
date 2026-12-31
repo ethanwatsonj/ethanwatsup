@@ -184,7 +184,7 @@
   --container-narrow: 480px; /* portraits, phone video */
   --spacing-pad: 40px;
   --spacing-pad-sm: 16px;
-  --spacing-rail: max(180px, 17vw); /* least room beside a case study on desktop, where its side menu sits */
+  --spacing-rail: max(200px, 17vw); /* least room beside a case study on desktop: the 80px gap, then its side menu */
   --spacing-header: 4rem; /* site header height: -mt-header pt-header runs a page background under it */
   --spacing-nav: 24px; /* between header links: name, Lab, About */
   --spacing-breadcrumb: 8px; /* either side of the header breadcrumb slash */

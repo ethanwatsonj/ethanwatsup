@@ -39,7 +39,7 @@ export function StickyNav({
   return (
     <nav
       aria-label={label}
-      className={`fixed left-[calc(50%+min(var(--container-study)/2,50%-var(--spacing-rail)))] top-24 z-10 hidden flex-col items-start gap-2 pl-[clamp(36px,var(--spacing-rail)-144px,120px)] transition-[opacity,visibility] duration-300 desktop:flex ${
+      className={`fixed left-[calc(50%+min(var(--container-study)/2,50%-var(--spacing-rail)))] top-24 z-10 hidden flex-col items-start gap-2 pl-20 transition-[opacity,visibility] duration-300 desktop:flex ${
         shown ? "visible opacity-100" : "invisible opacity-0"
       }`}
     >
