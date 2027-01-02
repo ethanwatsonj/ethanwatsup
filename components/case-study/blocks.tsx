@@ -379,7 +379,7 @@ export async function MediaCard({
             alt={alt}
             {...(await imageSize(src))}
             className={media}
-            sizes="(min-width: 810px) 320px, calc(100vw - 32px)"
+            sizes="(min-width: 1000px) 460px, calc(100vw - 32px)"
           />
         )}
       </div>
