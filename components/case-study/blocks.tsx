@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Children, isValidElement, type ReactNode } from "react";
 
+import { CarouselView, type CarouselSlide } from "@/components/case-study/carousel";
 import {
   ArrowDown,
   CaseImage,
@@ -390,6 +391,22 @@ export async function MediaCard({
       </figcaption>
     </figure>
   );
+}
+
+/** One Slide open at a time, the others as narrow strips beside it. Swipes on phones. */
+export function Carousel({ children }: { children: ReactNode }) {
+  const slides = Children.toArray(children).flatMap((child) =>
+    isValidElement<CarouselSlide>(child) && child.type === Slide
+      ? [child.props]
+      : [],
+  );
+  return <CarouselView slides={slides} />;
+}
+
+/** A 1600 x 800 image in a Carousel, which draws it. */
+export function Slide(props: CarouselSlide) {
+  void props;
+  return null;
 }
 
 /** Two phone screens side by side on a subtle teal card, in PhoneShots. */
